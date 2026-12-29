@@ -53,10 +53,14 @@ class TestCLI(unittest.TestCase):
         self.assertNotEqual(res.returncode, 0)
         self.assertIn("task not found", res.stderr)
 
-    def test_hermes_backend_not_yet(self):
+    def test_hermes_backend_requires_valid_task_pack(self):
         res = self.run_cli("run", "_smoke", "--backend", "hermes")
-        self.assertEqual(res.returncode, 2)
-        self.assertIn("M3.4", res.stderr)
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("invalid task pack", res.stderr)
+
+    def test_validate_task_smoke_in_temp_root(self):
+        res = self.run_cli("validate-task", "_smoke")
+        self.assertEqual(res.returncode, 1)  # temp root only has task.md
 
 
 if __name__ == "__main__":

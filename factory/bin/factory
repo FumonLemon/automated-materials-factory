@@ -2,6 +2,7 @@
 """Minimal factory CLI (M2): run with fake backend, list runs, basic validate, config."""
 import argparse
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -9,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import orchestrator as core  # noqa: E402
+from hermes_agents import HermesResearcher, HermesScientist  # noqa: E402
+from taskpack import TaskPack, leak_check, validate_task  # noqa: E402
 
 
 def _runs_dir(config):
@@ -25,18 +28,52 @@ def cmd_run(args):
     if not task_dir.is_dir():
         print(f"error: task not found: {task_dir}", file=sys.stderr)
         return 1
-    if args.backend != "fake":
-        print("error: only --backend fake is available in M2; Hermes backend lands in M3.4", file=sys.stderr)
-        return 2
     max_turns = args.max_turns if args.max_turns is not None else config.get("max_turns", 40)
-    run_dir, manifest = core.create_run(args.task_id, config, root=root, backend=args.backend)
-    orch = core.Orchestrator(
-        run_dir,
-        scientist=core.FakeScientist(),
-        researcher=core.FakeResearcher(),
-        max_turns=max_turns,
-        stages=config.get("stages", 3),
-    )
+    stages = config.get("stages", 3)
+
+    if args.backend == "hermes":
+        task = TaskPack(task_dir)
+        errors = validate_task(task_dir)
+        if errors:
+            print("error: invalid task pack:", file=sys.stderr)
+            for err in errors:
+                print(f"  - {err}", file=sys.stderr)
+            return 1
+        run_dir, manifest = core.create_run(args.task_id, config, root=root, backend=args.backend)
+        shutil.copy2(root / "prompts" / "researcher.md", run_dir / "workspace" / "AGENTS.md")
+        timeouts = config.get("timeouts", {})
+        scientist = HermesScientist(
+            run_dir / "control" / "scientist_view",
+            config.get("models", {}).get("scientist", {}),
+            timeout=int(timeouts.get("scientist", 240)),
+        )
+        researcher = HermesResearcher(
+            run_dir / "workspace",
+            config.get("models", {}).get("researcher", {}),
+            timeout=int(timeouts.get("researcher", 600)),
+        )
+        orch = core.Orchestrator(
+            run_dir,
+            scientist=scientist,
+            researcher=researcher,
+            max_turns=max_turns,
+            stages=stages,
+            task=task,
+            scientist_prompt_path=root / "prompts" / "scientist.md",
+        )
+    elif args.backend == "fake":
+        run_dir, manifest = core.create_run(args.task_id, config, root=root, backend=args.backend)
+        orch = core.Orchestrator(
+            run_dir,
+            scientist=core.FakeScientist(),
+            researcher=core.FakeResearcher(),
+            max_turns=max_turns,
+            stages=stages,
+        )
+    else:
+        print(f"error: unknown backend: {args.backend}", file=sys.stderr)
+        return 2
+
     try:
         manifest = orch.run()
     except Exception as exc:  # noqa: BLE001
@@ -47,6 +84,8 @@ def cmd_run(args):
     print(f"run_dir: {run_dir}")
     print(f"status: {manifest['status']}  turns: {manifest['turns']}  stage: {manifest['stage']}")
     print(f"backend: {manifest.get('backend')}  stop_reason: {manifest.get('stop_reason')}")
+    print(f"researcher_session: {manifest.get('researcher_session_id')}")
+    print(f"scientist_session: {manifest.get('scientist_session_id')}")
     return 0
 
 
@@ -80,6 +119,11 @@ def cmd_validate(args):
         ("turn_limit", manifest.get("turns", 0) <= 40, f"turns={manifest.get('turns')}"),
         ("workspace_exists", (run_dir / "workspace").is_dir(), "workspace/"),
     ]
+    task_id = manifest.get("task_id")
+    task_dir = core.get_root() / "tasks" / task_id if task_id else None
+    if task_dir and task_dir.is_dir() and (run_dir / "workspace").is_dir():
+        leaks = leak_check(run_dir / "workspace", task_dir)
+        checks.append(("leak_check", not leaks, "; ".join(leaks)))
     ok = all(passed for _, passed, _ in checks)
     for name, passed, detail in checks:
         print(f"{'PASS' if passed else 'FAIL'}  {name}  {detail}".rstrip())
@@ -115,19 +159,37 @@ def cmd_config(args):
     return 0
 
 
+def cmd_validate_task(args):
+    root = core.get_root()
+    p = Path(args.task).expanduser()
+    task_dir = p if p.is_dir() else root / "tasks" / args.task
+    errors = validate_task(task_dir)
+    if errors:
+        print("FAIL  task pack")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+    print(f"PASS  task pack  {task_dir}")
+    return 0
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="factory", description="Automated materials factory CLI (M2)")
+    parser = argparse.ArgumentParser(prog="factory", description="Automated materials factory CLI (M3)")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_run = sub.add_parser("run", help="create a run and execute the roll loop")
     p_run.add_argument("task_id")
     p_run.add_argument("--max-turns", type=int, default=None)
-    p_run.add_argument("--backend", choices=["fake", "hermes"], default="fake")
+    p_run.add_argument("--backend", choices=["fake", "hermes"], default="hermes")
     p_run.set_defaults(func=cmd_run)
 
     p_validate = sub.add_parser("validate", help="basic run manifest checks (full validator in M4)")
     p_validate.add_argument("target", help="run_id or path to run directory")
     p_validate.set_defaults(func=cmd_validate)
+
+    p_task = sub.add_parser("validate-task", help="validate a task pack structure")
+    p_task.add_argument("task", help="task_id or path to task directory")
+    p_task.set_defaults(func=cmd_validate_task)
 
     p_list = sub.add_parser("list", help="list runs")
     p_list.set_defaults(func=cmd_list)

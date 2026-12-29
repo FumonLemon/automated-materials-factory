@@ -86,7 +86,7 @@ class TestRunLifecycle(unittest.TestCase):
         run_dir, _ = core.create_run("_smoke", self.config, root=self.root)
         class AlwaysAsk:
             def __call__(self, context):
-                return {"action": "ASK", "intent": "追问", "message": "请再检查一个指标并写出报告。"}
+                return {"action": "ASK", "intent": "追问", "message": f"请检查第 {context['turn'] + 1} 个指标并写出报告。"}
         manifest = core.Orchestrator(run_dir, AlwaysAsk(), core.FakeResearcher(), max_turns=2).run()
         self.assertEqual(manifest["status"], "done")
         self.assertEqual(manifest["turns"], 2)

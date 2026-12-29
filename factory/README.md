@@ -6,13 +6,15 @@
 
 ```text
 factory/
-├── bin/factory          # CLI: run / list / validate / config
-├── config.json          # 角色模型、轮次上限、runs 目录
+├── bin/factory          # CLI: run / list / validate / validate-task / config
+├── config.json          # 角色模型、轮次上限、超时、runs 目录
 ├── orchestrator.py      # 状态机、scientist 输出解析、run 目录与 manifest
+├── taskpack.py          # 题包结构、阶段公开资料复制、科学家只读视图、leak 检查
+├── hermes_agents.py     # Hermes CLI 的 scientist/researcher 后端
 ├── prompts/
 │   ├── researcher.md    # 科研 Agent 角色提示
 │   └── scientist.md     # 模拟科学家角色提示 + JSON 输出协议
-├── tasks/_smoke/        # 冒烟题包（M3 完善；仅流程测试，不用于上传）
+├── tasks/_smoke/        # 冒烟题包（合成数据，不用于上传）
 ├── runs/                # 每次 run 独立目录：workspace/ control/ logs/ manifest.json
 ├── reports/             # 原始报告（摘要同步 Obsidian）
 ├── spike/               # 技术验证记录
@@ -30,11 +32,13 @@ factory/
 ```bash
 bin/factory config
 bin/factory list
+bin/factory validate-task _smoke
+bin/factory run _smoke --max-turns 5              # 默认 backend=hermes（真实模型）
 bin/factory run _smoke --max-turns 3 --backend fake
 bin/factory validate <run_id|path>
 ```
 
-> M2 阶段 `run` 只实现 `fake` 后端（不调用模型），用于验证框架；真实 Hermes 后端在 M3.4 接入。
+> M3 起 `run` 默认使用真实 Hermes 后端（scientist 只读视图 + researcher workspace）；`--backend fake` 仅用于离线测试框架。
 
 ## 测试
 

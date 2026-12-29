@@ -11,5 +11,9 @@
   },
   "max_turns": 40,
   "runs_dir": "runs",
-  "stages": 3
+  "stages": 3,
+  "timeouts": {
+    "scientist": 240,
+    "researcher": 600
+  }
 }

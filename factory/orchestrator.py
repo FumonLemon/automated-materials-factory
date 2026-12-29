@@ -184,7 +184,7 @@ def parse_scientist_output(text: str) -> dict:
             except json.JSONDecodeError:
                 payload = None
         if payload is None:
-            return {"action": "ASK", "intent": "unknown", "message": raw}
+            return _validate_action({"action": "ASK", "intent": "unknown", "message": raw})
     return _validate_action(payload)
 
 
@@ -196,10 +196,14 @@ def is_duplicate_message(message: str, previous: list, threshold: float = 0.95) 
 
 
 class Orchestrator:
-    def __init__(self, run_dir, scientist, researcher, max_turns: int = 40, stages: int = 3):
+    def __init__(self, run_dir, scientist, researcher, max_turns: int = 40, stages: int = 3,
+                 task=None, scientist_prompt_path=None, scientist_view_dir=None):
         self.run_dir = Path(run_dir)
         self.workspace = self.run_dir / "workspace"
         self.logs_dir = self.run_dir / "logs"
+        self.scientist_view_dir = Path(scientist_view_dir) if scientist_view_dir else self.run_dir / "control" / "scientist_view"
+        self.scientist_prompt_path = Path(scientist_prompt_path) if scientist_prompt_path else None
+        self.task = task
         self.manifest = read_manifest(self.run_dir)
         self.scientist = scientist
         self.researcher = researcher
@@ -221,26 +225,73 @@ class Orchestrator:
                 {"user_message": record.get("user_message"), "assistant_reply": record.get("assistant_reply")}
             )
 
+    def _prepare_stage(self, stage):
+        if not self.task:
+            return
+        self.task.copy_public(stage, self.workspace)
+        if self.scientist_prompt_path:
+            self.task.build_scientist_view(stage, self.scientist_view_dir, self.scientist_prompt_path)
+
+    def _scientist_context(self, last_reply, last_changed):
+        m = self.manifest
+        context = {
+            "stage": m["stage"],
+            "stages": self.stages,
+            "turn": m["turns"],
+            "max_turns": self.max_turns,
+            "last_reply": last_reply,
+            "files": list(m.get("files", [])),
+            "files_changed": list(last_changed),
+            "history": list(self._history),
+        }
+        if self.task:
+            context.update(
+                {
+                    "stage_goal": self.task.goal(m["stage"]),
+                    "reference": self.task.reference(),
+                    "acceptance": self.task.acceptance(),
+                    "public_files": self.task.public_files(m["stage"]),
+                }
+            )
+        return context
+
+    def _ask_scientist(self, context):
+        previous = [h["user_message"] for h in self._history if h.get("user_message")]
+        reason = ""
+        for _ in range(2):
+            ctx = dict(context)
+            ctx["retry_reason"] = reason
+            try:
+                raw = self.scientist(ctx)
+                action = parse_scientist_output(raw) if isinstance(raw, str) else _validate_action(raw)
+            except ScientistProtocolError as exc:
+                reason = str(exc)
+                continue
+            if action["action"] == "ASK" and is_duplicate_message(action["message"], previous):
+                reason = "message repeats a previous user message"
+                continue
+            if self.task:
+                markers = self.task.meta.get("leak_markers", []) or []
+                if action["action"] in ("ASK", "ADVANCE") and any(m and m in action["message"] for m in markers):
+                    reason = "message contains a private reference marker"
+                    continue
+            return action
+        raise ScientistProtocolError(f"scientist output invalid after retry: {reason}")
+
     def run(self) -> dict:
         m = self.manifest
         m["status"] = "running"
         self._save()
         last_reply = None
+        last_changed = []
         try:
+            self._prepare_stage(m["stage"])
             while True:
                 if m["turns"] >= self.max_turns:
                     m["stop_reason"] = "max_turns"
                     break
-                context = {
-                    "stage": m["stage"],
-                    "turn": m["turns"],
-                    "max_turns": self.max_turns,
-                    "last_reply": last_reply,
-                    "files": list(m.get("files", [])),
-                    "history": list(self._history),
-                }
-                raw = self.scientist(context)
-                action = parse_scientist_output(raw) if isinstance(raw, str) else _validate_action(raw)
+                context = self._scientist_context(last_reply, last_changed)
+                action = self._ask_scientist(context)
                 if action.get("session_id"):
                     m["scientist_session_id"] = action["session_id"]
 
@@ -250,7 +301,20 @@ class Orchestrator:
                     break
 
                 if action["action"] == "ADVANCE":
-                    m["stage"] = min(m["stage"] + 1, self.stages)
+                    if m["stage"] >= self.stages:
+                        m["stop_reason"] = "all_stages"
+                        self._log(
+                            {
+                                "event": "advance",
+                                "stage": m["stage"],
+                                "message": action["message"],
+                                "intent": action["intent"],
+                                "note": "last stage already active",
+                            }
+                        )
+                        break
+                    m["stage"] += 1
+                    self._prepare_stage(m["stage"])
                     self._log(
                         {
                             "event": "advance",
@@ -296,12 +360,13 @@ class Orchestrator:
                 )
                 self._save()
                 last_reply = reply
+                last_changed = changed
 
             m["status"] = "validating"
             self._save()
             m["validation"] = m.get("validation") or {
                 "passed": None,
-                "note": "M2 framework run; full validator arrives in M4",
+                "note": "M3 run; full validator arrives in M4",
             }
             m["status"] = "done"
             self._save()
