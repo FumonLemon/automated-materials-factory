@@ -4,15 +4,21 @@ import argparse
 import json
 import shutil
 import sys
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import orchestrator as core  # noqa: E402
+from batch import batch_run, retry_run  # noqa: E402
+from draft_task import draft_task  # noqa: E402
 from hermes_agents import HermesResearcher, HermesScientist  # noqa: E402
 from replay import build_replay  # noqa: E402
+from report import build_report  # noqa: E402
+from runner import run_one  # noqa: E402
 from taskpack import TaskPack, leak_check, validate_task  # noqa: E402
+from validator import validate_run, validate_workspace  # noqa: E402
 
 
 def _runs_dir(config):
@@ -25,61 +31,13 @@ def _runs_dir(config):
 def cmd_run(args):
     config = core.load_config()
     root = core.get_root()
-    task_dir = root / "tasks" / args.task_id
-    if not task_dir.is_dir():
-        print(f"error: task not found: {task_dir}", file=sys.stderr)
-        return 1
-    max_turns = args.max_turns if args.max_turns is not None else config.get("max_turns", 40)
-    stages = config.get("stages", 3)
-
-    if args.backend == "hermes":
-        task = TaskPack(task_dir)
-        errors = validate_task(task_dir)
-        if errors:
-            print("error: invalid task pack:", file=sys.stderr)
-            for err in errors:
-                print(f"  - {err}", file=sys.stderr)
-            return 1
-        run_dir, manifest = core.create_run(args.task_id, config, root=root, backend=args.backend)
-        shutil.copy2(root / "prompts" / "researcher.md", run_dir / "workspace" / "AGENTS.md")
-        timeouts = config.get("timeouts", {})
-        scientist = HermesScientist(
-            run_dir / "control" / "scientist_view",
-            config.get("models", {}).get("scientist", {}),
-            timeout=int(timeouts.get("scientist", 240)),
-        )
-        researcher = HermesResearcher(
-            run_dir / "workspace",
-            config.get("models", {}).get("researcher", {}),
-            timeout=int(timeouts.get("researcher", 600)),
-        )
-        orch = core.Orchestrator(
-            run_dir,
-            scientist=scientist,
-            researcher=researcher,
-            max_turns=max_turns,
-            stages=stages,
-            task=task,
-            scientist_prompt_path=root / "prompts" / "scientist.md",
-        )
-    elif args.backend == "fake":
-        run_dir, manifest = core.create_run(args.task_id, config, root=root, backend=args.backend)
-        orch = core.Orchestrator(
-            run_dir,
-            scientist=core.FakeScientist(),
-            researcher=core.FakeResearcher(),
-            max_turns=max_turns,
-            stages=stages,
-        )
-    else:
-        print(f"error: unknown backend: {args.backend}", file=sys.stderr)
-        return 2
-
-    try:
-        manifest = orch.run()
-    except Exception as exc:  # noqa: BLE001
-        print(f"error: run failed: {exc}", file=sys.stderr)
-        print(f"run_dir: {run_dir}", file=sys.stderr)
+    run_dir, manifest, error = run_one(
+        args.task_id, root, config, max_turns=args.max_turns, backend=args.backend
+    )
+    if error:
+        print(f"error: run failed: {error}", file=sys.stderr)
+        if run_dir:
+            print(f"run_dir: {run_dir}", file=sys.stderr)
         return 1
     print(f"run_id: {manifest['run_id']}")
     print(f"run_dir: {run_dir}")
@@ -104,32 +62,26 @@ def _resolve_run(target):
 
 
 def cmd_validate(args):
+    target_path = Path(args.target).expanduser()
+    if target_path.is_dir() and not (target_path / "manifest.json").is_file():
+        result = validate_workspace(target_path)
+        for c in result["checks"]:
+            print(f"{'PASS' if c['passed'] else 'FAIL'}  {c['name']}  {c.get('detail', '')}".rstrip())
+        print(f"workspace validation: {'PASS' if result['passed'] else 'FAIL'}")
+        return 0 if result["passed"] else 1
     run_dir = _resolve_run(args.target)
     if run_dir is None:
         print(f"error: run not found: {args.target}", file=sys.stderr)
         return 1
     try:
-        manifest = core.read_manifest(run_dir)
+        result = validate_run(run_dir, root=core.get_root())
     except Exception as exc:  # noqa: BLE001
-        print(f"FAIL: cannot read manifest: {exc}")
+        print(f"FAIL: validation error: {exc}", file=sys.stderr)
         return 1
-    missing = [field for field in core.MANIFEST_FIELDS if field not in manifest]
-    checks = [
-        ("manifest_fields", not missing, "" if not missing else f"missing: {missing}"),
-        ("status_done", manifest.get("status") == "done", f"status={manifest.get('status')}"),
-        ("turn_limit", manifest.get("turns", 0) <= 40, f"turns={manifest.get('turns')}"),
-        ("workspace_exists", (run_dir / "workspace").is_dir(), "workspace/"),
-    ]
-    task_id = manifest.get("task_id")
-    task_dir = core.get_root() / "tasks" / task_id if task_id else None
-    if task_dir and task_dir.is_dir() and (run_dir / "workspace").is_dir():
-        leaks = leak_check(run_dir / "workspace", task_dir)
-        checks.append(("leak_check", not leaks, "; ".join(leaks)))
-    ok = all(passed for _, passed, _ in checks)
-    for name, passed, detail in checks:
-        print(f"{'PASS' if passed else 'FAIL'}  {name}  {detail}".rstrip())
-    print("note: full quality validator (M4) not implemented yet")
-    return 0 if ok else 1
+    for c in result["checks"]:
+        print(f"{'PASS' if c['passed'] else 'FAIL'}  {c['name']}  {c.get('detail', '')}".rstrip())
+    print(f"validation: {'PASS' if result['passed'] else 'FAIL'}  ({run_dir / 'validation.json'})")
+    return 0 if result["passed"] else 1
 
 
 def cmd_list(args):
@@ -157,6 +109,24 @@ def cmd_list(args):
 def cmd_config(args):
     config = core.load_config()
     print(json.dumps(config, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_report(args):
+    run_dir = _resolve_run(args.target)
+    if run_dir is None:
+        print(f"error: run not found: {args.target}", file=sys.stderr)
+        return 1
+    out_dir = Path(args.out).expanduser() if args.out else (
+        core.get_root().parent / "自动化材料工厂" / "汇报"
+    )
+    try:
+        raw_path, sync_path = build_report(run_dir, out_dir, root=core.get_root())
+    except Exception as exc:  # noqa: BLE001
+        print(f"error: report failed: {exc}", file=sys.stderr)
+        return 1
+    print(raw_path)
+    print(sync_path)
     return 0
 
 
@@ -191,6 +161,57 @@ def cmd_validate_task(args):
     return 0
 
 
+def cmd_draft_task(args):
+    root = core.get_root()
+    config = core.load_config()
+    task_id = args.id or ("draft-" + datetime.now().strftime("%Y%m%d-%H%M%S"))
+    model_cfg = config.get("models", {}).get("researcher", {})
+    task_dir, errors, warning = draft_task(args.source, task_id, root, model_cfg=model_cfg)
+    if warning:
+        print(f"warning: {warning}", file=sys.stderr)
+    print(f"task_dir: {task_dir}")
+    if errors:
+        print("FAIL  task pack")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+    print("PASS  task pack (draft; 需人工抽检并补齐真实数据后才能入库/上传)")
+    return 0
+
+
+def cmd_batch(args):
+    root = core.get_root()
+    config = core.load_config()
+    batch_dir, batch, sync_path = batch_run(
+        args.task_ids, root, config, workers=args.workers, max_turns=args.max_turns,
+        backend=args.backend, sync=not args.no_sync,
+    )
+    stats = batch["stats"]
+    print(f"batch_dir: {batch_dir}")
+    print(f"batch_id: {stats['batch_id']}")
+    print(f"total={stats['total']} done={stats['done']} failed={stats['failed']} validation_passed={stats['validation_passed']} similar_pairs={stats['similar_pairs']}")
+    if sync_path:
+        print(f"sync: {sync_path}")
+    return 0 if stats["done"] > 0 else 1
+
+
+def cmd_retry(args):
+    root = core.get_root()
+    config = core.load_config()
+    run_dir, manifest, error = retry_run(
+        args.run_id, root, config, max_turns=args.max_turns, backend=args.backend
+    )
+    if error:
+        print(f"error: retry failed: {error}", file=sys.stderr)
+        if run_dir:
+            print(f"run_dir: {run_dir}", file=sys.stderr)
+        return 1
+    print(f"new_run_id: {manifest.get('run_id')}")
+    print(f"run_dir: {run_dir}")
+    print(f"status: {manifest.get('status')}  turns: {manifest.get('turns')}  stage: {manifest.get('stage')}")
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="factory", description="Automated materials factory CLI (M3)")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -209,10 +230,34 @@ def main(argv=None):
     p_task.add_argument("task", help="task_id or path to task directory")
     p_task.set_defaults(func=cmd_validate_task)
 
+    p_draft = sub.add_parser("draft-task", help="draft a task pack from a seed (topic bot; needs human review)")
+    p_draft.add_argument("source", help="seed file path or seed text")
+    p_draft.add_argument("--id", default=None, help="task id (default: draft-<timestamp>)")
+    p_draft.set_defaults(func=cmd_draft_task)
+
+    p_batch = sub.add_parser("batch", help="run multiple tasks with isolated runs")
+    p_batch.add_argument("task_ids", nargs="+")
+    p_batch.add_argument("--workers", type=int, default=1)
+    p_batch.add_argument("--max-turns", type=int, default=None)
+    p_batch.add_argument("--backend", choices=["fake", "hermes"], default="hermes")
+    p_batch.add_argument("--no-sync", action="store_true", help="do not write 批量-<date>.md into the vault")
+    p_batch.set_defaults(func=cmd_batch)
+
+    p_retry = sub.add_parser("retry", help="retry a failed run as a new isolated run")
+    p_retry.add_argument("run_id")
+    p_retry.add_argument("--max-turns", type=int, default=None)
+    p_retry.add_argument("--backend", choices=["fake", "hermes"], default=None)
+    p_retry.set_defaults(func=cmd_retry)
+
     p_replay = sub.add_parser("replay", help="render a run conversation to Markdown in the Obsidian vault")
     p_replay.add_argument("target", help="run_id or path to run directory")
     p_replay.add_argument("--out", default=None, help="output directory (default: 汇报/对话回放)")
     p_replay.set_defaults(func=cmd_replay)
+
+    p_report = sub.add_parser("report", help="validate a run and write its report to factory/reports and 汇报/")
+    p_report.add_argument("target", help="run_id or path to run directory")
+    p_report.add_argument("--out", default=None, help="Obsidian report directory (default: 汇报)")
+    p_report.set_defaults(func=cmd_report)
 
     p_list = sub.add_parser("list", help="list runs")
     p_list.set_defaults(func=cmd_list)

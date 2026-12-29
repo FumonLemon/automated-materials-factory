@@ -11,6 +11,7 @@ import difflib
 import json
 import os
 import re
+import threading
 from datetime import datetime
 from pathlib import Path
 
@@ -34,6 +35,7 @@ MANIFEST_FIELDS = [
 
 ACTIONS = {"ASK", "ADVANCE", "STOP"}
 BANNED_MESSAGES = {"继续", "好的", "谢谢", "再试一下", "可以", "再来", "继续跑"}
+_RUN_LOCK = threading.Lock()
 
 
 class ScientistProtocolError(ValueError):
@@ -106,16 +108,17 @@ def unique_run_id(runs_dir, task_id: str) -> str:
     return candidate
 
 
-def create_run(task_id: str, config: dict, root=None, backend: str = "fake") -> tuple:
+def create_run(task_id: str, config: dict, root=None, backend: str = "fake", max_turns=None) -> tuple:
     root = Path(root) if root else get_root()
     runs_dir = Path(config.get("runs_dir", "runs"))
     if not runs_dir.is_absolute():
         runs_dir = root / runs_dir
-    runs_dir.mkdir(parents=True, exist_ok=True)
-    run_id = unique_run_id(runs_dir, task_id)
-    run_dir = runs_dir / run_id
-    for sub in ("workspace", "control", "logs"):
-        (run_dir / sub).mkdir(parents=True, exist_ok=True)
+    with _RUN_LOCK:
+        runs_dir.mkdir(parents=True, exist_ok=True)
+        run_id = unique_run_id(runs_dir, task_id)
+        run_dir = runs_dir / run_id
+        for sub in ("workspace", "control", "logs"):
+            (run_dir / sub).mkdir(parents=True, exist_ok=True)
     stamp = now_iso()
     manifest = {
         "run_id": run_id,
@@ -132,6 +135,7 @@ def create_run(task_id: str, config: dict, root=None, backend: str = "fake") -> 
         "validation": None,
         "receipt": None,
         "backend": backend,
+        "max_turns": int(max_turns) if max_turns is not None else int(config.get("max_turns", 40)),
         "stop_reason": None,
         "error": None,
     }
@@ -281,6 +285,7 @@ class Orchestrator:
     def run(self) -> dict:
         m = self.manifest
         m["status"] = "running"
+        m["max_turns"] = self.max_turns
         self._save()
         last_reply = None
         last_changed = []

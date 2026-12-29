@@ -34,7 +34,7 @@ class TestCLI(unittest.TestCase):
         self.assertIn('"scientist"', res.stdout)
         self.assertIn('"researcher"', res.stdout)
 
-    def test_run_fake_list_and_validate(self):
+    def test_run_fake_list_and_validate_detects_incomplete(self):
         res = self.run_cli("run", "_smoke", "--max-turns", "3", "--backend", "fake")
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertIn("status: done", res.stdout)
@@ -45,8 +45,8 @@ class TestCLI(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertIn(run_id, res.stdout)
         res = self.run_cli("validate", run_id)
-        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
-        self.assertIn("PASS  manifest_fields", res.stdout)
+        self.assertEqual(res.returncode, 1)
+        self.assertIn("FAIL  deliverable_report", res.stdout)
 
     def test_unknown_task_fails(self):
         res = self.run_cli("run", "no_such_task")
