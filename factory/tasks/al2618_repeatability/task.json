@@ -1,0 +1,8 @@
+{
+  "task_id": "al2618_repeatability",
+  "title": "EN AW-2618A 时效硬度测量的重复性与不确定性",
+  "not_for_upload": false,
+  "leak_markers": [
+    "HBW_PRIVATE_REF_MARKER_AL2"
+  ]
+}

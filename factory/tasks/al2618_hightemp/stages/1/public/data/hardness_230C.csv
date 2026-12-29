@@ -1,0 +1,6 @@
+specimen_id,temperature_c,time_h,hardness_hbw,institute
+HP-230-10m,230,0.16666666666666666,132,IWM
+HP-230-30m,230,0.5,130,IWM
+HP-230-6,230,6,116,IWM
+HP-230-48,230,48,112,IWM
+HP-230-504,230,504.05,103,IWM

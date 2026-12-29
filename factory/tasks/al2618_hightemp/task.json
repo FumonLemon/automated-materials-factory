@@ -1,0 +1,8 @@
+{
+  "task_id": "al2618_hightemp",
+  "title": "EN AW-2618A 高温时效的加速软化",
+  "not_for_upload": false,
+  "leak_markers": [
+    "HBW_PRIVATE_REF_MARKER_AL3"
+  ]
+}

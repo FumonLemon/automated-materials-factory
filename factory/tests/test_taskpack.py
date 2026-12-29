@@ -45,6 +45,13 @@ class TestTaskPack(unittest.TestCase):
         errors = validate_task(self.task)
         self.assertTrue(any("acceptance.md" in e for e in errors))
 
+    def test_validate_task_missing_provenance_and_private(self):
+        (self.task / "provenance.md").unlink()
+        (self.task / "private" / "reference.md").unlink()
+        errors = validate_task(self.task)
+        self.assertTrue(any("provenance.md" in e for e in errors))
+        self.assertTrue(any("private/reference.md" in e for e in errors))
+
     def test_copy_public_cumulative_and_private_isolation(self):
         ws = self.root / "ws"
         t = TaskPack(self.task)

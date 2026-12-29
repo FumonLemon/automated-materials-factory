@@ -1,0 +1,4 @@
+- `submission/report.md` 存在，引用 `hardness_230C.csv`、`hardness_300_350C.csv`、`hardness_lowtemp_long.csv` 与具体数值。
+- `evidence/` 至少一张按温度/时间汇总的 CSV；有可复现代码。
+- 报告比较 6 h 时 230/300/350°C 硬度，并把高温短时与低温长期结果做定量对比，给出温度加速软化的结论与局限。
+- 报告包含数据来源（Zenodo 6787085，CC-BY-4.0）与局限。

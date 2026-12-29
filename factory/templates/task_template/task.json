@@ -1,0 +1,6 @@
+{
+  "task_id": "template",
+  "title": "{{TASK_TITLE}}",
+  "not_for_upload": true,
+  "leak_markers": ["PLACEHOLDER_PRIVATE_REF_MARKER"]
+}

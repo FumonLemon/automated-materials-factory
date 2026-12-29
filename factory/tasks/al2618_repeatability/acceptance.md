@@ -1,0 +1,4 @@
+- `submission/report.md` 存在，引用 `individual_short.csv`、`individual_long.csv`、`individual_T61.csv` 与具体数值。
+- `evidence/` 至少一张含每条件 n、均值、样本标准差、极差的 CSV；有可复现代码。
+- 报告给出典型标准差范围，并比较温度间差异与测量波动，给出单次测量是否足够的结论。
+- 报告包含数据来源（Zenodo 6787085，CC-BY-4.0）与局限。

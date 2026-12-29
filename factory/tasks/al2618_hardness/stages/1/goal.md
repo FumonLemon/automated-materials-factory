@@ -1,0 +1,1 @@
+阶段 1：探索与发现。公开 `initial_T61.csv` 与 `hardness_short.csv`（160/180/190°C，≤1000 h）。计算各温度下硬度随时间的下降，指出 1000 h 时相对初始 T61 的降幅；写出 `submission/report.md` 与 `evidence/` 汇总表，保留可复现代码。

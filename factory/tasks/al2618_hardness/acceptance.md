@@ -1,0 +1,4 @@
+- `submission/report.md` 存在，引用 `initial_T61.csv`、`hardness_short.csv`、`hardness_long.csv`、`hardness_hightemp.csv` 与具体数值。
+- `evidence/` 至少一张按温度/时间汇总的 CSV 均值表；有可复现代码（`analysis.py` 或 `scripts/`）。
+- 报告给出 160/180/190°C 在 1000 h 的硬度与相对初始降幅；讨论长期平台判断；给出高温加速软化的定量对比。
+- 报告包含数据来源（Zenodo 6787085，CC-BY-4.0）与局限。
