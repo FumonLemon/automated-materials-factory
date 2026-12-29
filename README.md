@@ -21,3 +21,8 @@ python3 -m unittest discover -s tests -v
 ## 当前进度
 
 M0–M2 已完成（骨架、角色提示词、编排器 v0、CLI 与测试）；后续按 `任务清单.md` 推进 M3+。
+
+## Git 约定
+
+- 每完成一个里程碑（M3、M4……）或关键修复后提交一次，commit message 写清阶段与范围。
+- 不提交 token、私人笔记和运行产物（见 `.gitignore`）。
