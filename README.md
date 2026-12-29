@@ -20,7 +20,7 @@ python3 -m unittest discover -s tests -v
 
 ## 当前进度
 
-M0–M3 已完成（骨架、提示词、编排器、真实 Hermes 单题 3 阶段 Roll、题包隔离与泄漏检查）；后续按 `任务清单.md` 推进 M4+。
+M0–M7 全部完成：框架、真实 Hermes 单题 3 阶段 Roll、校验器、人工 lane 模板、选题机器人与真实 pilot 题包（Zenodo 6787085 / CC-BY-4.0）、批量流水线（3 题 workers=2 全通过）及首次试传。后续进入 Phase 5（按平台评分迭代）。
 
 ## Git 约定
 

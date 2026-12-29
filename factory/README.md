@@ -6,18 +6,27 @@
 
 ```text
 factory/
-├── bin/factory          # CLI: run / list / validate / validate-task / config
+├── bin/factory          # CLI: run / batch / retry / validate / validate-task / draft-task / report / replay / config
 ├── config.json          # 角色模型、轮次上限、超时、runs 目录
 ├── orchestrator.py      # 状态机、scientist 输出解析、run 目录与 manifest
 ├── taskpack.py          # 题包结构、阶段公开资料复制、科学家只读视图、leak 检查
 ├── hermes_agents.py     # Hermes CLI 的 scientist/researcher 后端
+├── runner.py            # 单 run 执行（run / batch / retry 共用）
+├── validator.py         # 完整校验器（session/输入/交付物/敏感信息/泄漏/snapshot）
+├── report.py            # 运行报告生成与 Obsidian 同步
+├── replay.py            # 对话回放导出
+├── batch.py             # 批量队列、重试、统计与跨 run 去重
+├── draft_task.py        # 选题机器人草稿生成
 ├── prompts/
 │   ├── researcher.md    # 科研 Agent 角色提示
-│   └── scientist.md     # 模拟科学家角色提示 + JSON 输出协议
-├── tasks/_smoke/        # 冒烟题包（合成数据，不用于上传）
+│   ├── scientist.md     # 模拟科学家角色提示 + JSON 输出协议
+│   └── topic.md         # 选题机器人提示
+├── tasks/               # _smoke、draft-al2618 与三个真实 al2618 题包
+├── templates/           # manual_workspace/ 与 task_template/
+├── batches/             # 批量运行清单与 batch_report.md
 ├── runs/                # 每次 run 独立目录：workspace/ control/ logs/ manifest.json
 ├── reports/             # 原始报告（摘要同步 Obsidian）
-├── spike/               # 技术验证记录
+├── spike/               # 技术验证与 dry-run 记录
 └── tests/               # stdlib unittest
 ```
 
@@ -36,6 +45,10 @@ bin/factory validate-task _smoke
 bin/factory run _smoke --max-turns 5              # 默认 backend=hermes（真实模型）
 bin/factory run _smoke --max-turns 3 --backend fake
 bin/factory validate <run_id|path>
+bin/factory batch al2618_hardness al2618_repeatability al2618_hightemp --workers 2 --max-turns 10
+bin/factory retry <run_id>
+bin/factory draft-task seeds/topic_seed.md --id draft-al2618
+bin/factory report <run_id>
 bin/factory replay <run_id>                       # 导出对话回放到 Obsidian 汇报/对话回放/
 ```
 
