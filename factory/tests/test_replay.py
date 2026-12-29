@@ -64,8 +64,9 @@ class TestReplay(unittest.TestCase):
         self.assertIn("请分析数据并写报告。", text)
         self.assertIn("terminal", text)
         self.assertIn("已生成 report.md。", text)
-        self.assertIn("[[r1-report]]", text)
-        self.assertTrue((root / "out" / "r1-report.md").is_file())
+        self.assertIn("[最终报告](最终报告.md)", text)
+        self.assertEqual(out, root / "out" / "r1" / "对话回放.md")
+        self.assertTrue((root / "out" / "r1" / "最终报告.md").is_file())
 
 
 if __name__ == "__main__":

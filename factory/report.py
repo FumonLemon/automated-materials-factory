@@ -56,9 +56,9 @@ def build_report(run_dir, obsidian_dir, root=None, db_path=None) -> tuple:
         for c in failed:
             lines.append(f"- `{c['name']}`：{c.get('detail', '')}")
 
-    replay = Path(obsidian_dir) / "对话回放" / f"{manifest.get('run_id')}.md"
+    replay = Path(obsidian_dir) / "运行记录" / str(manifest.get("run_id")) / "对话回放.md"
     if replay.exists():
-        lines += ["", f"## 对话回放", "", f"[[对话回放/{manifest.get('run_id')}]]"]
+        lines += ["", f"## 对话回放", "", f"[[汇报/运行记录/{manifest.get('run_id')}/对话回放|对话回放]]"]
 
     text = "\n".join(lines).rstrip() + "\n"
     raw_dir = Path(root) / "reports" if root else run_dir.parent.parent / "reports"
@@ -67,8 +67,8 @@ def build_report(run_dir, obsidian_dir, root=None, db_path=None) -> tuple:
     raw_path.write_text(text, encoding="utf-8")
 
     obsidian_dir = Path(obsidian_dir)
-    obsidian_dir.mkdir(parents=True, exist_ok=True)
-    date = datetime.now().strftime("%Y-%m-%d")
-    sync_path = obsidian_dir / f"{date}-{manifest.get('run_id')}.md"
+    run_out = obsidian_dir / "运行记录" / str(manifest.get("run_id"))
+    run_out.mkdir(parents=True, exist_ok=True)
+    sync_path = run_out / "运行报告.md"
     sync_path.write_text(text, encoding="utf-8")
     return raw_path, sync_path

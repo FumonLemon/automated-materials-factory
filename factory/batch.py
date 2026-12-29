@@ -161,7 +161,7 @@ def batch_run(task_ids, root, config: dict, workers: int = 1, max_turns=None, ba
 
     sync_path = None
     if sync:
-        obsidian_dir = root.parent / "自动化材料工厂" / "汇报"
+        obsidian_dir = root.parent / "自动化材料工厂" / "汇报" / "运行记录"
         obsidian_dir.mkdir(parents=True, exist_ok=True)
         date = datetime.now().strftime("%Y-%m-%d")
         sync_path = obsidian_dir / f"批量-{date}.md"

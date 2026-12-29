@@ -136,7 +136,7 @@ def cmd_replay(args):
         print(f"error: run not found: {args.target}", file=sys.stderr)
         return 1
     out_dir = Path(args.out).expanduser() if args.out else (
-        core.get_root().parent / "自动化材料工厂" / "汇报" / "对话回放"
+        core.get_root().parent / "自动化材料工厂" / "汇报" / "运行记录"
     )
     try:
         path = build_replay(run_dir, out_dir)

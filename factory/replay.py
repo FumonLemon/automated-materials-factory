@@ -137,12 +137,11 @@ def build_replay(run_dir, out_dir, db_path=None) -> Path:
     ]
 
     report_src = run_dir / "workspace" / "submission" / "report.md"
+    run_out = Path(out_dir) / str(manifest.get("run_id"))
     if report_src.is_file():
-        out_dir = Path(out_dir)
-        out_dir.mkdir(parents=True, exist_ok=True)
-        report_name = f"{manifest.get('run_id')}-report"
-        shutil.copy2(report_src, out_dir / f"{report_name}.md")
-        lines.insert(8, f"- 最终报告：[[{report_name}]]")
+        run_out.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(report_src, run_out / "最终报告.md")
+        lines.insert(8, "- 最终报告：[最终报告](最终报告.md)")
         lines.insert(9, "")
 
     turn_no = 0
@@ -195,6 +194,6 @@ def build_replay(run_dir, out_dir, db_path=None) -> Path:
     lines.append("")
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{manifest.get('run_id')}.md"
+    out_path = run_out / "对话回放.md"
     out_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     return out_path

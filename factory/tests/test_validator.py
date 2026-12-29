@@ -99,6 +99,7 @@ class TestValidator(unittest.TestCase):
         raw, sync = build_report(self.run, self.root / "vault", root=self.root, db_path=self.db)
         self.assertTrue(raw.is_file())
         self.assertTrue(sync.is_file())
+        self.assertEqual(sync, self.root / "vault" / "运行记录" / "r1" / "运行报告.md")
         self.assertIn("运行报告", sync.read_text(encoding="utf-8"))
 
     def test_external_workspace_validation(self):

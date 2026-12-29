@@ -49,7 +49,7 @@ bin/factory batch al2618_hardness al2618_repeatability al2618_hightemp --workers
 bin/factory retry <run_id>
 bin/factory draft-task seeds/topic_seed.md --id draft-al2618
 bin/factory report <run_id>
-bin/factory replay <run_id>                       # 导出对话回放到 Obsidian 汇报/对话回放/
+bin/factory replay <run_id>                       # 导出对话回放到 Obsidian 汇报/运行记录/<run_id>/
 ```
 
 > M3 起 `run` 默认使用真实 Hermes 后端（scientist 只读视图 + researcher workspace）；`--backend fake` 仅用于离线测试框架。
