@@ -1,0 +1,3 @@
+我会先读 data.csv 确认列名、单位和样本量，再做口径检查（缺失、类型、异常值），然后用一段可复现的脚本做统计并输出证据表 CSV。代码放在工作区根目录的 analysis.py，运行输出和证据表放在同目录，最终结论写入 submission/report.md。
+
+session_id: local-1ea122ee65224c419fbda515356399e16f09fda04c08a41a9f33d122352deed4

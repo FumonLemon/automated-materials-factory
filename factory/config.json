@@ -1,0 +1,15 @@
+{
+  "models": {
+    "scientist": {
+      "provider": "deepseek",
+      "model": "deepseek-flash"
+    },
+    "researcher": {
+      "provider": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "max_turns": 40,
+  "runs_dir": "runs",
+  "stages": 3
+}

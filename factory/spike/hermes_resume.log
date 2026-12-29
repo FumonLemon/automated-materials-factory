@@ -1,0 +1,17 @@
+== turn 1 ==
+apple
+
+session_id: local-ac46e76376dfac48aa96a4ed9e4d3c0f21897f05367a4b1ff8a8afeaf1dfb5a4
+== turn 2 ==
+↻ Resumed session local-ac46e76376dfac48aa96a4ed9e4d3c0f21897f05367a4b1ff8a8afeaf1dfb5a4 (1 user message, 4 total messages)
+apple
+
+session_id: local-ac46e76376dfac48aa96a4ed9e4d3c0f21897f05367a4b1ff8a8afeaf1dfb5a4
+== checks ==
+session_id_1=local-ac46e76376dfac48aa96a4ed9e4d3c0f21897f05367a4b1ff8a8afeaf1dfb5a4
+session_id_2=local-ac46e76376dfac48aa96a4ed9e4d3c0f21897f05367a4b1ff8a8afeaf1dfb5a4
+PASS same_session_id
+PASS second_turn_remembers
+PASS user_message_count=2
+recorded_cwd=/Users/lemonfumo/vibe/自动化材料工厂/factory/spike/resume_ws
+result: PASS

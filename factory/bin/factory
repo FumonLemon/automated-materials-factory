@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Minimal factory CLI (M2): run with fake backend, list runs, basic validate, config."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import orchestrator as core  # noqa: E402
+
+
+def _runs_dir(config):
+    runs_dir = Path(config.get("runs_dir", "runs"))
+    if not runs_dir.is_absolute():
+        runs_dir = core.get_root() / runs_dir
+    return runs_dir
+
+
+def cmd_run(args):
+    config = core.load_config()
+    root = core.get_root()
+    task_dir = root / "tasks" / args.task_id
+    if not task_dir.is_dir():
+        print(f"error: task not found: {task_dir}", file=sys.stderr)
+        return 1
+    if args.backend != "fake":
+        print("error: only --backend fake is available in M2; Hermes backend lands in M3.4", file=sys.stderr)
+        return 2
+    max_turns = args.max_turns if args.max_turns is not None else config.get("max_turns", 40)
+    run_dir, manifest = core.create_run(args.task_id, config, root=root, backend=args.backend)
+    orch = core.Orchestrator(
+        run_dir,
+        scientist=core.FakeScientist(),
+        researcher=core.FakeResearcher(),
+        max_turns=max_turns,
+        stages=config.get("stages", 3),
+    )
+    try:
+        manifest = orch.run()
+    except Exception as exc:  # noqa: BLE001
+        print(f"error: run failed: {exc}", file=sys.stderr)
+        print(f"run_dir: {run_dir}", file=sys.stderr)
+        return 1
+    print(f"run_id: {manifest['run_id']}")
+    print(f"run_dir: {run_dir}")
+    print(f"status: {manifest['status']}  turns: {manifest['turns']}  stage: {manifest['stage']}")
+    print(f"backend: {manifest.get('backend')}  stop_reason: {manifest.get('stop_reason')}")
+    return 0
+
+
+def _resolve_run(target):
+    p = Path(target).expanduser()
+    if p.is_dir():
+        return p
+    if p.exists() and p.name == "manifest.json":
+        return p.parent
+    config = core.load_config()
+    candidate = _runs_dir(config) / target
+    if candidate.is_dir():
+        return candidate
+    return None
+
+
+def cmd_validate(args):
+    run_dir = _resolve_run(args.target)
+    if run_dir is None:
+        print(f"error: run not found: {args.target}", file=sys.stderr)
+        return 1
+    try:
+        manifest = core.read_manifest(run_dir)
+    except Exception as exc:  # noqa: BLE001
+        print(f"FAIL: cannot read manifest: {exc}")
+        return 1
+    missing = [field for field in core.MANIFEST_FIELDS if field not in manifest]
+    checks = [
+        ("manifest_fields", not missing, "" if not missing else f"missing: {missing}"),
+        ("status_done", manifest.get("status") == "done", f"status={manifest.get('status')}"),
+        ("turn_limit", manifest.get("turns", 0) <= 40, f"turns={manifest.get('turns')}"),
+        ("workspace_exists", (run_dir / "workspace").is_dir(), "workspace/"),
+    ]
+    ok = all(passed for _, passed, _ in checks)
+    for name, passed, detail in checks:
+        print(f"{'PASS' if passed else 'FAIL'}  {name}  {detail}".rstrip())
+    print("note: full quality validator (M4) not implemented yet")
+    return 0 if ok else 1
+
+
+def cmd_list(args):
+    config = core.load_config()
+    runs_dir = _runs_dir(config)
+    if not runs_dir.is_dir():
+        print("(no runs)")
+        return 0
+    rows = []
+    for manifest_path in sorted(runs_dir.glob("*/manifest.json")):
+        try:
+            m = core.read_json(manifest_path)
+        except Exception:  # noqa: BLE001
+            continue
+        rows.append((m.get("run_id", manifest_path.parent.name), m.get("task_id", ""), m.get("status", ""), m.get("backend", ""), m.get("turns", ""), m.get("stage", "")))
+    if not rows:
+        print("(no runs)")
+        return 0
+    print(f"{'run_id':<40} {'task':<12} {'status':<10} {'backend':<8} {'turns':<5} {'stage'}")
+    for row in rows:
+        print(f"{row[0]:<40} {row[1]:<12} {row[2]:<10} {str(row[3]):<8} {str(row[4]):<5} {row[5]}")
+    return 0
+
+
+def cmd_config(args):
+    config = core.load_config()
+    print(json.dumps(config, ensure_ascii=False, indent=2))
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="factory", description="Automated materials factory CLI (M2)")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_run = sub.add_parser("run", help="create a run and execute the roll loop")
+    p_run.add_argument("task_id")
+    p_run.add_argument("--max-turns", type=int, default=None)
+    p_run.add_argument("--backend", choices=["fake", "hermes"], default="fake")
+    p_run.set_defaults(func=cmd_run)
+
+    p_validate = sub.add_parser("validate", help="basic run manifest checks (full validator in M4)")
+    p_validate.add_argument("target", help="run_id or path to run directory")
+    p_validate.set_defaults(func=cmd_validate)
+
+    p_list = sub.add_parser("list", help="list runs")
+    p_list.set_defaults(func=cmd_list)
+
+    p_config = sub.add_parser("config", help="print config")
+    p_config.set_defaults(func=cmd_config)
+
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
