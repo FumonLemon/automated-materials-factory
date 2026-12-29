@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 
 import orchestrator as core  # noqa: E402
 from hermes_agents import HermesResearcher, HermesScientist  # noqa: E402
+from replay import build_replay  # noqa: E402
 from taskpack import TaskPack, leak_check, validate_task  # noqa: E402
 
 
@@ -159,6 +160,23 @@ def cmd_config(args):
     return 0
 
 
+def cmd_replay(args):
+    run_dir = _resolve_run(args.target)
+    if run_dir is None:
+        print(f"error: run not found: {args.target}", file=sys.stderr)
+        return 1
+    out_dir = Path(args.out).expanduser() if args.out else (
+        core.get_root().parent / "自动化材料工厂" / "汇报" / "对话回放"
+    )
+    try:
+        path = build_replay(run_dir, out_dir)
+    except Exception as exc:  # noqa: BLE001
+        print(f"error: replay failed: {exc}", file=sys.stderr)
+        return 1
+    print(path)
+    return 0
+
+
 def cmd_validate_task(args):
     root = core.get_root()
     p = Path(args.task).expanduser()
@@ -190,6 +208,11 @@ def main(argv=None):
     p_task = sub.add_parser("validate-task", help="validate a task pack structure")
     p_task.add_argument("task", help="task_id or path to task directory")
     p_task.set_defaults(func=cmd_validate_task)
+
+    p_replay = sub.add_parser("replay", help="render a run conversation to Markdown in the Obsidian vault")
+    p_replay.add_argument("target", help="run_id or path to run directory")
+    p_replay.add_argument("--out", default=None, help="output directory (default: 汇报/对话回放)")
+    p_replay.set_defaults(func=cmd_replay)
 
     p_list = sub.add_parser("list", help="list runs")
     p_list.set_defaults(func=cmd_list)

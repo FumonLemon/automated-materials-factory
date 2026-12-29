@@ -36,6 +36,7 @@ bin/factory validate-task _smoke
 bin/factory run _smoke --max-turns 5              # 默认 backend=hermes（真实模型）
 bin/factory run _smoke --max-turns 3 --backend fake
 bin/factory validate <run_id|path>
+bin/factory replay <run_id>                       # 导出对话回放到 Obsidian 汇报/对话回放/
 ```
 
 > M3 起 `run` 默认使用真实 Hermes 后端（scientist 只读视图 + researcher workspace）；`--backend fake` 仅用于离线测试框架。
