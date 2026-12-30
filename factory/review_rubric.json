@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "scale": {"min": 0, "max": 4},
+  "thresholds": {
+    "regenerate_below": 70,
+    "human_review_total": 85,
+    "human_review_role_min": 75
+  },
+  "roles": {
+    "domain_expert": {
+      "name": "学科专家",
+      "criteria": [
+        {"id": "hypothesis_validity", "name": "研究假设的科学合理性", "weight": 25, "description": "问题是否是真实、可证伪的科研问题，是否有明显学科错误"},
+        {"id": "units_conditions", "name": "量纲、单位与条件", "weight": 25, "description": "温度/时间/浓度/硬度等单位与量纲正确，条件描述完整"},
+        {"id": "controls_comparability", "name": "对照与可比性", "weight": 25, "description": "试样状态、热历史、测量指标是否可比较，对照条件是否明确"},
+        {"id": "data_claim_consistency", "name": "数据与结论一致性", "weight": 25, "description": "参考答案的结论是否被题包中真实数据支持，是否夸大了外推范围"}
+      ]
+    },
+    "collab_designer": {
+      "name": "科研协作设计专家",
+      "criteria": [
+        {"id": "stage_progression", "name": "三阶段递进", "weight": 20, "description": "探索→假设→验证/决策是否自然递进，不是同一问题换参数重复三遍"},
+        {"id": "new_evidence_changes_next", "name": "新证据能改变下一步", "weight": 25, "description": "每阶段新增资料是否让研究者有理由追问、纠偏或改变假设"},
+        {"id": "interactive_feasibility", "name": "可交互完成性", "weight": 20, "description": "科研 Agent 是否能用现有数据和工具在有限轮次内产出交付物"},
+        {"id": "acceptance_checkability", "name": "验收条件可检查性", "weight": 20, "description": "acceptance.md 是否能对应报告、代码、证据表、具体数值和引用"},
+        {"id": "task_distinctiveness", "name": "题目区分度", "weight": 15, "description": "与已有题包的差异是否足够，避免只换参数的重复题"}
+      ]
+    },
+    "evidence_auditor": {
+      "name": "证据审计专家",
+      "criteria": [
+        {"id": "reference_reproducible", "name": "参考答案数值可复现", "weight": 30, "description": "用独立代码从公开数据重算，关键数字/趋势/行数是否对得上"},
+        {"id": "citations_traceable", "name": "引用可追溯", "weight": 25, "description": "每个关键引用能否对应到具体文件、行、试样/条件"},
+        {"id": "data_integrity", "name": "数据完整性", "weight": 20, "description": "行数、单位、缺测处理、重复值、条件筛选是否与 provenance 一致"},
+        {"id": "provenance_license", "name": "来源与许可", "weight": 15, "description": "DOI/URL/版本/许可是否明确，是否满足 CC-BY 等要求"},
+        {"id": "uncertainty_honesty", "name": "不确定性与局限", "weight": 10, "description": "参考答案是否说明了数据不足、无法区分的假设和所需补充证据"}
+      ]
+    }
+  }
+}
