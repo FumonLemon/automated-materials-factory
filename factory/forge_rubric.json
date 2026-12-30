@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "source_radar": {
+    "hard_gates": [
+      {"id": "binding", "name": "论文与数据真正绑定"},
+      {"id": "research_article", "name": "研究论文而非综述/纯数据说明"},
+      {"id": "mechanistic_insight", "name": "机制性/可判定结论而非纯描述拟合"},
+      {"id": "open_license", "name": "数据开放、许可清楚、可复现"},
+      {"id": "stage_capacity", "name": "具备三阶段题包数据能力"}
+    ],
+    "scoring": [
+      {"id": "authority", "name": "学术权威性/社区口碑", "weight": 20},
+      {"id": "insight", "name": "结论洞察性", "weight": 25},
+      {"id": "data_support", "name": "数据支撑度", "weight": 20},
+      {"id": "forge_potential", "name": "三阶段题包潜力", "weight": 25},
+      {"id": "novelty", "name": "新颖性与去重", "weight": 10}
+    ],
+    "shortlist_threshold": 75,
+    "max_shortlist": 5
+  },
+  "forge_limits": {
+    "max_candidate_questions": 5,
+    "max_build_candidates": 2,
+    "max_revision_loops": 2,
+    "max_formal_reviews": 1
+  }
+}
