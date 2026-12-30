@@ -1,4 +1,5 @@
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -148,6 +149,74 @@ class TestReviewPure(unittest.TestCase):
         manifest = review.build_manifest("_smoke", "rid", 1, self.rubric, precheck_errors=["task pack is marked not_for_upload"])
         self.assertEqual(manifest["status"], "pre_reject")
         self.assertEqual(manifest["decision"], "PRE_REJECT")
+        self.assertFalse(manifest["approved_for_roll"])
+
+    def _copy_assets(self, task_id="al2618_hardness"):
+        root = self.root / "project"
+        (root / "tasks").mkdir(parents=True)
+        shutil.copytree(ROOT / "tasks" / task_id, root / "tasks" / task_id)
+        shutil.copy2(ROOT / "review_rubric.json", root / "review_rubric.json")
+        shutil.copytree(ROOT / "prompts", root / "prompts")
+        shutil.copy2(ROOT / "config.json", root / "config.json")
+        return root
+
+    def test_prepare_role_workspace_readonly(self):
+        root = self._copy_assets()
+        ws = root / "review_workspaces" / "rid"
+        role_dir, files = review.prepare_role_workspace(root / "tasks" / "al2618_hardness", ws, "domain_expert")
+        self.assertTrue(any(f.endswith("private/reference.md") for f in files))
+        self.assertFalse((role_dir / "pack" / "task.json").exists())
+        self.assertEqual((role_dir / "pack" / "task.md").stat().st_mode & 0o222, 0)
+        with self.assertRaises(PermissionError):
+            (role_dir / "pack" / "task.md").write_text("x", encoding="utf-8")
+        audit_dir, _ = review.prepare_role_workspace(root / "tasks" / "al2618_hardness", ws, "evidence_auditor")
+        self.assertTrue((audit_dir / "audit").is_dir())
+        self.assertEqual((audit_dir / "audit").stat().st_mode & 0o200, 0o200)
+
+    def test_run_review_fake_full_flow(self):
+        root = self._copy_assets()
+        def fake(role):
+            payload = role_payload(role, 3.4)
+            parsed = review.parse_role_json(json.dumps(payload), role, self.rubric)
+            return parsed, {"role": role, "session_id": f"fake-{role}", "model": {"provider": "fake", "model": "x"}, "elapsed_seconds": 0.1}
+        review_dir, manifest, error = review.run_review(
+            "al2618_hardness", root=root, obsidian_dir=root / "vault", fake_role_runner=fake
+        )
+        self.assertIsNone(error)
+        self.assertTrue(review_dir.is_dir())
+        self.assertEqual(manifest["decision"], "HUMAN_REVIEW")
+        self.assertEqual(len(set(manifest["sessions"].values())), 3)
+        self.assertFalse(manifest["approved_for_roll"])
+        self.assertTrue((review_dir / "report.md").is_file())
+        self.assertTrue((root / "vault" / f"{manifest['created_at'][:10]}-al2618_hardness-{manifest['review_id']}.md").is_file())
+
+    def test_run_review_precheck_rejects_smoke(self):
+        root = self._copy_assets("_smoke")
+        called = []
+        def fake(role):
+            called.append(role)
+            raise AssertionError("should not call reviewer")
+        review_dir, manifest, error = review.run_review(
+            "_smoke", root=root, obsidian_dir=root / "vault", fake_role_runner=fake
+        )
+        self.assertIn("precheck failed", error)
+        self.assertEqual(manifest["decision"], "PRE_REJECT")
+        self.assertEqual(called, [])
+        self.assertFalse(manifest["approved_for_roll"])
+
+    def test_run_review_error_is_not_pass(self):
+        root = self._copy_assets()
+        def fake(role):
+            if role == "evidence_auditor":
+                raise RuntimeError("auditor timed out")
+            parsed = review.parse_role_json(json.dumps(role_payload(role, 4)), role, self.rubric)
+            return parsed, {"role": role, "session_id": f"fake-{role}", "model": {"provider": "fake", "model": "x"}}
+        review_dir, manifest, error = review.run_review(
+            "al2618_hardness", root=root, obsidian_dir=root / "vault", fake_role_runner=fake
+        )
+        self.assertIn("review error", error)
+        self.assertEqual(manifest["decision"], "ERROR")
+        self.assertEqual(manifest["status"], "error")
         self.assertFalse(manifest["approved_for_roll"])
 
 
