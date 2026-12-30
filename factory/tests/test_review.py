@@ -1,0 +1,155 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import review  # noqa: E402
+
+
+def role_payload(role, score=3.0, blocker=False):
+    rubric = review.load_rubric()
+    scores = [
+        {"id": c["id"], "score": score, "reason": "理由", "evidence": ["task.md"]}
+        for c in rubric["roles"][role]["criteria"]
+    ]
+    issues = []
+    if blocker:
+        issues = [{"severity": "blocker", "issue": "参考答案不可复现", "evidence": "data/x.csv", "suggested_fix": "重算"}]
+    return {
+        "role": role,
+        "scores": scores,
+        "critical_issues": issues,
+        "verdict": "pass" if not blocker else "revise",
+        "summary": "summary",
+    }
+
+
+class TestReviewPure(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.rubric = review.load_rubric()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_rubric_loads_and_weights_sum_100(self):
+        self.assertEqual(review.validate_rubric(self.rubric), [])
+        for role in review.ROLES:
+            total = sum(c["weight"] for c in self.rubric["roles"][role]["criteria"])
+            self.assertEqual(total, 100)
+
+    def test_bad_rubric_weight_sum(self):
+        bad = json.loads(json.dumps(self.rubric))
+        bad["roles"]["domain_expert"]["criteria"][0]["weight"] = 99
+        errors = review.validate_rubric(bad)
+        self.assertTrue(any("weights sum" in e for e in errors))
+
+    def test_decision_thresholds(self):
+        th = self.rubric["thresholds"]
+        self.assertEqual(review.decide(69.9, {r: 80 for r in review.ROLES}, [], th), "REGENERATE")
+        self.assertEqual(review.decide(70, {r: 80 for r in review.ROLES}, [], th), "REVISE")
+        self.assertEqual(review.decide(84.9, {r: 85 for r in review.ROLES}, [], th), "REVISE")
+        self.assertEqual(review.decide(85, {r: 75 for r in review.ROLES}, [], th), "HUMAN_REVIEW")
+        self.assertEqual(review.decide(85, {"domain_expert": 74.9, "collab_designer": 85, "evidence_auditor": 85}, [], th), "REVISE")
+        self.assertEqual(review.decide(90, {r: 90 for r in review.ROLES}, [{"issue": "x"}], th), "REVISE")
+        self.assertEqual(review.decide(60, {r: 60 for r in review.ROLES}, [{"issue": "x"}], th), "REGENERATE")
+
+    def test_precheck_real_tasks(self):
+        tasks = ROOT / "tasks"
+        self.assertEqual(review.precheck_task(tasks / "al2618_hardness"), [])
+        self.assertEqual(review.precheck_task(tasks / "al2618_repeatability"), [])
+        self.assertEqual(review.precheck_task(tasks / "al2618_hightemp"), [])
+        smoke_errors = " ".join(review.precheck_task(tasks / "_smoke"))
+        self.assertIn("not_for_upload", smoke_errors)
+        draft_errors = " ".join(review.precheck_task(tasks / "draft-al2618"))
+        self.assertIn("PLACEHOLDER", draft_errors)
+        self.assertIn("not_for_upload", draft_errors)
+
+    def test_precheck_leak_detected(self):
+        task = self.root / "task"
+        (task / "stages" / "1" / "public" / "data").mkdir(parents=True)
+        (task / "stages" / "1" / "goal.md").write_text("goal\n", encoding="utf-8")
+        (task / "stages" / "1" / "public" / "data" / "a.csv").write_text("LEAK_MARK\n", encoding="utf-8")
+        (task / "task.md").write_text("# t\n", encoding="utf-8")
+        (task / "acceptance.md").write_text("a\n", encoding="utf-8")
+        (task / "provenance.md").write_text("许可：CC-BY-4.0\n", encoding="utf-8")
+        (task / "private").mkdir()
+        (task / "private" / "reference.md").write_text("ref\n", encoding="utf-8")
+        (task / "task.json").write_text(json.dumps({"leak_markers": ["LEAK_MARK"], "not_for_upload": False}), encoding="utf-8")
+        for s in (2, 3):
+            (task / "stages" / str(s) / "public").mkdir(parents=True)
+            (task / "stages" / str(s) / "goal.md").write_text("goal\n", encoding="utf-8")
+            (task / "stages" / str(s) / "public" / "x.txt").write_text("x\n", encoding="utf-8")
+        errors = " ".join(review.precheck_task(task))
+        self.assertIn("public leak", errors)
+        self.assertIn("LEAK_MARK", errors)
+
+    def test_parse_role_json_and_score(self):
+        payload = role_payload("domain_expert", score=3.0)
+        parsed = review.parse_role_json(json.dumps(payload), "domain_expert", self.rubric)
+        self.assertEqual(parsed["role_score"], 75.0)
+        fenced = "```json\n" + json.dumps(payload) + "\n```"
+        self.assertEqual(review.parse_role_json(fenced, "domain_expert", self.rubric)["role_score"], 75.0)
+
+    def test_parse_rejects_missing_or_out_of_range(self):
+        payload = role_payload("domain_expert", score=3.0)
+        broken = json.loads(json.dumps(payload))
+        broken["scores"].pop()
+        with self.assertRaises(ValueError):
+            review.parse_role_json(json.dumps(broken), "domain_expert", self.rubric)
+        broken = json.loads(json.dumps(payload))
+        broken["scores"][0]["score"] = 5
+        with self.assertRaises(ValueError):
+            review.parse_role_json(json.dumps(broken), "domain_expert", self.rubric)
+        with self.assertRaises(ValueError):
+            review.parse_role_json("not json", "domain_expert", self.rubric)
+
+    def test_aggregate_and_blocker(self):
+        results = {r: review.parse_role_json(json.dumps(role_payload(r, 3.4)), r, self.rubric) for r in review.ROLES}
+        agg = review.aggregate_results(results, self.rubric)
+        self.assertEqual(agg["total"], 85.0)
+        self.assertEqual(agg["decision"], "HUMAN_REVIEW")
+        results["evidence_auditor"] = review.parse_role_json(json.dumps(role_payload("evidence_auditor", 3.4, blocker=True)), "evidence_auditor", self.rubric)
+        agg = review.aggregate_results(results, self.rubric)
+        self.assertEqual(agg["decision"], "REVISE")
+        self.assertTrue(agg["blockers"])
+        with self.assertRaises(ValueError):
+            review.aggregate_results({"domain_expert": results["domain_expert"]}, self.rubric)
+
+    def test_fake_full_flow_writes_artifacts(self):
+        review_id, round_no = review.next_review_id("demo", self.root / "reviews")
+        self.assertTrue(review_id.endswith("-r1"))
+        results = {r: review.parse_role_json(json.dumps(role_payload(r, 3.4)), r, self.rubric) for r in review.ROLES}
+        manifest = review.build_manifest(
+            "demo", review_id, round_no, self.rubric, role_results=results,
+            models={r: {"provider": "fake", "model": "fake"} for r in review.ROLES},
+            sessions={r: f"sess-{r}" for r in review.ROLES},
+        )
+        review_dir = self.root / "reviews" / "demo" / review_id
+        review.write_review_artifacts(review_dir, manifest, self.rubric)
+        for name in ("manifest.json", "verdict.json", "report.md"):
+            self.assertTrue((review_dir / name).is_file())
+        for role in review.ROLES:
+            self.assertTrue((review_dir / "roles" / f"{role}.json").is_file())
+        saved = json.loads((review_dir / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(saved["decision"], "HUMAN_REVIEW")
+        self.assertFalse(saved["approved_for_roll"])
+        self.assertIn("题包评审报告", (review_dir / "report.md").read_text(encoding="utf-8"))
+        review_id2, round_no2 = review.next_review_id("demo", self.root / "reviews")
+        self.assertEqual(round_no2, 2)
+        self.assertTrue(review_id2.endswith("-r2"))
+
+    def test_precheck_pre_reject_manifest(self):
+        manifest = review.build_manifest("_smoke", "rid", 1, self.rubric, precheck_errors=["task pack is marked not_for_upload"])
+        self.assertEqual(manifest["status"], "pre_reject")
+        self.assertEqual(manifest["decision"], "PRE_REJECT")
+        self.assertFalse(manifest["approved_for_roll"])
+
+
+if __name__ == "__main__":
+    unittest.main()
