@@ -150,10 +150,24 @@ def _parse_json_object(text: str) -> dict:
     try:
         return json.loads(raw)
     except json.JSONDecodeError:
-        i, j = raw.find("{"), raw.rfind("}")
-        if i != -1 and j > i:
-            return json.loads(raw[i : j + 1])
-        raise ValueError("reviewer did not return a JSON object")
+        pass
+    decoder = json.JSONDecoder()
+    candidates = []
+    for idx, ch in enumerate(raw):
+        if ch != "{":
+            continue
+        try:
+            obj, _ = decoder.raw_decode(raw, idx)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict):
+            candidates.append(obj)
+    for obj in reversed(candidates):
+        if "role" in obj and "scores" in obj:
+            return obj
+    if candidates:
+        return candidates[-1]
+    raise ValueError("reviewer did not return a JSON object")
 
 
 def compute_role_score(scores: list, role_spec: dict) -> float:

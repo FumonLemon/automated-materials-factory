@@ -17,10 +17,13 @@ factory/
 ├── replay.py            # 对话回放导出
 ├── batch.py             # 批量队列、重试、统计与跨 run 去重
 ├── draft_task.py        # 选题机器人草稿生成
+├── review.py            # 三角色评审：precheck/独立会话/汇总/人工决定/报告
+├── review_rubric.json   # 评审 rubric 与门槛（可校准）
 ├── prompts/
 │   ├── researcher.md    # 科研 Agent 角色提示
 │   ├── scientist.md     # 模拟科学家角色提示 + JSON 输出协议
-│   └── topic.md         # 选题机器人提示
+│   ├── topic.md         # 选题机器人提示
+│   └── review_*.md      # 学科/协作设计/证据审计三个评审提示词
 ├── tasks/               # _smoke、draft-al2618 与三个真实 al2618 题包
 ├── templates/           # manual_workspace/ 与 task_template/
 ├── batches/             # 批量运行清单与 batch_report.md
@@ -49,7 +52,10 @@ bin/factory batch al2618_hardness al2618_repeatability al2618_hightemp --workers
 bin/factory retry <run_id>
 bin/factory draft-task seeds/topic_seed.md --id draft-al2618
 bin/factory report <run_id>
-bin/factory replay <run_id>                       # 导出对话回放到 Obsidian 汇报/运行记录/<run_id>/
+bin/factory replay <run_id>                       # 导出对话回放到 Obsidian 汇报/运行记录/
+bin/factory review <task_id>                      # 三角色独立评审
+bin/factory review-show <review_id>               # 查看评审报告
+bin/factory review-decide <review_id> --decision approve|revise|reject --note "..."
 ```
 
 > M3 起 `run` 默认使用真实 Hermes 后端（scientist 只读视图 + researcher workspace）；`--backend fake` 仅用于离线测试框架。

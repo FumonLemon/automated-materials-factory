@@ -96,6 +96,8 @@ class TestReviewPure(unittest.TestCase):
         self.assertEqual(parsed["role_score"], 75.0)
         fenced = "```json\n" + json.dumps(payload) + "\n```"
         self.assertEqual(review.parse_role_json(fenced, "domain_expert", self.rubric)["role_score"], 75.0)
+        noisy = "tool diff\n+ {\"tiny\": 1}\n" + json.dumps(payload) + "\nextra"
+        self.assertEqual(review.parse_role_json(noisy, "domain_expert", self.rubric)["role_score"], 75.0)
 
     def test_parse_rejects_missing_or_out_of_range(self):
         payload = role_payload("domain_expert", score=3.0)
