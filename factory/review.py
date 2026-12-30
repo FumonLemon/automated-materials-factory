@@ -551,13 +551,14 @@ def build_role_query(role: str, root, rubric: dict, pack_files: list) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _run_review_role(role, task_id, root, rubric, review_dir, workspace_root, model_cfg, timeout, query_text=None):
+def _run_review_role(role, task_id, root, rubric, review_dir, workspace_root, model_cfg, timeout, query_text=None, task_dir=None):
     """Run one isolated reviewer Hermes session; return (parsed result, meta)."""
     root = Path(root)
     review_dir = Path(review_dir)
     logs_dir = review_dir / "logs"
     logs_dir.mkdir(parents=True, exist_ok=True)
-    role_dir, pack_files = prepare_role_workspace(root / "tasks" / task_id, workspace_root, role)
+    task_dir = Path(task_dir) if task_dir else root / "tasks" / task_id
+    role_dir, pack_files = prepare_role_workspace(task_dir, workspace_root, role)
     query = query_text or build_role_query(role, root, rubric, pack_files)
     toolset = ROLE_TOOLSETS[role]
     model_args = _model_args(model_cfg or {})
@@ -639,7 +640,7 @@ def sync_review_report(manifest: dict, review_dir, root, obsidian_dir=None):
     return out
 
 
-def run_review(task_id: str, root=None, config=None, obsidian_dir=None, timeout=None, fake_role_runner=None):
+def run_review(task_id: str, root=None, config=None, obsidian_dir=None, timeout=None, fake_role_runner=None, task_dir=None):
     """Run precheck + three isolated Hermes reviewers + aggregate + artifacts.
 
     Returns (review_dir, manifest, error).  error is None only for a completed
@@ -648,7 +649,7 @@ def run_review(task_id: str, root=None, config=None, obsidian_dir=None, timeout=
     root = Path(root) if root else Path(__file__).resolve().parent
     config = config or json.loads((root / "config.json").read_text(encoding="utf-8"))
     rubric = load_rubric(root / "review_rubric.json")
-    task_dir = root / "tasks" / task_id
+    task_dir = Path(task_dir) if task_dir else root / "tasks" / task_id
     if not task_dir.is_dir():
         return None, None, f"task not found: {task_dir}"
     review_id, round_no = next_review_id(task_id, root / "reviews")
@@ -683,7 +684,7 @@ def run_review(task_id: str, root=None, config=None, obsidian_dir=None, timeout=
                 pool.submit(
                     _run_review_role,
                     role, task_id, root, rubric, review_dir, workspace_root,
-                    models_cfg.get(role) or fallback, timeout,
+                    models_cfg.get(role) or fallback, timeout, None, task_dir,
                 ): role
                 for role in ROLES
             }

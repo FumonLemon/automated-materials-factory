@@ -66,7 +66,9 @@ class TestForgeRunner(unittest.TestCase):
         with self.assertRaises(ValueError):
             fr.run_role("empty", "analyst", root=self.root)
 
-    def test_solver_not_implemented_in_f2(self):
+    def test_solver_requires_task_candidate(self):
+        with self.assertRaises(ValueError):
+            fr.run_solver("src1", root=self.root)
         with self.assertRaises(ValueError):
             fr.run_role("src1", "solver", root=self.root)
 
