@@ -21,6 +21,7 @@ factory/runs/
 factory/reports/
 factory/reviews/
 factory/review_workspaces/
+factory/forge/
 factory/spike/resume_ws/
 factory/spike/scientist_view/
 factory/spike/prompt_ws/
