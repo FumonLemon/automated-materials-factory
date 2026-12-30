@@ -16,7 +16,7 @@ from draft_task import draft_task  # noqa: E402
 from hermes_agents import HermesResearcher, HermesScientist  # noqa: E402
 from replay import build_replay  # noqa: E402
 from report import build_report  # noqa: E402
-from review import run_review  # noqa: E402
+from review import decide_review, resolve_review, run_review  # noqa: E402
 from runner import run_one  # noqa: E402
 from taskpack import TaskPack, leak_check, validate_task  # noqa: E402
 from validator import validate_run, validate_workspace  # noqa: E402
@@ -192,8 +192,6 @@ def cmd_review(args):
         scores = manifest.get("role_scores") or {}
         for role, score in scores.items():
             print(f"  {role}: {score}")
-        if manifest.get("report") and Path(manifest["report"]).is_file():
-            print(f"report: {manifest['report']}")
     if error:
         print(f"error: {error}", file=sys.stderr)
         return 1
@@ -202,10 +200,26 @@ def cmd_review(args):
 
 
 def cmd_review_show(args):
+    root = core.get_root()
+    review_dir, manifest = resolve_review(args.review_id, root=root)
+    if manifest is None:
+        print(f"error: review not found: {args.review_id}", file=sys.stderr)
+        return 1
+    print((review_dir / "report.md").read_text(encoding="utf-8"))
     return 0
 
 
 def cmd_review_decide(args):
+    root = core.get_root()
+    try:
+        review_dir, manifest = decide_review(args.review_id, args.decision, note=args.note or "", root=root)
+    except Exception as exc:  # noqa: BLE001
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"review_id: {manifest.get('review_id')}")
+    print(f"human_decision: {manifest['human_decision']['decision']}")
+    print(f"approved_for_roll: {manifest.get('approved_for_roll')}")
+    print(f"report: {review_dir / 'report.md'}")
     return 0
 
 
@@ -282,6 +296,16 @@ def main(argv=None):
     p_review = sub.add_parser("review", help="run three-role expert review for a task pack")
     p_review.add_argument("task_id")
     p_review.set_defaults(func=cmd_review)
+
+    p_show = sub.add_parser("review-show", help="show a review report")
+    p_show.add_argument("review_id")
+    p_show.set_defaults(func=cmd_review_show)
+
+    p_decide = sub.add_parser("review-decide", help="record a human decision for a completed review")
+    p_decide.add_argument("review_id")
+    p_decide.add_argument("--decision", choices=["approve", "revise", "reject"], required=True)
+    p_decide.add_argument("--note", default="")
+    p_decide.set_defaults(func=cmd_review_decide)
 
     p_replay = sub.add_parser("replay", help="render a run conversation to Markdown in the Obsidian vault")
     p_replay.add_argument("target", help="run_id or path to run directory")

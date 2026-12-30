@@ -204,6 +204,59 @@ class TestReviewPure(unittest.TestCase):
         self.assertEqual(called, [])
         self.assertFalse(manifest["approved_for_roll"])
 
+    def test_round_increment_preserves_history(self):
+        root = self._copy_assets()
+        counter = {"n": 0}
+        def fake(role):
+            counter["n"] += 1
+            parsed = review.parse_role_json(json.dumps(role_payload(role, 3.4)), role, self.rubric)
+            return parsed, {"role": role, "session_id": f"s-{counter['n']}", "model": {"provider": "fake", "model": "x"}}
+        d1, m1, e1 = review.run_review("al2618_hardness", root=root, obsidian_dir=root / "vault", fake_role_runner=fake)
+        self.assertIsNone(e1)
+        acceptance = root / "tasks" / "al2618_hardness" / "acceptance.md"
+        acceptance.write_text(acceptance.read_text(encoding="utf-8") + "\n- 修订说明：补充检查。\n", encoding="utf-8")
+        d2, m2, e2 = review.run_review("al2618_hardness", root=root, obsidian_dir=root / "vault", fake_role_runner=fake)
+        self.assertIsNone(e2)
+        self.assertEqual(m1["round"], 1)
+        self.assertEqual(m2["round"], 2)
+        self.assertNotEqual(m1["review_id"], m2["review_id"])
+        self.assertTrue(d1.is_dir() and d2.is_dir())
+        old = json.loads((d1 / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(old["round"], 1)
+        self.assertNotEqual(set(m1["sessions"].values()), set(m2["sessions"].values()))
+
+    def test_decide_requires_human_review_and_approve(self):
+        root = self._copy_assets()
+        def fake_low(role):
+            parsed = review.parse_role_json(json.dumps(role_payload(role, 3.0)), role, self.rubric)
+            return parsed, {"role": role, "session_id": f"low-{role}", "model": {"provider": "fake", "model": "x"}}
+        d1, m1, e1 = review.run_review("al2618_hardness", root=root, obsidian_dir=root / "vault", fake_role_runner=fake_low)
+        self.assertIsNone(e1)
+        self.assertEqual(m1["decision"], "REVISE")
+        with self.assertRaises(ValueError):
+            review.decide_review(m1["review_id"], "approve", root=root)
+        d1b, m1b = review.decide_review(m1["review_id"], "revise", note="补充数值基准", root=root, obsidian_dir=root / "vault")
+        self.assertEqual(m1b["status"], "revise_requested")
+        self.assertFalse(m1b["approved_for_roll"])
+        self.assertIn("补充数值基准", (d1b / "report.md").read_text(encoding="utf-8"))
+
+        def fake_high(role):
+            parsed = review.parse_role_json(json.dumps(role_payload(role, 3.4)), role, self.rubric)
+            return parsed, {"role": role, "session_id": f"high-{role}", "model": {"provider": "fake", "model": "x"}}
+        d2, m2, e2 = review.run_review("al2618_hardness", root=root, obsidian_dir=root / "vault", fake_role_runner=fake_high)
+        self.assertIsNone(e2)
+        self.assertEqual(m2["decision"], "HUMAN_REVIEW")
+        self.assertFalse(m2["approved_for_roll"])
+        d2b, m2b = review.decide_review(m2["review_id"], "approve", note="人工复核通过", root=root, obsidian_dir=root / "vault")
+        self.assertTrue(m2b["approved_for_roll"])
+        self.assertEqual(m2b["status"], "approved")
+        self.assertEqual(m2b["human_decision"]["decision"], "approve")
+        found_dir, found = review.resolve_review(m2["review_id"], root=root)
+        self.assertEqual(found["approved_for_roll"], True)
+        self.assertTrue((root / "vault" / f"{m2['created_at'][:10]}-al2618_hardness-{m2['review_id']}.md").is_file())
+        with self.assertRaises(ValueError):
+            review.decide_review("no-such-review", "reject", root=root)
+
     def test_run_review_error_is_not_pass(self):
         root = self._copy_assets()
         def fake(role):

@@ -704,3 +704,44 @@ def run_review(task_id: str, root=None, config=None, obsidian_dir=None, timeout=
     write_review_artifacts(review_dir, manifest, rubric)
     sync_review_report(manifest, review_dir, root, obsidian_dir=obsidian_dir)
     return review_dir, manifest, None
+
+
+# ---------------------------------------------------------------------------
+# R3: human decisions and review lookup
+# ---------------------------------------------------------------------------
+
+HUMAN_DECISIONS = ("approve", "revise", "reject")
+
+
+def resolve_review(review_id: str, root=None):
+    root = Path(root) if root else Path(__file__).resolve().parent
+    p = Path(review_id).expanduser()
+    if p.is_dir() and (p / "manifest.json").is_file():
+        return p, json.loads((p / "manifest.json").read_text(encoding="utf-8"))
+    for mp in sorted((root / "reviews").glob("*/*/manifest.json")):
+        try:
+            data = json.loads(mp.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        if data.get("review_id") == review_id or mp.parent.name == review_id:
+            return mp.parent, data
+    return None, None
+
+
+def decide_review(review_id: str, decision: str, note: str = "", root=None, obsidian_dir=None):
+    """Record a human decision. Only approve sets approved_for_roll=true."""
+    if decision not in HUMAN_DECISIONS:
+        raise ValueError(f"decision must be one of {HUMAN_DECISIONS}")
+    root = Path(root) if root else Path(__file__).resolve().parent
+    review_dir, manifest = resolve_review(review_id, root=root)
+    if manifest is None:
+        raise ValueError(f"review not found: {review_id}")
+    if decision == "approve" and manifest.get("decision") != "HUMAN_REVIEW":
+        raise ValueError(f"cannot approve review with decision={manifest.get('decision')}")
+    manifest["human_decision"] = {"decision": decision, "note": note or "", "at": now_iso()}
+    manifest["approved_for_roll"] = decision == "approve"
+    manifest["status"] = {"approve": "approved", "revise": "revise_requested", "reject": "rejected"}[decision]
+    rubric = load_rubric(root / "review_rubric.json") if (root / "review_rubric.json").is_file() else load_rubric()
+    write_review_artifacts(review_dir, manifest, rubric)
+    sync_review_report(manifest, review_dir, root, obsidian_dir=obsidian_dir)
+    return review_dir, manifest
