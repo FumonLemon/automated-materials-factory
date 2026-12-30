@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 import orchestrator as core  # noqa: E402
 from batch import batch_run, retry_run  # noqa: E402
 from draft_task import draft_task  # noqa: E402
+from forge_runner import load_manifest, run_forge  # noqa: E402
 from hermes_agents import HermesResearcher, HermesScientist  # noqa: E402
 from replay import build_replay  # noqa: E402
 from report import build_report  # noqa: E402
@@ -223,6 +224,29 @@ def cmd_review_decide(args):
     return 0
 
 
+def cmd_forge(args):
+    root = core.get_root()
+    config = core.load_config()
+    roles = tuple(r.strip() for r in args.roles.split(",") if r.strip())
+    if args.init_only:
+        from forge_runner import init_source
+        sdir, manifest = init_source(args.source_id, root=root, config=config)
+        print(f"forge_dir: {sdir}")
+        print(f"status: {manifest.get('status')}")
+        return 0
+    try:
+        result = run_forge(args.source_id, root=root, config=config, roles=roles, timeout=args.timeout)
+    except Exception as exc:  # noqa: BLE001
+        print(f"error: forge failed: {exc}", file=sys.stderr)
+        return 1
+    print(f"source_id: {args.source_id}")
+    for role, meta in result.items():
+        print(f"{role}: {meta.get('status')}  session={meta.get('session_id')}")
+    manifest = load_manifest(args.source_id, root)
+    print(f"status: {manifest.get('status')}  manifest: {root / 'forge' / args.source_id / 'forge_manifest.json'}")
+    return 0
+
+
 def cmd_batch(args):
     root = core.get_root()
     config = core.load_config()
@@ -306,6 +330,13 @@ def main(argv=None):
     p_decide.add_argument("--decision", choices=["approve", "revise", "reject"], required=True)
     p_decide.add_argument("--note", default="")
     p_decide.set_defaults(func=cmd_review_decide)
+
+    p_forge = sub.add_parser("forge", help="Task Forge minimal runner (analyst/architect)")
+    p_forge.add_argument("source_id")
+    p_forge.add_argument("--roles", default="analyst,architect")
+    p_forge.add_argument("--init-only", action="store_true")
+    p_forge.add_argument("--timeout", type=int, default=None)
+    p_forge.set_defaults(func=cmd_forge)
 
     p_replay = sub.add_parser("replay", help="render a run conversation to Markdown in the Obsidian vault")
     p_replay.add_argument("target", help="run_id or path to run directory")
