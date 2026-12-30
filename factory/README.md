@@ -17,6 +17,9 @@ factory/
 ├── replay.py            # 对话回放导出
 ├── batch.py             # 批量队列、重试、统计与跨 run 去重
 ├── draft_task.py        # 选题机器人草稿生成
+├── source_radar.py      # 题源雷达：Zenodo/OpenAlex 元数据与硬门槛检查
+├── forge_rubric.json    # 题源准入/评分与 Forge 限额
+├── forge_runner.py      # Task Forge 最小 runner（analyst/architect/solver/auditor/review）
 ├── review.py            # 三角色评审：precheck/独立会话/汇总/人工决定/报告
 ├── review_rubric.json   # 评审 rubric 与门槛（可校准）
 ├── prompts/
@@ -56,6 +59,10 @@ bin/factory replay <run_id>                       # 导出对话回放到 Obsidi
 bin/factory review <task_id>                      # 三角色独立评审
 bin/factory review-show <review_id>               # 查看评审报告
 bin/factory review-decide <review_id> --decision approve|revise|reject --note "..."
+bin/factory forge <source_id> --roles analyst,architect   # Task Forge 最小 runner
+bin/factory forge <source_id> --roles solver
+bin/factory forge <source_id> --roles auditor
+bin/factory forge-review <source_id>                      # 候选送三角色评审（副本翻 not_for_upload）
 ```
 
 > M3 起 `run` 默认使用真实 Hermes 后端（scientist 只读视图 + researcher workspace）；`--backend fake` 仅用于离线测试框架。
