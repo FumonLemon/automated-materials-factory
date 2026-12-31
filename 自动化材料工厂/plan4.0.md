@@ -1,6 +1,6 @@
 ---
 tags: [项目计划, 自动化材料工厂, 题包冲刺, Roll]
-status: 待确认
+status: 执行中
 created: 2026-12-31
 ---
 
@@ -29,15 +29,13 @@ Roll 目标：每个通过并获批的题包先产出一条候选轨迹；最低
 
 ### 已有题包
 
-`factory/tasks/` 当前有 5 个目录：
+`factory/tasks/` 当前有 3 个正式题包目录（`_smoke`、`draft-al2618` 已于 2026-12-31 删除）：
 
 | 题包 | 状态 |
 |---|---|
 | `al2618_hardness` | 已评审 `HUMAN_REVIEW`，总分 90.42，可进入人工确认 |
 | `al2618_repeatability` | 已评审 `REVISE`，总分 76.25 |
 | `al2618_hightemp` | 已评审 `REVISE`，总分 80.83 |
-| `_smoke` | 冒烟题，`not_for_upload=true`，不可作为正式交付 |
-| `draft-al2618` | 草稿，`not_for_upload=true`，不可作为正式交付 |
 
 ### Forge 候选题包
 
