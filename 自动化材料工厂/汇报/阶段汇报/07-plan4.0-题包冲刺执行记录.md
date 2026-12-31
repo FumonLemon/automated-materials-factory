@@ -58,4 +58,13 @@ created: 2026-12-31
   - `ti64_lpbf_2022`：95.42，`20261231-2141-ti64_lpbf_psp-r3`
   - `mg_zn_y_2024`：96.67，`20261231-2143-mg_zn_y_rs_xrd-r3`
 - 注意：`mg` 的 r1 评审曾怀疑 I-T4/RSHP-T6 标签互换，修复 agent 逐列复算确认原始数值正确，未按错误意见反转；已在题包中加入逐谱复算表与列顺序声明。
-- 化工 5 源、医疗 5 源已由 4 个并行 builder 送 Forge；待结果回来后做统一评审收口与审批简报。
+- 化工 5 源、医疗 5 源已由 4 个并行 builder 送 Forge；全部 10 个候选达到 `HUMAN_REVIEW`。
+
+## 阶段 3：评审收口（完成，等待人工审批）
+
+- 每个领域 5 条准合格，共 **15 条**；全部 `validate-task` PASS、无 blocker、总分 ≥85、三角色 ≥75、`HUMAN_REVIEW`；无 `not_for_upload` 改动，未复制到正式题库，未 Roll。
+- 化工两条残余 major 的收口：
+  - `uio66_os_coating_capacity_selectivity`：按 r5 `20261231-2253-...-r5` 收口 91.25（93.75 / 95.0 / 85.0）；修复 PFPA 链长 C3、链长 6 点口径、最大 qe 单重复/组均值口径、缺失派生脚本引用、答案泄漏；0 blocker。
+  - `merocyanine_dimer_three_path`：按 r4 `20261231-2247-...-r4` 收口 98.75（100 / 96.25 / 100）；修复验收高浓度 K 区间与参考不一致；0 major/0 blocker。
+- 审批简报已更新：`汇报/题包审批/题包审批列表.md`，含 15 张内容卡（题目、来源许可、研究问题、三阶段、参考结论、验收、评审意见、人工决定栏）。
+- 当前最终合格 0 条，待用户统一审批；未批准前 `approved_for_roll=false`、`not_for_upload=true`，不进入 Roll 或上传。
