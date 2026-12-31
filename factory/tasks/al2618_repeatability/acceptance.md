@@ -1,4 +1,6 @@
-- `submission/report.md` 存在，引用 `individual_short.csv`、`individual_long.csv`、`individual_T61.csv` 与具体数值。
-- `evidence/` 至少一张含每条件 n、均值、样本标准差、极差的 CSV；有可复现代码。
-- 报告给出典型标准差范围，并比较温度间差异与测量波动，给出单次测量是否足够的结论。
-- 报告包含数据来源（Zenodo 6787085，CC-BY-4.0）与局限。
+- `submission/report.md` 存在，引用 `individual_short.csv`、`individual_long.csv`、`individual_T61.csv` 与具体 specimen_id/行级数值。
+- `evidence/` 至少一张含每条件 n、均值、样本标准差、极差的 CSV；有可复现代码（给出可运行入口，如 `python3` 脚本，且只读公开数据即可重生成证据表）。
+- 报告给出全部 HP 时效条件的标准差最小–最大范围（含端点条件或数值），并说明取整到 1 HBW 的条件（含 190°C 低小时段外的大部分条件）所造成的低 sd 量化下限。
+- 报告用至少一个具体数值比较温度间硬度差与组内标准差（给出差值与 sd 的倍数关系），并显式给出“单次测量是否足以区分相邻时间点 1–2 HBW 差异”的结论。
+- 按 `quality_spec.md` 给出判定 A、判定 B 的逐项结论与依据（声明所用 sd 合并规则），以及达到标准误 ≤1 HBW 所需重复次数 n 的估计。
+- 报告包含 T61 初始态与 HP-160-10m 的基准比较、数据来源（Zenodo 6787085，CC-BY-4.0）与局限（至少含 n=5 为同一试样块内重复性、缺少试样间/操作员间方差）。
