@@ -1,0 +1,207 @@
+{
+  "batch_id": "20261231-2258-batch",
+  "stats": {
+    "batch_id": "20261231-2258-batch",
+    "created_at": "2026-12-31T23:39:13+08:00",
+    "backend": "hermes",
+    "workers": 2,
+    "max_turns": 10,
+    "total": 15,
+    "done": 15,
+    "failed": 0,
+    "validation_passed": 15,
+    "validation_pass_rate": 1.0,
+    "avg_turns": 4.27,
+    "similar_pairs": 0,
+    "similar_pair_examples": [],
+    "failure_reasons": []
+  },
+  "runs": [
+    {
+      "task_id": "al2618_hardness",
+      "run_id": "20261231-2258-al2618_hardness",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2258-al2618_hardness",
+      "status": "done",
+      "turns": 6,
+      "stage": 3,
+      "researcher_session_id": "local-369149cccc2ff6d75b3d856635e0fd10ef7cabaca7cae5d196b78c07f66f5d93",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "uio66_os_coating_capacity_selectivity",
+      "run_id": "20261231-2258-uio66_os_coating_capacity_selectivity",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2258-uio66_os_coating_capacity_selectivity",
+      "status": "done",
+      "turns": 4,
+      "stage": 3,
+      "researcher_session_id": "local-02fe721f72a0d4f5c7028d4756b6247cd8fa1b288bb25742df95309d8deabdf1",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": [
+        "sensitive_scan"
+      ]
+    },
+    {
+      "task_id": "exnoac_txa_timing",
+      "run_id": "20261231-2302-exnoac_txa_timing",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2302-exnoac_txa_timing",
+      "status": "done",
+      "turns": 4,
+      "stage": 3,
+      "researcher_session_id": "local-7ff335819b114b03379bfa4693dfc1f4558083e6b3524938780f8d9e6b77cf0c",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "al2618_repeatability",
+      "run_id": "20261231-2303-al2618_repeatability",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2303-al2618_repeatability",
+      "status": "done",
+      "turns": 5,
+      "stage": 3,
+      "researcher_session_id": "local-0b242b7821045828d0d51591ba1cf59e4c65bd2526e9b022a6065f7de7ae593e",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "eis_warburg_2d_vs_3d_model_selection",
+      "run_id": "20261231-2305-eis_warburg_2d_vs_3d_model_selection",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2305-eis_warburg_2d_vs_3d_model_selection",
+      "status": "done",
+      "turns": 4,
+      "stage": 3,
+      "researcher_session_id": "local-e89f2d6f328c67f6e21cb097c630eb8e2e3242c761b82be2640aa531f1f34bbc",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": [
+        "sensitive_scan"
+      ]
+    },
+    {
+      "task_id": "pediatric_htn_reference_standards",
+      "run_id": "20261231-2308-pediatric_htn_reference_standards",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2308-pediatric_htn_reference_standards",
+      "status": "done",
+      "turns": 3,
+      "stage": 3,
+      "researcher_session_id": "local-e68116e0ffa0986847ad6a831b4d8415efb04e42e62ede818339cdbe4c1686ca",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "al2618_hightemp",
+      "run_id": "20261231-2309-al2618_hightemp",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2309-al2618_hightemp",
+      "status": "done",
+      "turns": 3,
+      "stage": 3,
+      "researcher_session_id": "local-1bc37c6bafb3fafcf319942fdea551d97497f6ef702f3b7f95f414018a4cacce",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "merocyanine_dimer_three_path",
+      "run_id": "20261231-2312-merocyanine_dimer_three_path",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2312-merocyanine_dimer_three_path",
+      "status": "done",
+      "turns": 6,
+      "stage": 3,
+      "researcher_session_id": "local-8ea90ac0bba909005a5f815b72b0df8a60275943e563fbd16a2699d563368286",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": [
+        "sensitive_scan"
+      ]
+    },
+    {
+      "task_id": "hsd1_blood_bile_acid_biomarker",
+      "run_id": "20261231-2313-hsd1_blood_bile_acid_biomarker",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2313-hsd1_blood_bile_acid_biomarker",
+      "status": "done",
+      "turns": 4,
+      "stage": 3,
+      "researcher_session_id": "local-4e7bed9ccb68fac18a7d30efcf565e51ac7f8dacfb656c737677e0a94e38b2de",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "ti64_lpbf_psp",
+      "run_id": "20261231-2321-ti64_lpbf_psp",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2321-ti64_lpbf_psp",
+      "status": "done",
+      "turns": 3,
+      "stage": 3,
+      "researcher_session_id": "local-651592c083ba11489807cf08c8d4e2f8387c52ea18253c8439d828abd0628e5c",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "rde_oer_bubble_vs_passivation",
+      "run_id": "20261231-2323-rde_oer_bubble_vs_passivation",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2323-rde_oer_bubble_vs_passivation",
+      "status": "done",
+      "turns": 4,
+      "stage": 3,
+      "researcher_session_id": "local-206c7970909c2015a3f17466931addf31dec70544f3066264d977e73f15fa957",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "tomobreast_2020_lungheart",
+      "run_id": "20261231-2324-tomobreast_2020_lungheart",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2324-tomobreast_2020_lungheart",
+      "status": "done",
+      "turns": 5,
+      "stage": 3,
+      "researcher_session_id": "local-f2634675e2d73d039144e76d95af85443bd937fca43f3ac66f96665e22b1be3a",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "mg_zn_y_rs_xrd",
+      "run_id": "20261231-2329-mg_zn_y_rs_xrd",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2329-mg_zn_y_rs_xrd",
+      "status": "done",
+      "turns": 5,
+      "stage": 3,
+      "researcher_session_id": "local-faf606ca0081cfef7765975fa7c59f58b9663e0bcffec93c03be0c781b561490",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "pim_sbf_mb_adsorption",
+      "run_id": "20261231-2331-pim_sbf_mb_adsorption",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2331-pim_sbf_mb_adsorption",
+      "status": "done",
+      "turns": 3,
+      "stage": 3,
+      "researcher_session_id": "local-d732150c4b43ea83eb827cccb32b678510c713395c2682996e7395bbdd88bab3",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    },
+    {
+      "task_id": "altitude_neocytolysis_erythropoiesis",
+      "run_id": "20261231-2333-altitude_neocytolysis_erythropoiesis",
+      "run_dir": "/Users/lemonfumo/vibe/自动化材料工厂/factory/runs/20261231-2333-altitude_neocytolysis_erythropoiesis",
+      "status": "done",
+      "turns": 5,
+      "stage": 3,
+      "researcher_session_id": "local-df5a9d2a2276b7d09f282d9b02a6bf87f8a07c78761c7efa9c93fee594a7edf2",
+      "error": null,
+      "validation_passed": true,
+      "validation_failed": []
+    }
+  ]
+}

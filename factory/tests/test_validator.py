@@ -78,6 +78,13 @@ class TestValidator(unittest.TestCase):
         self.assertIn("sensitive_scan", failed)
         self.assertIn("answer_leak", failed)
 
+    def test_decimal_number_not_phone(self):
+        (self.run / "workspace" / "data" / "a.csv").write_text(
+            "x,y\n1,1.18265993266\n2,65.9680948945988\n", encoding="utf-8"
+        )
+        res = validate_run(self.run, task_dir=self.task, db_path=self.db)
+        self.assertTrue(res["passed"], res["checks"])
+
     def test_stage_incomplete_fails(self):
         m = json.loads((self.run / "manifest.json").read_text(encoding="utf-8"))
         m["stage"] = 1

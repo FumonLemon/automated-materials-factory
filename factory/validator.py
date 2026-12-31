@@ -24,7 +24,7 @@ SECRET_PATTERNS = [
     ("aws_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
     ("generic_secret", re.compile(r"(?i)\b(?:api[_-]?key|token|password|passwd|secret)\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{8,}")),
     ("email", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
-    ("phone_cn", re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")),
+    ("phone_cn", re.compile(r"(?<![\d.])1[3-9]\d{9}(?![\d.])")),
 ]
 TRAINING_DIRS = {"checkpoints", "datasets", "artifacts", "runs"}
 

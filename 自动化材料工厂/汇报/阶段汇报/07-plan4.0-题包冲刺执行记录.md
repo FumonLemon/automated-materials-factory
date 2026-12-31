@@ -73,3 +73,5 @@ created: 2026-12-31
 
 - 15 条获批题包全部进入 Roll 队列；拟用 `bin/factory batch <15 task_ids> --workers 2 --max-turns 10`，优先保证材料/化工/医疗覆盖。
 - Roll 结果回来后逐条 `validate`、`report`、`replay` 检查，低质量或空泛运行不纳入可上传清单；未上传 Trace Dock。
+- Roll 批次 `20261231-2258-batch` 已结束：15/15 done，0 failed，平均 4.27 turns，跨 run 相似消息对 0；先用 workers=2 并发（未重启改并发）。初次 12/15 校验通过，3 个 FAIL 均为 `phone_cn` 正则误匹配小数值；已修复 validator 并重跑，15/15 PASS。
+- 已对 15 个 run 生成 `运行报告.md` 与 `对话回放.md`，保存于 `汇报/运行记录/<run_id>/`；下一步做最终可上传候选清单与人工质量确认（未上传 Trace Dock）。
