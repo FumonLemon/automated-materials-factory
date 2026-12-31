@@ -1,0 +1,1 @@
+阶段 1：探索与发现。公开 `processing_conditions.csv` 与 `mechanical_summary.csv`（42 组 P/V/LED/力学均值与标准差）。计算 UTS、YS、延伸率、Vickers 硬度、弹性模量的范围；找出最高/最低 UTS 与延伸率的参数组；比较 P、V、LED 与力学指标的关系。写出 `submission/report.md` 与 `evidence/` 汇总表，保留可复现代码。不要凭空断言孔隙或晶粒机制——本阶段还没有这些数据，只提出下一步要检验的候选解释。

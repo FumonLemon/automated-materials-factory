@@ -1,0 +1,56 @@
+series,source_file,n_points,p_over_p0_max,max_uptake_raw,uptake_at_p0_1_raw,uptake_at_p0_9_raw
+UiO66ads,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,76,0.9403,15.41694766,9.916276356,14.29328197
+UiO66des,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,66,0.9403,15.41694766,9.943465159,14.50244283
+UiO66OSads,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,75,0.979951522,14.91486724,12.56952116,13.87367202
+UiO66OSdes,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,15,0.979951522,14.91486724,12.43852893,14.01718252
+UiO66PFOAads,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,66,0.982324793,8.085248421,6.72751002,7.095576832
+UiO66PFOAdes,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,15,0.982324793,8.085248421,6.652849005,7.218522071
+UiO66PFOSads,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,59,0.979657666,9.028340373,6.800470526,7.504480338
+UiO66PFOSdes,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,15,0.979657666,9.028340373,6.792845945,7.651899294
+UiO66GenXads,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,46,0.983035274,2.824538052,2.042821798,2.330083008
+UiO66GenXdes,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,15,0.983035274,2.824538052,2.189980957,2.422703026
+UiO66-OS-PFOAads,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,78,0.98375815,13.50170477,11.9747007,12.55137271
+UiO66-OS-PFOAdes,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,15,0.98375815,13.50170477,11.8010396,12.5953541
+UiO66-OS-PFOSads,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,78,0.979876598,14.37207233,12.25946423,13.14620852
+UiO66-OS-PFOSdes,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,15,0.979876598,14.37207233,12.11103292,13.08247703
+UiO-66-OS-GenX ads,N2 77 K Isotherms_UiO-66 and -OS coating effects on PFAS sorption isotherms.csv,81,0.977917663,15.70533577,12.60045936,13.80879312
+UiO66F4ads,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,76,0.9403,15.41694766,9.916276356,14.29328197
+UiO66F4des,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,66,0.9403,15.41694766,9.943465159,14.50244283
+UiO66F4OSads,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,46,0.879636171,11.55221291,5.079823813,11.55221291
+UiO66F4OSdes,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,15,0.97689343,11.55221291,4.849774049,9.047892668
+UiO66F4PFOAads,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,67,0.982656861,10.11697078,7.31404303,8.79648232
+UiO66F4PFOAdes,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,15,0.982656861,10.11697078,7.387802553,9.275404571
+UiO66F4PFOSads,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,63,0.979585031,10.9549628,7.233891896,9.066844859
+UiO66F4PFOSdes,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,15,0.979585031,10.9549628,7.231183975,9.566656834
+UiO66F4GenXads,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,61,0.981186949,9.865509831,6.544269537,8.28409593
+UiO66F4GenXdes,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,15,0.981186949,9.865509831,6.406847004,8.812780186
+UiO66F4-OS-PFOAads,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,61,0.979741986,13.99451117,6.302248188,10.10215638
+UiO66F4-OS-PFOAdes,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,15,0.979741986,13.99451117,6.436301251,11.88716984
+UiO66F4-OS-PFOSads,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,57,0.980319356,10.55959082,5.584969492,7.490633641
+UiO66F4-OS-PFOSdes,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,15,0.980319356,10.55959082,5.575998171,8.844430773
+UiO-66-(F)4-OS-GenX ads,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,63,0.979215066,14.21597284,6.541791184,10.29657299
+UiO-66-(F)4-OS-GenX des,N2 77 K Isotherms_UiO-66-(F)4 and (F)4-OS coating effects on PFAS sorption isotherms.csv,15,0.979215066,14.21597284,6.654317844,12.06489402
+UiO66F4ads,N2 77 K Isotherms_UiO-66-(F)4_PDMS and OS coating.csv,76,0.9403,15.41694766,9.916276356,14.29328197
+UiO66F4des,N2 77 K Isotherms_UiO-66-(F)4_PDMS and OS coating.csv,66,0.9403,15.41694766,9.943465159,14.50244283
+UiO66F4_PDMS coated ads,N2 77 K Isotherms_UiO-66-(F)4_PDMS and OS coating.csv,86,0.947460551,7.060137851,5.499373689,6.437686883
+UiO66F4_PDMS coated des,N2 77 K Isotherms_UiO-66-(F)4_PDMS and OS coating.csv,50,0.947460551,7.060137851,5.592281603,6.710580794
+UiO66F4_OS coated ads,N2 77 K Isotherms_UiO-66-(F)4_PDMS and OS coating.csv,48,0.97689343,11.55221291,4.818765967,7.948302935
+UiO66F4_OS coated des,N2 77 K Isotherms_UiO-66-(F)4_PDMS and OS coating.csv,15,0.97689343,11.55221291,4.849774049,9.047892668
+UiO66NH2ads,N2 77 K Isotherms_UiO-66-NH2 PDMS and OS coating.csv,76,0.93378467,15.18100343,13.47375958,14.85530921
+UiO66NH2des,N2 77 K Isotherms_UiO-66-NH2 PDMS and OS coating.csv,49,0.93378467,15.18100343,13.42669371,14.79805116
+UiO66NH2_PDMS coated ads,N2 77 K Isotherms_UiO-66-NH2 PDMS and OS coating.csv,70,0.938378776,2.211333354,0.836861214,1.499226201
+UiO66NH2_PDMS coated des,N2 77 K Isotherms_UiO-66-NH2 PDMS and OS coating.csv,49,0.938378776,2.211333354,1.017823386,1.844247972
+UiO66NH2_OS coated ads,N2 77 K Isotherms_UiO-66-NH2 PDMS and OS coating.csv,53,0.978765203,8.206066429,6.543021171,7.369738327
+UiO66NH2_OS coated des,N2 77 K Isotherms_UiO-66-NH2 PDMS and OS coating.csv,15,0.978765203,8.206066429,6.567926997,7.51949829
+UiO66NO2ads,N2 77 K Isotherms_UiO-66-NO2 PDMS and OS coating.csv,74,0.932341917,10.91894268,9.565435376,10.71062744
+UiO66NO2des,N2 77 K Isotherms_UiO-66-NO2 PDMS and OS coating.csv,45,0.932341917,10.91894268,9.544901484,10.63744752
+UiO66NO2_PDMS coated ads,N2 77 K Isotherms_UiO-66-NO2 PDMS and OS coating.csv,83,0.944274044,5.787918478,5.003450726,5.353787554
+UiO66NO2_PDMS coated des,N2 77 K Isotherms_UiO-66-NO2 PDMS and OS coating.csv,50,0.944274044,5.787918478,5.032379999,5.478848247
+UiO66NO2_OS coated ads,N2 77 K Isotherms_UiO-66-NO2 PDMS and OS coating.csv,57,0.979720275,8.368776935,6.285593229,7.20985274
+UiO66NO2_OS coated des,N2 77 K Isotherms_UiO-66-NO2 PDMS and OS coating.csv,15,0.979720275,8.368776935,6.350191691,7.422464626
+UiO66ads,N2 77 K Isotherms_UiO-66_PDMS and OS coating.csv,76,0.932476672,17.70392549,15.39119171,17.30897234
+UiO66des,N2 77 K Isotherms_UiO-66_PDMS and OS coating.csv,46,0.932476672,17.70392549,15.34346439,17.19470541
+UiO66_PDMS coated ads,N2 77 K Isotherms_UiO-66_PDMS and OS coating.csv,86,0.943006489,7.999500928,6.880353649,7.507743303
+UiO66_PDMS coated des,N2 77 K Isotherms_UiO-66_PDMS and OS coating.csv,50,0.943006489,7.999500928,6.891016281,7.629629593
+UiO66_OS coated ads,N2 77 K Isotherms_UiO-66_PDMS and OS coating.csv,78,0.98375815,13.50170477,11.9747007,12.55137271
+UiO66_OS coated des,N2 77 K Isotherms_UiO-66_PDMS and OS coating.csv,15,0.98375815,13.50170477,11.8010396,12.5953541

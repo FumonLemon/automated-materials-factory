@@ -1,0 +1,8 @@
+{
+  "task_id": "rde_oer_bubble_vs_passivation",
+  "title": "RDE 析氧稳定性测试中的电位飙升：气泡堵塞还是 Ti 基底钝化？",
+  "not_for_upload": false,
+  "leak_markers": [
+    "RDE_OER_PRIVATE_REF_9K2D"
+  ]
+}

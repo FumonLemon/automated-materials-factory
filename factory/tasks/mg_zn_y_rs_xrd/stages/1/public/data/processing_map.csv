@@ -1,0 +1,8 @@
+before_extrusion,solidification_processing,heat_treatment,after_extrusion
+I,Casting,-,IEx
+IT4,Casting,540 °C/72h,IT4Ex
+IT6,Casting,540 °C/72h + 350 °C/12h,IT6Ex
+RS,Rapid solidification,-,-
+RSHP,Rapid solidification + hot press 350 °C,-,RSEx
+RSHPT4,Rapid solidification + hot press 350 °C,540 °C/72h,RST4Ex
+RSHPT6,Rapid solidification + hot press 350 °C,540 °C/72h + 350 °C/12h,RST6Ex

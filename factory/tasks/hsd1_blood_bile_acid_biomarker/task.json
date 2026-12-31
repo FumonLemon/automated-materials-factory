@@ -1,0 +1,9 @@
+{
+  "task_id": "hsd1_blood_bile_acid_biomarker",
+  "title": "血 GUDCA/G7oxoLCA 比值能否检测 11β-HSD1 药理抑制？——基线相关、药物反应、独立队列复现与暴露-反应",
+  "not_for_upload": false,
+  "leak_markers": [
+    "HSD1_BAP_RATIO_REF_4K7Q",
+    "G7OXOLCA_REF_DENOM_9M3T"
+  ]
+}

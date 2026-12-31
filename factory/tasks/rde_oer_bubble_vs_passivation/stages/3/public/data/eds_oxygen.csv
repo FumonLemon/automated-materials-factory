@@ -1,0 +1,11 @@
+t_min,region,O_wt_pct,error_wt_pct,source_panel
+0.0,catalyst-free,0.3,0.11,Fig.5F
+5.0,catalyst-free,0.28,0.151,Fig.5F
+10.0,catalyst-free,0.3075,0.615,Fig.5F
+43.0,catalyst-free,18.4975,1.85291,Fig.5F
+53.0,catalyst-free,29.61333,1.95677,Fig.5F
+0.0,catalyst-coated,0.56333,0.57535,Fig.5F
+5.0,catalyst-coated,0.0625,0.125,Fig.5F
+10.0,catalyst-coated,0.3075,0.615,Fig.5F
+43.0,catalyst-coated,29.27667,1.88739,Fig.5F
+53.0,catalyst-coated,40.1475,0.27109,Fig.5F

@@ -1,0 +1,9 @@
+material,pfas,r2_linearized_pso2
+H,PFOA,0.952
+H,PFOS,0.98
+H-OS,PFOA,0.98
+H-OS,PFOS,0.993
+F4,PFOA,0.862
+F4,PFOS,0.95
+F4-OS,PFOA,0.936
+F4-OS,PFOS,0.927

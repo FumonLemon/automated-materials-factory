@@ -1,0 +1,57 @@
+Treatment,Participant,Sample Type,Visit,Name,Time,Group,Urine.THE,Urine.THF,Urine.a.THF,Urine.aTHF.THF.THE.ratio,Urine.Cortisol.Cortisone.ratio,Urine.THF.THE.ratio,GCDCA,GUDCA,G7oxoLCA,GCDCA.G7oxoLCA.ratio,GUDCA.G7oxoLCA.ratio,ID,AZD4017 uM
+Active,S01,Plasma,Baseline,ASplasma01,Pre-Teatment,Active.Pre,4627,980,1840,0.61,0.87,0.21,294.69,44.91,0.04,6590.74,1004.33,AS_01,0.05
+Active,S03,Plasma,Baseline,ASplasma03,Pre-Teatment,Active.Pre,2664,2312,1197,1.32,1.31,0.87,214.21,84.41,0.17,1240.55,488.85,AS_03,0.05
+Active,S11,Plasma,Baseline,ASplasma13,Pre-Teatment,Active.Pre,1807,734,980,0.95,0.83,0.41,519.91,84.07,0.58,900.32,145.58,AS_13,0.05
+Active,S12,Plasma,Baseline,ASplasma15,Pre-Teatment,Active.Pre,726,525,376,1.24,1.17,0.72,602.67,63.68,0.25,2444.75,258.33,AS_15,0.05
+Active,S14,Plasma,Baseline,ASplasma19,Pre-Teatment,Active.Pre,1729,937,419,0.78,2.20,0.54,412.86,44.84,0.15,2681.73,291.28,AS_19,0.05
+Active,S17,Plasma,Baseline,ASplasma23,Pre-Teatment,Active.Pre,3619,1861,1290,0.87,1.31,0.51,548.00,24.63,0.04,12255.96,550.85,AS_23,0.05
+Active,S19,Plasma,Baseline,ASplasma27,Pre-Teatment,Active.Pre,2258,853,1287,0.95,0.91,0.38,2543.05,336.82,0.58,4381.71,580.35,AS_27,0.05
+Active,S21,Plasma,Baseline,ASplasma31,Pre-Teatment,Active.Pre,4692,2081,2300,0.93,1.84,0.44,264.40,91.14,0.17,1543.96,532.19,AS_31,0.05
+Active,S22,Plasma,Baseline,ASplasma33,Pre-Teatment,Active.Pre,363,60,67,0.35,1.67,0.17,343.84,61.39,0.04,7689.99,1372.90,AS_33,0.05
+Active,S25,Plasma,Baseline,ASplasma38,Pre-Teatment,Active.Pre,1006,878,844,1.71,1.14,0.87,2979.51,181.68,0.30,10004.22,610.01,AS_38,0.05
+Active,S26,Plasma,Baseline,ASplasma40,Pre-Teatment,Active.Pre,4224,999,1747,0.65,0.84,0.24,693.32,113.88,0.12,5689.87,934.58,AS_40,0.05
+Active,S29,Plasma,Baseline,ASplasma44,Pre-Teatment,Active.Pre,3679,712,1972,0.73,1.48,0.19,334.49,62.40,0.14,2422.48,451.95,AS_44,0.05
+Active,S30,Plasma,Baseline,ASplasma46,Pre-Teatment,Active.Pre,2275,575,818,0.61,1.51,0.25,690.26,197.44,0.04,15437.61,4415.75,AS_46,0.05
+Active,S101,Plasma,Baseline,ASplasma48,Pre-Teatment,Active.Pre,1976,381,1169,0.78,0.75,0.19,1150.76,73.24,0.20,5625.09,358.00,AS_48,0.05
+Active,S102,Plasma,Baseline,ASplasma50,Pre-Teatment,Active.Pre,2826,832,1848,0.95,1.58,0.29,2317.92,278.66,0.32,7346.57,883.21,AS_50,0.05
+Active,S103,Plasma,Baseline,ASplasma52,Pre-Teatment,Active.Pre,2809,568,1221,0.64,0.89,0.20,548.77,43.98,0.04,12273.35,983.61,AS_52,0.05
+Active,S105,Plasma,Baseline,ASplasma55,Pre-Teatment,Active.Pre,2153,609,1347,0.91,1.78,0.28,209.25,33.88,0.07,3211.59,520.01,AS_55,0.05
+Active,S01,Plasma,12 weeks,ASplasma02,Post-Treatment,Active.Post,6868,375,978,0.20,0.98,0.05,297.55,31.33,0.65,454.42,47.84,AS_02,115.76
+Active,S03,Plasma,12 weeks,ASplasma04,Post-Treatment,Active.Post,7471,1325,316,0.22,0.74,0.18,933.75,143.98,2.33,399.97,61.67,AS_04,150.60
+Active,S11,Plasma,12 weeks,ASplasma14,Post-Treatment,Active.Post,5885,200,662,0.15,0.59,0.03,635.87,80.18,5.08,125.18,15.78,AS_14,213.74
+Active,S12,Plasma,12 weeks,ASplasma16,Post-Treatment,Active.Post,7012,197,482,0.10,1.03,0.03,378.32,73.47,6.23,60.75,11.80,AS_16,426.97
+Active,S14,Plasma,12 weeks,ASplasma20,Post-Treatment,Active.Post,10465,1140,326,0.14,1.51,0.11,876.88,49.62,1.26,694.87,39.32,AS_20,244.02
+Active,S17,Plasma,12 weeks,ASplasma24,Post-Treatment,Active.Post,10166,1335,313,0.16,2.00,0.13,465.06,11.37,0.45,1035.12,25.31,AS_24,211.76
+Active,S21,Plasma,12 weeks,ASplasma32,Post-Treatment,Active.Post,9149,697,1445,0.23,2.00,0.08,373.40,26.63,0.23,1648.75,117.58,AS_32,483.51
+Active,S22,Plasma,12 weeks,ASplasma34,Post-Treatment,Active.Post,363,60,67,0.35,1.67,0.17,1464.68,93.61,2.46,594.44,37.99,AS_34,442.59
+Active,S25,Plasma,12 weeks,ASplasma39,Post-Treatment,Active.Post,815,120,134,0.31,1.67,0.15,1931.37,196.94,23.85,80.99,8.26,AS_39,453.12
+Active,S26,Plasma,12 weeks,ASplasma41,Post-Treatment,Active.Post,13116,457,1347,0.14,0.79,0.03,1041.80,40.82,0.79,1318.29,51.65,AS_41,359.08
+Active,S29,Plasma,12 weeks,ASplasma45,Post-Treatment,Active.Post,9542,257,1272,0.16,1.43,0.03,283.64,25.29,0.20,1400.75,124.91,AS_45,230.19
+Active,S30,Plasma,12 weeks,ASplasma47,Post-Treatment,Active.Post,8300,191,768,0.12,1.08,0.02,1069.29,123.05,1.81,591.22,68.03,AS_47,344.63
+Active,S101,Plasma,12 weeks,ASplasma49,Post-Treatment,Active.Post,8100,149,621,0.10,0.57,0.02,1538.83,97.57,8.65,177.92,11.28,AS_49,164.23
+Active,S103,Plasma,12 weeks,ASplasma53,Post-Treatment,Active.Post,7489,184,1007,0.16,1.41,0.02,320.03,47.34,3.54,90.46,13.38,AS_53,181.73
+Active,S105,Plasma,12 weeks,ASplasma56,Post-Treatment,Active.Post,7873,292,940,0.16,1.23,0.04,673.28,71.06,5.98,112.51,11.87,AS_56,288.85
+Placebo,S05,Serum,Baseline,ASplasma05,Pre-Teatment,Placebo.Pre,363,60,67,0.35,1.67,0.17,937.36,103.07,0.16,5919.75,650.91,AS_05,0.05
+Placebo,S06,Plasma,Baseline,ASplasma07,Pre-Teatment,Placebo.Pre,3526,1770,1672,0.98,1.17,0.50,2758.90,222.21,0.20,13716.58,1104.77,AS_07,0.05
+Placebo,S09,Plasma,Baseline,ASplasma09,Pre-Teatment,Placebo.Pre,1218,615,1156,1.45,1.83,0.50,4354.26,423.26,0.29,15200.74,1477.59,AS_09,0.05
+Placebo,S10,Plasma,Baseline,ASplasma11,Pre-Teatment,Placebo.Pre,2022,529,1519,1.01,0.74,0.26,727.10,40.48,0.13,5711.24,317.96,AS_11,0.05
+Placebo,S13,Plasma,Baseline,ASplasma17,Pre-Teatment,Placebo.Pre,923,756,855,1.75,2.67,0.82,654.50,132.63,1.36,479.54,97.17,AS_17,0.05
+Placebo,S16,Plasma,Baseline,ASplasma21,Pre-Teatment,Placebo.Pre,4331,2120,744,0.66,0.97,0.49,774.44,261.90,0.12,6503.55,2199.34,AS_21,0.05
+Placebo,S18,Plasma,Baseline,ASplasma25,Pre-Teatment,Placebo.Pre,4400,1384,2708,0.93,0.92,0.31,511.85,94.95,0.14,3693.69,685.20,AS_25,0.05
+Placebo,S20,Plasma,Baseline,ASplasma29,Pre-Teatment,Placebo.Pre,2673,579,1386,0.74,1.43,0.22,277.61,67.97,0.12,2259.78,553.32,AS_29,0.05
+Placebo,S24,Plasma,Baseline,ASplasma36,Pre-Teatment,Placebo.Pre,1205,334,670,0.83,0.96,0.28,904.59,77.84,0.22,4036.80,347.38,AS_36,0.05
+Placebo,S27,Plasma,Baseline,ASplasma42,Pre-Teatment,Placebo.Pre,2080,252,1272,0.73,1.16,0.12,385.63,80.61,0.11,3432.34,717.47,AS_42,0.05
+Placebo,S106,Plasma,Baseline,ASplasma57,Pre-Teatment,Placebo.Pre,1770,761,1037,1.02,0.97,0.43,2126.59,1087.51,0.89,2393.02,1223.76,AS_57,0.05
+Placebo,S206,Plasma,Baseline,ASplasma59,Pre-Teatment,Placebo.Pre,2795,695,1242,0.69,0.54,0.25,858.04,27.53,0.04,19189.97,615.67,AS_59,0.05
+Placebo,S05,Plasma,12 weeks,ASplasma06,Post-Treatment,Placebo.Post,363,60,67,0.35,1.67,0.17,533.31,83.01,0.20,2710.98,421.95,AS_06,0.05
+Placebo,S06,Plasma,12 weeks,ASplasma08,Post-Treatment,Placebo.Post,4853,1931,1441,0.69,1.46,0.40,484.61,207.70,0.14,3367.78,1443.42,AS_08,0.05
+Placebo,S09,Plasma,12 weeks,ASplasma10,Post-Treatment,Placebo.Post,1612,1172,1236,1.49,0.82,0.73,2518.54,236.22,0.27,9446.60,886.02,AS_10,0.05
+Placebo,S10,Plasma,12 weeks,ASplasma12,Post-Treatment,Placebo.Post,1583,473,1423,1.20,0.63,0.30,361.73,39.84,0.12,2913.11,320.83,AS_12,0.05
+Placebo,S13,Plasma,12 weeks,ASplasma18,Post-Treatment,Placebo.Post,2033,1291,1178,1.21,1.75,0.64,563.74,183.48,0.52,1089.68,354.66,AS_18,0.05
+Placebo,S16,Plasma,12 weeks,ASplasma22,Post-Treatment,Placebo.Post,5247,2584,1030,0.69,1.05,0.49,1119.91,372.45,0.18,6233.31,2073.01,AS_22,0.05
+Placebo,S18,Plasma,12 weeks,ASplasma26,Post-Treatment,Placebo.Post,3633,808,1861,0.73,0.73,0.22,593.04,167.30,0.18,3223.75,909.45,AS_26,0.05
+Placebo,S20,Plasma,12 weeks,ASplasma30,Post-Treatment,Placebo.Post,2103,790,1202,0.95,0.67,0.38,1174.84,388.99,0.26,4581.58,1516.94,AS_30,0.05
+Placebo,S24,Plasma,12 weeks,ASplasma37,Post-Treatment,Placebo.Post,1475,316,783,0.75,1.03,0.21,874.09,134.24,0.25,3498.78,537.33,AS_37,0.05
+Placebo,S27,Plasma,12 weeks,ASplasma43,Post-Treatment,Placebo.Post,2578,412,1416,0.71,1.02,0.16,422.02,118.63,0.29,1454.67,408.90,AS_43,0.05
+Placebo,S106,Plasma,12 weeks,ASplasma58,Post-Treatment,Placebo.Post,3570,1089,1595,0.75,0.88,0.31,451.79,204.24,0.29,1535.09,693.96,AS_58,0.05
+Placebo,S206,Plasma,12 weeks,ASplasma60,Post-Treatment,Placebo.Post,2537,696,1150,0.73,0.38,0.27,305.05,9.99,0.16,1852.95,60.70,AS_60,0.05

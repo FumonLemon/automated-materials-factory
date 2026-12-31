@@ -1,0 +1,12 @@
+pfas,headgroup_class,perfluorocarbon_chain_length
+PFBA,carboxylate,4
+PFPA,carboxylate,3
+PFHxA,carboxylate,6
+PFHpA,carboxylate,7
+PFOA,carboxylate,8
+PFNA,carboxylate,9
+PFOS,sulfonate,8
+PFHxS,sulfonate,6
+GenX,ether_carboxylate,6
+ADONA,ether_carboxylate,9
+PFPeA,carboxylate,5

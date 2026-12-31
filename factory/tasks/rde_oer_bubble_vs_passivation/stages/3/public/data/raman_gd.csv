@@ -1,0 +1,11 @@
+t_min,region,GD_intensity_au,error_reported,source_panel
+0.0,catalyst-free,0.47737,0.00302,Fig.5G
+5.0,catalyst-free,0.49109,0.00518,Fig.5G
+10.0,catalyst-free,0.47976,0.00464,Fig.5G
+43.0,catalyst-free,0.91624,0.02449,Fig.5G
+53.0,catalyst-free,0.87854,0.00597,Fig.5G
+0.0,catalyst-coated,0.47142,0.00997,Fig.5G
+5.0,catalyst-coated,0.47872,0.00452,Fig.5G
+10.0,catalyst-coated,0.47487,0.00384,Fig.5G
+43.0,catalyst-coated,0.90485,0.00829,Fig.5G
+53.0,catalyst-coated,0.86293,0.00805,Fig.5G

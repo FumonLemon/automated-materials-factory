@@ -1,0 +1,6 @@
+- `submission/report.md` 存在，引用 `processing_conditions.csv`、`mechanical_summary.csv`、`porosity_summary.csv`、`grain_morphology.csv`、`tensile_replicates.csv`、`vickers_replicates.csv` 与具体数值。
+- `evidence/` 至少包含按 set 的汇总表、孔隙率/晶粒/力学关系分析表；有可复现代码（`analysis.py` 或 `scripts/`）。
+- 阶段 1：报告 UTS/YS/延伸率等范围，指出最高/最低 UTS 与延伸率的参数组（报告须自行从数据检索并给出 set 编号）；讨论 P/V/LED 与力学的关系，线能量密度按数据说明写作 J/m（如换算为 J/mm 须注明除 1000）；不得在尚无孔隙数据时声称已证明孔隙机制。
+- 阶段 2：处理 7 组孔隙缺失，讨论其结构（缺失并不集中在功率/速度端点；请检查这些 set 的 LED/P/V 是否有结构、是否属随机缺失）及删除后比较的偏差；给出 Avizo 孔隙率与 UTS/YS/延伸率关系（至少给出相关系数或分组对照）；比较 Avizo/Archimedes 并说明口径差异，核对并指出 Archimedes 的 sd 列口径可疑（几乎不随均值变化）、不宜用于误差传播。
+- 阶段 3：分析晶粒尺寸与力学关系，说明 as-built L-PBF Ti-6Al-4V 的强度主要由 α′ 马氏体板条/固溶氧控制、prior-beta 晶粒只是替代指标，因此本数据的 Hall-Petch 检验为弱检验、结论不能写成“晶粒尺寸无关”；至少给出一个“晶粒相近、孔隙差异大”的匹配对照（报告须自行从数据检索，不限于特定 set），核对匹配对的工艺（LED/P/V）差异并说明孔隙与工艺/组织仍混杂；核对原始重复表与摘要表的对应，列出差异最大的 set 与数值（量级：UTS 约 14 MPa、Vickers 约 18 HV），说明 4 张子表（Round/Flat × set 1/2）按同一 set 重复试样的合并逻辑与差异来源，并说明摘要表 sd 与 4 行总体标准差的对应关系；给出最终机制判断、局限与可执行验证/工艺建议。
+- 报告包含数据来源（Zenodo 6587905，CC-BY-4.0）与局限，并声明源数据未公开的试验条件（层厚、扫描间距、基板温度、后处理/热历史如去应力退火或 HIP、Vickers 载荷、拉伸试样几何等）；不得把数据声称为本任务原创。

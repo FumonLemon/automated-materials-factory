@@ -1,0 +1,13 @@
+block,chrono_panel,dissolved_ir_panel,sicpms_panel,substrate,dissolved_ir_pct,sicpms_over_sgal
+1,Fig.2A,Fig.2B,Fig.2C,GC,1.9877,50.3081
+1,Fig.2A,Fig.2B,Fig.2C,Au,5.9352,16.8487
+1,Fig.2A,Fig.2B,Fig.2C,Ti,1.076,92.9331
+2,Fig.2D,Fig.2E,Fig.2F,GC,1.3303,75.1723
+2,Fig.2D,Fig.2E,Fig.2F,Au,3.3979,29.4304
+2,Fig.2D,Fig.2E,Fig.2F,Ti,1.7095,58.4966
+3,Fig.2G,Fig.2H,"Fig,2I",GC,1.3905,71.9148
+3,Fig.2G,Fig.2H,"Fig,2I",Au,2.1807,45.8576
+3,Fig.2G,Fig.2H,"Fig,2I",Ti,0.6058,165.0599
+4,Fig.2J,"Fig,2K",Fig.2L,GC,0.7276,137.4371
+4,Fig.2J,"Fig,2K",Fig.2L,Au,2.0524,48.7234
+4,Fig.2J,"Fig,2K",Fig.2L,Ti,0.2842,351.851

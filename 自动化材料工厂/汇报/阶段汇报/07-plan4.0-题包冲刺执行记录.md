@@ -67,4 +67,9 @@ created: 2026-12-31
   - `uio66_os_coating_capacity_selectivity`：按 r5 `20261231-2253-...-r5` 收口 91.25（93.75 / 95.0 / 85.0）；修复 PFPA 链长 C3、链长 6 点口径、最大 qe 单重复/组均值口径、缺失派生脚本引用、答案泄漏；0 blocker。
   - `merocyanine_dimer_three_path`：按 r4 `20261231-2247-...-r4` 收口 98.75（100 / 96.25 / 100）；修复验收高浓度 K 区间与参考不一致；0 major/0 blocker。
 - 审批简报已更新：`汇报/题包审批/题包审批列表.md`，含 15 张内容卡（题目、来源许可、研究问题、三阶段、参考结论、验收、评审意见、人工决定栏）。
-- 当前最终合格 0 条，待用户统一审批；未批准前 `approved_for_roll=false`、`not_for_upload=true`，不进入 Roll 或上传。
+- 当前最终合格 15 条（用户 2026-12-31 全部批准）；15 条已复制到 `factory/tasks/` 并设置 `not_for_upload=false`；开始阶段 4 Roll。
+
+## 阶段 4：Roll（进行中）
+
+- 15 条获批题包全部进入 Roll 队列；拟用 `bin/factory batch <15 task_ids> --workers 2 --max-turns 10`，优先保证材料/化工/医疗覆盖。
+- Roll 结果回来后逐条 `validate`、`report`、`replay` 检查，低质量或空泛运行不纳入可上传清单；未上传 Trace Dock。

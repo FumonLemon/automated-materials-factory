@@ -1,0 +1,25 @@
+source_panel,mode,cycle,reported_value,source_column_label
+Fig.3C,RDE,1,1.60894,Einitial(RHE) / V
+Fig.3C,RDE,2,1.61975,Einitial(RHE) / V
+Fig.3C,RDE,3,1.63229,Einitial(RHE) / V
+Fig.3C,RDE,4,1.64336,Einitial(RHE) / V
+Fig.3C,RDE,5,1.68247,Einitial(RHE) / V
+Fig.3C,RDE,6,1.70415,Einitial(RHE) / V
+Fig.3C,iRDE,1,1.60988,Einitial(RHE) / V
+Fig.3C,iRDE,2,1.61781,Einitial(RHE) / V
+Fig.3C,iRDE,3,1.62612,Einitial(RHE) / V
+Fig.3C,iRDE,4,1.63641,Einitial(RHE) / V
+Fig.3C,iRDE,5,1.65464,Einitial(RHE) / V
+Fig.3C,iRDE,6,1.69443,Einitial(RHE) / V
+Fig.3D,RDE,1,3.40948e-05,Einitial(RHE) / V
+Fig.3D,RDE,2,3.36192e-05,Einitial(RHE) / V
+Fig.3D,RDE,3,4.253e-05,Einitial(RHE) / V
+Fig.3D,RDE,4,5.73622e-05,Einitial(RHE) / V
+Fig.3D,RDE,5,8.31663e-05,Einitial(RHE) / V
+Fig.3D,RDE,6,0.000249176,Einitial(RHE) / V
+Fig.3D,iRDE,1,3.01384e-05,Einitial(RHE) / V
+Fig.3D,iRDE,2,3.20702e-05,Einitial(RHE) / V
+Fig.3D,iRDE,3,3.95415e-05,Einitial(RHE) / V
+Fig.3D,iRDE,4,4.63134e-05,Einitial(RHE) / V
+Fig.3D,iRDE,5,7.68802e-05,Einitial(RHE) / V
+Fig.3D,iRDE,6,0.000210244,Einitial(RHE) / V

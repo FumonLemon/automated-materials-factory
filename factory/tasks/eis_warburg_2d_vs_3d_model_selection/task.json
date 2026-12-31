@@ -1,0 +1,8 @@
+{
+  "task_id": "eis_warburg_2d_vs_3d_model_selection",
+  "title": "一个扩散通道够不够？用 LNMO 薄膜 EIS 与信息准则判别 2D 与 3D 平行扩散 Warburg 模型",
+  "not_for_upload": false,
+  "leak_markers": [
+    "EIS_WARBURG_PRIVATE_REF_7W3Q"
+  ]
+}
