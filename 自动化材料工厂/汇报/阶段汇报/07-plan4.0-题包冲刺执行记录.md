@@ -27,4 +27,35 @@ created: 2026-12-31
   - 医疗 scout：查找 4–5 个公开去标识化论文 + 绑定数据集，写 `factory/forge/med_*`。
   - 材料修题：`al2618_repeatability`、`al2618_hightemp` 按评审报告修复并复审。
   - 材料/Forge 修题：`ti64_lpbf_2022`、`mg_zn_y_2024` 修复并复审。
-- 材料补源（1.5）在现有 5 条修后仍不足时启动。
+- 材料补源（1.5）未启用：现有 5 条材料候选修复后全部达到准合格，已足够覆盖目标。
+
+### 阶段 1 复核结果
+
+| 领域 | source_id | 论文 / 数据 | 许可 | 硬门槛 | 状态 |
+|---|---|---|---|---|---|
+| 材料 | `al2618_hardness` | Zenodo 6787085 / Data in Brief 2023 | CC-BY-4.0 | 既有 | 准合格 90.42 |
+| 材料 | `al2618_repeatability` | Zenodo 6787085 / Data in Brief 2023 | CC-BY-4.0 | 既有 | 准合格 88.75（r5） |
+| 材料 | `al2618_hightemp` | Zenodo 6787085 / Data in Brief 2023 | CC-BY-4.0 | 既有 | 准合格 94.58（r3） |
+| 材料 | `ti64_lpbf_2022` | Zenodo 6587905 / Additive Manufacturing 2022 | CC-BY-4.0 | 既有 | 准合格 95.42（r3） |
+| 材料 | `mg_zn_y_2024` | Zenodo 12720516 / J. Magnesium Alloys 2024 | CC-BY-4.0 | 既有 | 准合格 96.67（r3） |
+| 化工 | `chem_uio66_pfas_2024` | 10.1002/adma.202413120 / Zenodo 12634526 | CC-BY-4.0 | PASS / 93 | 构建中 |
+| 化工 | `chem_eis_warburg_2024` | 10.1149/1945-7111/ad5707 / Zenodo 10497522 | CC-BY-4.0 | PASS / 88 | 构建中 |
+| 化工 | `chem_merocyanine_thermo_2023` | 10.1002/chem.202300359 / Zenodo 7799082 | CC-BY-4.0 | PASS / 91 | 构建中 |
+| 化工 | `chem_rde_oer_2024` | 10.1021/acscatal.4c05447 / Zenodo 16792846 | CC-BY-4.0 | PASS / 92 | 构建中 |
+| 化工 | `chem_pim_mb_2018` | 10.1098/rsos.200741 / Dryad 10.5061/dryad.n2z34tmtq | CC0 | PASS / 83 | 构建中 |
+| 医疗 | `med_exnoac_txa_2021` | 10.1371/journal.pmed.1003601 / Zenodo 4621031 | CC-BY-4.0 | PASS（来源卡） | 构建中 |
+| 医疗 | `med_tomobreast_rt_2022` | 10.3390/cancers14246241 / Zenodo 5919956 | CC-BY-4.0 | PASS（来源卡） | 构建中 |
+| 医疗 | `med_hypertension_children_2022` | 10.3389/fped.2022.877431 / Zenodo 6875087 | CC-BY-4.0 | PASS（来源卡） | 构建中 |
+| 医疗 | `med_altitude_neocytolysis_2022` | 10.1111/apha.13647 / Zenodo 5832507 | CC-BY-4.0 | PASS（来源卡） | 构建中 |
+| 医疗 | `med_hsd1_biomarker_2023` | 10.1111/bph.16251 / Zenodo 8403032 | CC-BY-4.0 | PASS（来源卡） | 构建中 |
+
+## 阶段 2：材料修复与 Forge 构建（进行中）
+
+- 材料 5 条全部达到 `HUMAN_REVIEW`（无 blocker、无 major gate 问题），待人工审批：
+  - `al2618_hardness`：90.42（既有）
+  - `al2618_repeatability`：88.75，`20261231-2133-al2618_repeatability-r5`
+  - `al2618_hightemp`：94.58，`20261231-2131-al2618_hightemp-r3`
+  - `ti64_lpbf_2022`：95.42，`20261231-2141-ti64_lpbf_psp-r3`
+  - `mg_zn_y_2024`：96.67，`20261231-2143-mg_zn_y_rs_xrd-r3`
+- 注意：`mg` 的 r1 评审曾怀疑 I-T4/RSHP-T6 标签互换，修复 agent 逐列复算确认原始数值正确，未按错误意见反转；已在题包中加入逐谱复算表与列顺序声明。
+- 化工 5 源、医疗 5 源已由 4 个并行 builder 送 Forge；待结果回来后做统一评审收口与审批简报。
