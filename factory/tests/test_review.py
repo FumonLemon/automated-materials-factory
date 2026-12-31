@@ -29,6 +29,25 @@ def role_payload(role, score=3.0, blocker=False):
     }
 
 
+def write_minimal_task(task_dir, *, not_for_upload=False, placeholder=False, license_ok=True):
+    task_dir = Path(task_dir)
+    (task_dir / "private").mkdir(parents=True, exist_ok=True)
+    (task_dir / "task.md").write_text("# 测试题\n", encoding="utf-8")
+    (task_dir / "acceptance.md").write_text("PLACEHOLDER\n" if placeholder else "验收条件\n", encoding="utf-8")
+    (task_dir / "provenance.md").write_text("许可待核对\n" if not license_ok else "许可：CC-BY-4.0\n", encoding="utf-8")
+    (task_dir / "private" / "reference.md").write_text("PLACEHOLDER\n" if placeholder else "参考结论\n", encoding="utf-8")
+    for stage in (1, 2, 3):
+        pub = task_dir / "stages" / str(stage) / "public" / "data"
+        pub.mkdir(parents=True, exist_ok=True)
+        (task_dir / "stages" / str(stage) / "goal.md").write_text("PLACEHOLDER\n" if placeholder else "目标\n", encoding="utf-8")
+        (pub / "x.csv").write_text("x\n", encoding="utf-8")
+    (task_dir / "task.json").write_text(json.dumps({
+        "task_id": task_dir.name,
+        "leak_markers": [],
+        "not_for_upload": not_for_upload,
+    }, ensure_ascii=False), encoding="utf-8")
+
+
 class TestReviewPure(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -65,10 +84,14 @@ class TestReviewPure(unittest.TestCase):
         self.assertEqual(review.precheck_task(tasks / "al2618_hardness"), [])
         self.assertEqual(review.precheck_task(tasks / "al2618_repeatability"), [])
         self.assertEqual(review.precheck_task(tasks / "al2618_hightemp"), [])
-        smoke_errors = " ".join(review.precheck_task(tasks / "_smoke"))
+        smoke = self.root / "smoke"
+        write_minimal_task(smoke, not_for_upload=True)
+        smoke_errors = " ".join(review.precheck_task(smoke))
         self.assertIn("not_for_upload", smoke_errors)
-        draft_errors = " ".join(review.precheck_task(tasks / "draft-al2618"))
-        self.assertIn("PLACEHOLDER", draft_errors)
+        draft = self.root / "draft"
+        write_minimal_task(draft, not_for_upload=True, placeholder=True, license_ok=False)
+        draft_errors = " ".join(review.precheck_task(draft))
+        self.assertIn("placeholder content", draft_errors)
         self.assertIn("not_for_upload", draft_errors)
 
     def test_precheck_leak_detected(self):
@@ -193,13 +216,15 @@ class TestReviewPure(unittest.TestCase):
         self.assertTrue((root / "vault" / f"{manifest['created_at'][:10]}-al2618_hardness-{manifest['review_id']}.md").is_file())
 
     def test_run_review_precheck_rejects_smoke(self):
-        root = self._copy_assets("_smoke")
+        root = self._copy_assets()
+        task_id = "smoke_fixture"
+        write_minimal_task(root / "tasks" / task_id, not_for_upload=True)
         called = []
         def fake(role):
             called.append(role)
             raise AssertionError("should not call reviewer")
         review_dir, manifest, error = review.run_review(
-            "_smoke", root=root, obsidian_dir=root / "vault", fake_role_runner=fake
+            task_id, root=root, obsidian_dir=root / "vault", fake_role_runner=fake
         )
         self.assertIn("precheck failed", error)
         self.assertEqual(manifest["decision"], "PRE_REJECT")
