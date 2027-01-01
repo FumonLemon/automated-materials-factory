@@ -1,0 +1,4 @@
+sample,zeolite_mass_g,kcl_volume_ml,dilution,nh4_n_raw_mg_l,mg_n_per_g_zeolite_fw,mg_n_per_g_zeolite_dw,zeolite_humidity_fraction
+Z1,2.5,25.0,1.0,835.0,8.35,10.7548,0.2236
+Z2,2.53,25.0,1.0,831.0,8.2115,10.5763,0.2236
+Z3,2.53,25.0,1.0,842.0,8.3202,10.7163,0.2236

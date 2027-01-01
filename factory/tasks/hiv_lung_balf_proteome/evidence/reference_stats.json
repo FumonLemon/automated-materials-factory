@@ -1,0 +1,755 @@
+{
+  "stage1": {
+    "case_fev1fvc_median": 0.579,
+    "control_fev1fvc_median": 0.773,
+    "case_fev1_median": 2.04,
+    "control_fev1_median": 3.045,
+    "odd_pairs_both_below_0.70": [],
+    "null_auc_sd_14v14": 0.111,
+    "n_pairs": 14,
+    "pair_ids": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27
+    ],
+    "n_samples": 28,
+    "n_cases": 14,
+    "n_auc_ge_0.70": 296,
+    "n_auc_le_0.30": 220,
+    "n_abs_auc_ge_0.20": 516,
+    "n_abs_auc_ge_0.25": 208,
+    "top_10": [
+      {
+        "rank": 1,
+        "aptamer": "24954.83",
+        "target": "AP1B1",
+        "auc": 0.8929,
+        "delta_mean": 1.004
+      },
+      {
+        "rank": 2,
+        "aptamer": "24454.27",
+        "target": "MTD2L",
+        "auc": 0.8724,
+        "delta_mean": 1.115
+      },
+      {
+        "rank": 3,
+        "aptamer": "9183.7",
+        "target": "IFN-a/b R1",
+        "auc": 0.1429,
+        "delta_mean": -1.255
+      },
+      {
+        "rank": 4,
+        "aptamer": "3293.2",
+        "target": "CD5L",
+        "auc": 0.852,
+        "delta_mean": 0.997
+      },
+      {
+        "rank": 5,
+        "aptamer": "12534.10",
+        "target": "CACO2",
+        "auc": 0.1531,
+        "delta_mean": -0.992
+      },
+      {
+        "rank": 6,
+        "aptamer": "4342.10",
+        "target": "sICAM-1",
+        "auc": 0.1531,
+        "delta_mean": -1.357
+      },
+      {
+        "rank": 7,
+        "aptamer": "12714.38",
+        "target": "AP1G2",
+        "auc": 0.8444,
+        "delta_mean": 0.974
+      },
+      {
+        "rank": 8,
+        "aptamer": "13744.37",
+        "target": "IL-3 Ra",
+        "auc": 0.1633,
+        "delta_mean": -1.341
+      },
+      {
+        "rank": 9,
+        "aptamer": "16323.8",
+        "target": "NRX3A",
+        "auc": 0.1633,
+        "delta_mean": -1.249
+      },
+      {
+        "rank": 10,
+        "aptamer": "18881.7",
+        "target": "CD97",
+        "auc": 0.1633,
+        "delta_mean": -1.304
+      }
+    ],
+    "score": {
+      "n_up": 9,
+      "n_down": 11,
+      "auc": 0.9439,
+      "spearman_fev1fvc": -0.7625,
+      "spearman_fev1": -0.5395,
+      "mean_case": 0.597,
+      "mean_control": -0.522
+    },
+    "selected_top20": [
+      {
+        "aptamer": "24954.83",
+        "target": "AP1B1",
+        "auc_train": 0.8929
+      },
+      {
+        "aptamer": "24454.27",
+        "target": "MTD2L",
+        "auc_train": 0.8724
+      },
+      {
+        "aptamer": "9183.7",
+        "target": "IFN-a/b R1",
+        "auc_train": 0.1429
+      },
+      {
+        "aptamer": "3293.2",
+        "target": "CD5L",
+        "auc_train": 0.852
+      },
+      {
+        "aptamer": "12534.10",
+        "target": "CACO2",
+        "auc_train": 0.1531
+      },
+      {
+        "aptamer": "4342.10",
+        "target": "sICAM-1",
+        "auc_train": 0.1531
+      },
+      {
+        "aptamer": "12714.38",
+        "target": "AP1G2",
+        "auc_train": 0.8444
+      },
+      {
+        "aptamer": "13744.37",
+        "target": "IL-3 Ra",
+        "auc_train": 0.1633
+      },
+      {
+        "aptamer": "16323.8",
+        "target": "NRX3A",
+        "auc_train": 0.1633
+      },
+      {
+        "aptamer": "18881.7",
+        "target": "CD97",
+        "auc_train": 0.1633
+      },
+      {
+        "aptamer": "4566.24",
+        "target": "RSPO2",
+        "auc_train": 0.8367
+      },
+      {
+        "aptamer": "7192.37",
+        "target": "CRF2-12",
+        "auc_train": 0.1633
+      },
+      {
+        "aptamer": "23327.1",
+        "target": "BORC5",
+        "auc_train": 0.8342
+      },
+      {
+        "aptamer": "10438.19",
+        "target": "CSF2R",
+        "auc_train": 0.1684
+      },
+      {
+        "aptamer": "3182.38",
+        "target": "CD39",
+        "auc_train": 0.8316
+      },
+      {
+        "aptamer": "16913.8",
+        "target": "RNT2",
+        "auc_train": 0.8265
+      },
+      {
+        "aptamer": "2638.12",
+        "target": "M-CSF R",
+        "auc_train": 0.1735
+      },
+      {
+        "aptamer": "4546.27",
+        "target": "EMR2",
+        "auc_train": 0.1735
+      },
+      {
+        "aptamer": "5078.82",
+        "target": "EphB6",
+        "auc_train": 0.1735
+      },
+      {
+        "aptamer": "9015.1",
+        "target": "PRG3",
+        "auc_train": 0.824
+      }
+    ]
+  },
+  "stage2": {
+    "case_fev1fvc_median": 0.593,
+    "control_fev1fvc_median": 0.82,
+    "n_pairs": 12,
+    "pair_ids": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      18,
+      20,
+      22,
+      24,
+      26
+    ],
+    "n_samples": 24,
+    "n_cases": 12,
+    "stage1_score_auc_out_of_sample": 0.6944,
+    "stage1_score_spearman_fev1fvc_test": -0.6757,
+    "stage1_score_pair_direction": {
+      "consistent": 9,
+      "total": 12
+    },
+    "best_single_in_stage2": {
+      "aptamer": "2637.77",
+      "target": "Macrophage mannose receptor",
+      "auc": 0.1319,
+      "oriented_auc": 0.8681,
+      "orientation": "lower in cases"
+    },
+    "stage2_own_score_auc_in_sample": 0.9514,
+    "top5_stage2": [
+      {
+        "rank": 1,
+        "aptamer": "2637.77",
+        "target": "Macrophage mannose receptor",
+        "auc": 0.1319
+      },
+      {
+        "rank": 2,
+        "aptamer": "24273.43",
+        "target": "TXND3",
+        "auc": 0.1389
+      },
+      {
+        "rank": 3,
+        "aptamer": "6927.7",
+        "target": "NDST1",
+        "auc": 0.1597
+      },
+      {
+        "rank": 4,
+        "aptamer": "3504.58",
+        "target": "LEAP-1",
+        "auc": 0.1667
+      },
+      {
+        "rank": 5,
+        "aptamer": "19752.197",
+        "target": "AMP1D",
+        "auc": 0.8194
+      }
+    ],
+    "stage1_selected_on_even": [
+      {
+        "aptamer": "24954.83",
+        "target": "AP1B1",
+        "auc_train": 0.8929,
+        "auc_test": 0.4583,
+        "sign_kept": false
+      },
+      {
+        "aptamer": "24454.27",
+        "target": "MTD2L",
+        "auc_train": 0.8724,
+        "auc_test": 0.5104,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "9183.7",
+        "target": "IFN-a/b R1",
+        "auc_train": 0.1429,
+        "auc_test": 0.25,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "3293.2",
+        "target": "CD5L",
+        "auc_train": 0.852,
+        "auc_test": 0.75,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "12534.10",
+        "target": "CACO2",
+        "auc_train": 0.1531,
+        "auc_test": 0.2292,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "4342.10",
+        "target": "sICAM-1",
+        "auc_train": 0.1531,
+        "auc_test": 0.3819,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "12714.38",
+        "target": "AP1G2",
+        "auc_train": 0.8444,
+        "auc_test": 0.559,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "13744.37",
+        "target": "IL-3 Ra",
+        "auc_train": 0.1633,
+        "auc_test": 0.5556,
+        "sign_kept": false
+      },
+      {
+        "aptamer": "16323.8",
+        "target": "NRX3A",
+        "auc_train": 0.1633,
+        "auc_test": 0.4653,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "18881.7",
+        "target": "CD97",
+        "auc_train": 0.1633,
+        "auc_test": 0.3056,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "4566.24",
+        "target": "RSPO2",
+        "auc_train": 0.8367,
+        "auc_test": 0.5278,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "7192.37",
+        "target": "CRF2-12",
+        "auc_train": 0.1633,
+        "auc_test": 0.3681,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "23327.1",
+        "target": "BORC5",
+        "auc_train": 0.8342,
+        "auc_test": 0.5139,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "10438.19",
+        "target": "CSF2R",
+        "auc_train": 0.1684,
+        "auc_test": 0.375,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "3182.38",
+        "target": "CD39",
+        "auc_train": 0.8316,
+        "auc_test": 0.6215,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "16913.8",
+        "target": "RNT2",
+        "auc_train": 0.8265,
+        "auc_test": 0.5417,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "2638.12",
+        "target": "M-CSF R",
+        "auc_train": 0.1735,
+        "auc_test": 0.4722,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "4546.27",
+        "target": "EMR2",
+        "auc_train": 0.1735,
+        "auc_test": 0.3125,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "5078.82",
+        "target": "EphB6",
+        "auc_train": 0.1735,
+        "auc_test": 0.3958,
+        "sign_kept": true
+      },
+      {
+        "aptamer": "9015.1",
+        "target": "PRG3",
+        "auc_train": 0.824,
+        "auc_test": 0.5521,
+        "sign_kept": true
+      }
+    ],
+    "median_abs_auc_test_of_stage1_selected": 0.0816,
+    "best_oriented_single_test_among_stage1_selected": {
+      "aptamer": "12534.10",
+      "target": "CACO2",
+      "auc_test": 0.2292,
+      "oriented_auc": 0.7708
+    },
+    "n_sign_kept": 18,
+    "controls_below_0.70": [
+      {
+        "pair": 14,
+        "case_id": "27",
+        "case_fev1fvc": 0.672,
+        "control_id": "28",
+        "control_fev1fvc": 0.689
+      },
+      {
+        "pair": 20,
+        "case_id": "37",
+        "case_fev1fvc": 0.499,
+        "control_id": "38",
+        "control_fev1fvc": 0.694
+      }
+    ]
+  },
+  "full_cohort": {
+    "n_samples": 52,
+    "n_pairs": 26,
+    "n_auc_ge_0.70": 49,
+    "n_auc_le_0.30": 70,
+    "n_abs_auc_ge_0.20": 119,
+    "n_abs_auc_ge_0.25": 25,
+    "null_auc_sd_26v26": 0.0808,
+    "null_expected_ge_0.70": 28.3,
+    "top5_full_binary": [
+      {
+        "aptamer": "9183.7",
+        "target": "IFN-a/b R1",
+        "auc": 0.179
+      },
+      {
+        "aptamer": "12534.10",
+        "target": "CACO2",
+        "auc": 0.1879
+      },
+      {
+        "aptamer": "7780.34",
+        "target": "PACAP",
+        "auc": 0.7988
+      },
+      {
+        "aptamer": "2637.77",
+        "target": "Macrophage mannose receptor",
+        "auc": 0.2027
+      },
+      {
+        "aptamer": "15530.33",
+        "target": "EphB4",
+        "auc": 0.213
+      }
+    ],
+    "n_abs_rho_fev1fvc_ge_0.40": 344,
+    "null_perm_20_mean_abs_rho_ge_0.40": 21.2,
+    "null_perm_20_range": [
+      0,
+      132
+    ],
+    "top10_rho_fev1fvc": [
+      {
+        "rank": 1,
+        "aptamer": "15530.33",
+        "target": "EphB4",
+        "rho_fev1fvc": 0.6603
+      },
+      {
+        "rank": 2,
+        "aptamer": "6086.15",
+        "target": "CRDL2",
+        "rho_fev1fvc": 0.6264
+      },
+      {
+        "rank": 3,
+        "aptamer": "9185.15",
+        "target": "TFF1",
+        "rho_fev1fvc": -0.6121
+      },
+      {
+        "rank": 4,
+        "aptamer": "19561.216",
+        "target": "PLXD1",
+        "rho_fev1fvc": 0.6109
+      },
+      {
+        "rank": 5,
+        "aptamer": "12534.10",
+        "target": "CACO2",
+        "rho_fev1fvc": 0.602
+      },
+      {
+        "rank": 6,
+        "aptamer": "7192.37",
+        "target": "CRF2-12",
+        "rho_fev1fvc": 0.5999
+      },
+      {
+        "rank": 7,
+        "aptamer": "14048.7",
+        "target": "IL-1 R AcP",
+        "rho_fev1fvc": 0.5994
+      },
+      {
+        "rank": 8,
+        "aptamer": "15635.4",
+        "target": "SMOC2",
+        "rho_fev1fvc": -0.5972
+      },
+      {
+        "rank": 9,
+        "aptamer": "14748.31",
+        "target": "RHG05",
+        "rho_fev1fvc": 0.5972
+      },
+      {
+        "rank": 10,
+        "aptamer": "3305.6",
+        "target": "DLL4",
+        "rho_fev1fvc": 0.5969
+      }
+    ],
+    "score": {
+      "n_up": 6,
+      "n_down": 14,
+      "auc": 0.8846,
+      "spearman_fev1fvc": -0.7515,
+      "spearman_fev1": -0.4408,
+      "mean_case": 0.432,
+      "mean_control": -0.432,
+      "top20_aptamers": [
+        "9183.7",
+        "12534.10",
+        "7780.34",
+        "2637.77",
+        "15530.33",
+        "4546.27",
+        "3293.2",
+        "18881.7",
+        "14048.7",
+        "4158.54",
+        "14748.31",
+        "13708.56",
+        "4342.10",
+        "9185.15",
+        "24463.1",
+        "9266.1",
+        "12875.28",
+        "2768.56",
+        "7192.37",
+        "7144.234"
+      ]
+    }
+  },
+  "stage3": {
+    "case_pack_years_median": 29.6,
+    "control_pack_years_median": 13.6,
+    "case_pack_years_mean": 31.1,
+    "control_pack_years_mean": 15.2,
+    "pairs_case_pack_years_gt_ctrl": 18,
+    "pairs_case_pack_years_lt_ctrl": 7,
+    "pairs_case_pack_years_eq_ctrl": 1,
+    "case_age_gt50": 22,
+    "control_age_gt50": 18,
+    "case_male": 20,
+    "control_male": 18,
+    "case_smoking": {
+      "Yes": 14,
+      "Former": 9,
+      "Never": 3
+    },
+    "control_smoking": {
+      "Yes": 14,
+      "Former": 7,
+      "Never": 5
+    },
+    "case_art_yes": 24,
+    "control_art_yes": 24,
+    "case_ethnicity": {
+      "Asian/Pacific Islander": 0,
+      "Black, Non-Hispanic": 16,
+      "White, Hispanic/Latino": 10
+    },
+    "control_ethnicity": {
+      "Asian/Pacific Islander": 1,
+      "Black, Non-Hispanic": 12,
+      "White, Hispanic/Latino": 13
+    },
+    "score_spearman_pack_years": 0.3962,
+    "score_spearman_fev1fvc": -0.7515,
+    "score_partial_spearman_fev1fvc_given_pack_years": -0.721,
+    "top10_rho_pack_years": [
+      {
+        "aptamer": "9183.7",
+        "target": "IFN-a/b R1",
+        "auc": 0.179,
+        "rho_pack_years": -0.4782,
+        "rho_fev1fvc": 0.5846,
+        "partial_rho_fev1fvc_given_pack_years": 0.5243
+      },
+      {
+        "aptamer": "12534.10",
+        "target": "CACO2",
+        "auc": 0.1879,
+        "rho_pack_years": -0.3175,
+        "rho_fev1fvc": 0.602,
+        "partial_rho_fev1fvc_given_pack_years": 0.5592
+      },
+      {
+        "aptamer": "7780.34",
+        "target": "PACAP",
+        "auc": 0.7988,
+        "rho_pack_years": 0.2923,
+        "rho_fev1fvc": -0.5218,
+        "partial_rho_fev1fvc_given_pack_years": -0.4749
+      },
+      {
+        "aptamer": "2637.77",
+        "target": "Macrophage mannose receptor",
+        "auc": 0.2027,
+        "rho_pack_years": -0.392,
+        "rho_fev1fvc": 0.5414,
+        "partial_rho_fev1fvc_given_pack_years": 0.4812
+      },
+      {
+        "aptamer": "15530.33",
+        "target": "EphB4",
+        "auc": 0.213,
+        "rho_pack_years": -0.406,
+        "rho_fev1fvc": 0.6603,
+        "partial_rho_fev1fvc_given_pack_years": 0.6162
+      },
+      {
+        "aptamer": "4546.27",
+        "target": "EMR2",
+        "auc": 0.2175,
+        "rho_pack_years": -0.3291
+      },
+      {
+        "aptamer": "3293.2",
+        "target": "CD5L",
+        "auc": 0.7781,
+        "rho_pack_years": 0.0253
+      },
+      {
+        "aptamer": "18881.7",
+        "target": "CD97",
+        "auc": 0.2249,
+        "rho_pack_years": -0.3431
+      },
+      {
+        "aptamer": "14048.7",
+        "target": "IL-1 R AcP",
+        "auc": 0.2263,
+        "rho_pack_years": -0.4223
+      },
+      {
+        "aptamer": "4158.54",
+        "target": "uPA",
+        "auc": 0.2271,
+        "rho_pack_years": -0.2898
+      }
+    ],
+    "pack_years_spearman_fev1fvc": -0.3058,
+    "full_score_auc": 0.8846,
+    "strata": {
+      "current_smoker": {
+        "n": 28,
+        "n_case": 14,
+        "n_control": 14,
+        "score_auc": 0.8827,
+        "score_spearman_fev1fvc": -0.7805,
+        "pack_years_median": 24.8
+      },
+      "not_current_smoker": {
+        "n": 24,
+        "n_case": 12,
+        "n_control": 12,
+        "score_auc": 0.8819,
+        "score_spearman_fev1fvc": -0.7252,
+        "pack_years_median": 7.5
+      },
+      "pack_years_ge_20": {
+        "n": 24,
+        "n_case": 17,
+        "n_control": 7,
+        "score_auc": 0.8824,
+        "score_spearman_fev1fvc": -0.8174,
+        "pack_years_median": 36.4
+      },
+      "pack_years_lt_20": {
+        "n": 28,
+        "n_case": 9,
+        "n_control": 19,
+        "score_auc": 0.8772,
+        "score_spearman_fev1fvc": -0.5955,
+        "pack_years_median": 7.1
+      },
+      "age_gt50": {
+        "n": 40,
+        "n_case": 22,
+        "n_control": 18,
+        "score_auc": 0.8813,
+        "score_spearman_fev1fvc": -0.7437,
+        "pack_years_median": 19.1
+      },
+      "age_le50": {
+        "n": 12,
+        "n_case": 4,
+        "n_control": 8,
+        "score_auc": 0.9062,
+        "score_spearman_fev1fvc": -0.6224,
+        "pack_years_median": 11.6
+      }
+    },
+    "pack_years_describe": {
+      "min": 0.0,
+      "q1": 5.0,
+      "median": 17.175,
+      "q3": 36.3,
+      "max": 120.0,
+      "n_zero": 9
+    }
+  }
+}

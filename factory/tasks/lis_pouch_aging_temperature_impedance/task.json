@@ -1,0 +1,8 @@
+{
+  "task_id": "lis_pouch_aging_temperature_impedance",
+  "title": "3.4 Ah Li–S 软包电池 10–50 °C 循环老化：shuttle 否证、阻抗分区与高电压平台收缩的判别",
+  "not_for_upload": false,
+  "leak_markers": [
+    "LIS_POUCH_PRIVATE_REF_9K2M"
+  ]
+}

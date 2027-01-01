@@ -1,0 +1,8 @@
+{
+  "task_id": "med2_tb_cough_dynamics",
+  "title": "肺结核治疗中的咳嗽频率动态：咳嗽下降与痰菌转阴是否同步？",
+  "not_for_upload": false,
+  "leak_markers": [
+    "TB_COUGH_PRIVATE_REF_Q4X7M2"
+  ]
+}

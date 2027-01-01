@@ -1,0 +1,10 @@
+sample_id,stream,replicate,dilution_factor,ca_mg_l,mg_mg_l,na_mg_l,k_mg_l
+SMS 1,influent,R1,5.0,75.7426,9.1389,103.8276,23.59
+SMS 2,influent,R2,5.0,74.2837,8.9547,100.7761,23.0214
+SMS 3,influent,R3,6.7568,75.9408,8.5863,99.5812,22.2627
+SMS 4,effluent,R1,2.0,35.5099,3.5603,44.0181,10.0034
+SMS 5,effluent,R2,2.0,41.6531,4.4793,55.6054,12.6516
+SMS 6,effluent,R3,2.0,37.477,4.3639,54.6269,12.3973
+SMS 7,column_effluent_Z,Z1,4.0,91.5283,8.9294,152.9712,22.4066
+SMS 8,column_effluent_Z,Z2,4.0,91.5419,9.0189,153.3794,23.7716
+SMS 9,column_effluent_Z,Z4,4.0,94.1287,8.7632,147.7222,20.8706

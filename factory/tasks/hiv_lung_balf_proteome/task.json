@@ -1,0 +1,8 @@
+{
+  "task_id": "hiv_lung_balf_proteome",
+  "title": "HIV 相关阻塞性肺病的 BALF 蛋白组：单蛋白筛查、组合评分样本外验证与吸烟混杂",
+  "not_for_upload": false,
+  "leak_markers": [
+    "HIV_BALF_PROT_REF_7K3M9"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "task_id": "chem2_pepico_zsm5",
+  "title": "m/z 106 的 C8 芳烃更像是哪一种二甲苯？DME/ZSM-5 effluent 的符合光电子谱判别",
+  "not_for_upload": false,
+  "leak_markers": [
+    "PEPICO_XYL106_EVIDENCE_PRIV_9K2M"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "task_id": "yagce_sputter_quench_attribution",
+  "title": "YAG:Ce 梯度薄膜的发光淬灭归因：Ce 浓度、CeO₂ 析出还是光学自吸收？",
+  "not_for_upload": false,
+  "leak_markers": [
+    "YAGCE_SPUTTER_PRIVATE_REF_K7M2"
+  ]
+}

@@ -1,0 +1,13 @@
+efficiency_pct,cell_area_cm2,cdte_thickness_nm,W_per_gTe,reference
+22.1,1,2000,0.377133,First Solar World record
+11.2,0.06,600,0.637088,Paudel et al
+11,0.06,500,0.750853,Paudel et al
+8.8,0.248,500,0.600683,Alloy paper
+16.1,0.248,2250,0.244217,Alloy paper
+14,1,2250,0.212363,Alloy paper
+22.1,0.248,2250,0.335229,Hypothetical
+22.1,0.06,2250,0.335229,First Solar World record
+22.1,1,5000,0.150853,First Solar World record
+22.1,1,4000,0.188567,First Solar World record
+22.1,1,2000,0.377133,First Solar World record
+22.1,1,500,1.50853,First Solar World record

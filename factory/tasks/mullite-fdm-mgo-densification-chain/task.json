@@ -1,0 +1,13 @@
+{
+  "task_id": "mullite-fdm-mgo-densification-chain",
+  "title": "MgO sintering additive in FDM-printed mullite: does strength gain and loss of printing-orientation anisotropy come from densification or from the printing process?",
+  "source_id": "mat_mullite_fdm_2021",
+  "not_for_upload": false,
+  "leak_markers": [
+    "LEAKMARK-MULLITE-FDM-7f3a9c2e",
+    "densification-chain-reference-v1"
+  ],
+  "stages": 3,
+  "domain": "materials science / ceramic processing",
+  "difficulty": "medium-hard"
+}

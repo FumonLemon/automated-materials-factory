@@ -1,0 +1,8 @@
+{
+  "task_id": "qp1000_plastic_fracture_anisotropy",
+  "title": "QP1000 淬火-配分钢：塑性各向异性很弱而断裂各向异性随几何约束增强的量化检验",
+  "not_for_upload": false,
+  "leak_markers": [
+    "QP1000_ANISO_REF_8H3V"
+  ]
+}

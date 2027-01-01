@@ -1,0 +1,27 @@
+{
+  "stages": {
+    "1": {
+      "protocols": [
+        1,
+        2,
+        5
+      ],
+      "spectra_rows": 31725,
+      "metadata_rows": 45
+    },
+    "2": {
+      "protocols": [
+        3
+      ],
+      "spectra_rows": 10575,
+      "metadata_rows": 15
+    },
+    "3": {
+      "protocols": [
+        4
+      ],
+      "spectra_rows": 10575,
+      "metadata_rows": 15
+    }
+  }
+}

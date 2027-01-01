@@ -1,0 +1,5 @@
+source_file,experiment_type,data_file_name,date_time,n_points,scan_rate,step_E,number_of_segments,analyte,analyte_conc,solvent,supporting_electrolyte,pH,we_material,we_area,reference_electrode
+Data_Figure_S9_a.txt,Cyclic Voltammetry (CV),DF107_ph7,04.12.2025 10:25:48,6400,100 (mV/s),,4,,,,,,,,
+Data_Figure_S9_b.txt,Differential Pulse Voltammetry/Polarography (DP),DF107_TFE_pH7,03.12.2025 14:20:02,400,,4 (mV),,,,,,,,,
+Data_Figure_S10_a.txt,Cyclic Voltammetry (CV),DF119_ph7,04.12.2025 10:37:29,6400,100 (mV/s),,4,,,,,,,,
+Data_Figure_S10_b.txt,Differential Pulse Voltammetry/Polarography (DP),DF119_pH7_TFE,02.12.2025 15:18:42,400,,4 (mV),,,,,,,,,

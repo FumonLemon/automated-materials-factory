@@ -1,0 +1,8 @@
+{
+  "task_id": "med2_pet_radiomics_nsclc",
+  "title": "淋巴结阳性 NSCLC 的 FDG-PET 影像组学：转移淋巴结是否提供独立于原发肿瘤的预后信号，且该信号是否依赖淋巴结聚合策略？",
+  "not_for_upload": false,
+  "leak_markers": [
+    "NSCLC_PET_NODE_REF_7Q2M9"
+  ]
+}

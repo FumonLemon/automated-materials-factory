@@ -1,0 +1,8 @@
+{
+  "task_id": "mat_cfrp_thermal_2025",
+  "title": "增材制造 CFRP 在 60 °C 等温与 50–70 °C 循环热暴露后的拉伸性能退化",
+  "not_for_upload": false,
+  "leak_markers": [
+    "CFRP_THERMAL_REF_MARKER_0x2F9"
+  ]
+}

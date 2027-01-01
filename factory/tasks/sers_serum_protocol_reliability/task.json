@@ -1,0 +1,8 @@
+{
+  "task_id": "sers_serum_protocol_reliability",
+  "title": "五种血清 SERS 方案：信号强度、重复性与“同一光谱指纹”能否互相替代？",
+  "not_for_upload": false,
+  "leak_markers": [
+    "SERS_SERUM_PRIVATE_REF_4K8M2"
+  ]
+}

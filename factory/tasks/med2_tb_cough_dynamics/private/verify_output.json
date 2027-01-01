@@ -1,0 +1,934 @@
+{
+  "stage1": {
+    "rows": 809,
+    "cols": 12,
+    "participants": 64,
+    "valid_cough_rate": 661,
+    "na_cough_rate": 148,
+    "totalhours": {
+      "n": 661,
+      "min": 1.0,
+      "max": 24.0,
+      "median": 21.0,
+      "lt24": 486,
+      "le12": 173,
+      "eq24": 175
+    },
+    "low_cough_check": 661,
+    "trajectory": [
+      {
+        "target_day": -3,
+        "n": 1,
+        "mean": 7.611,
+        "median": 7.611,
+        "mean_hours": 18.0,
+        "frac24": 0.0
+      },
+      {
+        "target_day": 0,
+        "n": 26,
+        "mean": 7.647,
+        "median": 4.386,
+        "mean_hours": 18.0,
+        "frac24": 0.35
+      },
+      {
+        "target_day": 3,
+        "n": 60,
+        "mean": 4.586,
+        "median": 1.64,
+        "mean_hours": 17.08,
+        "frac24": 0.35
+      },
+      {
+        "target_day": 7,
+        "n": 56,
+        "mean": 2.089,
+        "median": 1.142,
+        "mean_hours": 18.3,
+        "frac24": 0.3
+      },
+      {
+        "target_day": 14,
+        "n": 53,
+        "mean": 1.923,
+        "median": 1.0,
+        "mean_hours": 15.51,
+        "frac24": 0.21
+      },
+      {
+        "target_day": 21,
+        "n": 36,
+        "mean": 1.14,
+        "median": 0.079,
+        "mean_hours": 15.64,
+        "frac24": 0.06
+      },
+      {
+        "target_day": 30,
+        "n": 32,
+        "mean": 1.452,
+        "median": 0.362,
+        "mean_hours": 15.81,
+        "frac24": 0.03
+      },
+      {
+        "target_day": 45,
+        "n": 9,
+        "mean": 2.379,
+        "median": 1.0,
+        "mean_hours": 12.89,
+        "frac24": 0.0
+      },
+      {
+        "target_day": 60,
+        "n": 23,
+        "mean": 2.196,
+        "median": 0.235,
+        "mean_hours": 14.91,
+        "frac24": 0.09
+      }
+    ],
+    "spearman_day_cough": -0.3724,
+    "spearman_day_hours": -0.1928,
+    "spearman_hours_cough": 0.1776,
+    "conversion_definitions": {
+      "flag": {
+        "n": 27,
+        "median": 30.0,
+        "min": 3.0,
+        "max": 60.0
+      },
+      "first_low": {
+        "n": 50,
+        "median": 4.0,
+        "min": 0.0,
+        "max": 60.0
+      },
+      "two_consec": {
+        "n": 38,
+        "median": 3.5,
+        "min": 0.0,
+        "max": 30.0
+      }
+    },
+    "def_flag_vs_first_low_diff": 42,
+    "def_flag_vs_two_consec_diff": 40,
+    "flag_none_but_first_low": 24,
+    "def_pairs": {
+      "44": [
+        null,
+        3.0,
+        null
+      ],
+      "58": [
+        null,
+        0.0,
+        null
+      ],
+      "71": [
+        21.0,
+        11.0,
+        30.0
+      ],
+      "73": [
+        null,
+        5.0,
+        5.0
+      ],
+      "80": [
+        null,
+        6.0,
+        null
+      ],
+      "81": [
+        null,
+        10.0,
+        null
+      ],
+      "84": [
+        null,
+        7.0,
+        7.0
+      ],
+      "107": [
+        null,
+        9.0,
+        9.0
+      ],
+      "112": [
+        null,
+        3.0,
+        9.0
+      ],
+      "123": [
+        null,
+        11.0,
+        null
+      ],
+      "134": [
+        30.0,
+        0.0,
+        0.0
+      ],
+      "136": [
+        null,
+        1.0,
+        1.0
+      ],
+      "142": [
+        null,
+        8.0,
+        null
+      ],
+      "143": [
+        21.0,
+        4.0,
+        8.0
+      ],
+      "144": [
+        null,
+        21.0,
+        21.0
+      ],
+      "151": [
+        null,
+        14.0,
+        14.0
+      ],
+      "152": [
+        60.0,
+        14.0,
+        null
+      ],
+      "153": [
+        60.0,
+        3.0,
+        3.0
+      ],
+      "154": [
+        60.0,
+        3.0,
+        3.0
+      ],
+      "157": [
+        60.0,
+        2.0,
+        2.0
+      ],
+      "165": [
+        30.0,
+        0.0,
+        0.0
+      ],
+      "167": [
+        18.0,
+        3.0,
+        9.0
+      ],
+      "168": [
+        null,
+        6.0,
+        6.0
+      ],
+      "172": [
+        null,
+        7.0,
+        7.0
+      ],
+      "176": [
+        null,
+        1.0,
+        1.0
+      ],
+      "183": [
+        21.0,
+        7.0,
+        21.0
+      ],
+      "184": [
+        13.0,
+        2.0,
+        2.0
+      ],
+      "187": [
+        null,
+        3.0,
+        3.0
+      ],
+      "188": [
+        15.0,
+        1.0,
+        1.0
+      ],
+      "190": [
+        60.0,
+        null,
+        null
+      ],
+      "200": [
+        null,
+        14.0,
+        14.0
+      ],
+      "204": [
+        60.0,
+        3.0,
+        3.0
+      ],
+      "205": [
+        null,
+        7.0,
+        7.0
+      ],
+      "206": [
+        null,
+        7.0,
+        7.0
+      ],
+      "208": [
+        16.0,
+        3.0,
+        3.0
+      ],
+      "212": [
+        60.0,
+        3.0,
+        3.0
+      ],
+      "213": [
+        null,
+        3.0,
+        3.0
+      ],
+      "214": [
+        60.0,
+        8.0,
+        14.0
+      ],
+      "1001": [
+        null,
+        2.0,
+        2.0
+      ],
+      "1003": [
+        null,
+        2.0,
+        2.0
+      ],
+      "1007": [
+        null,
+        3.0,
+        3.0
+      ],
+      "1008": [
+        42.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "stage2": {
+    "cols": [
+      "cod_pac_st",
+      "cough_day",
+      "sputum_day",
+      "target_day",
+      "target_day2",
+      "target_day2_squared",
+      "coughs_per_day",
+      "epochs_per_day",
+      "totalhours",
+      "cough_rate",
+      "epoch_rate",
+      "low_cough",
+      "mods2",
+      "aur2",
+      "dias_mods",
+      "modsconversion",
+      "aurconversion",
+      "coughconversion"
+    ],
+    "culture": {
+      "pos": {
+        "n": 173,
+        "mean": 3.707,
+        "median": 1.714,
+        "frac_gt07": 0.676
+      },
+      "neg": {
+        "n": 77,
+        "mean": 1.516,
+        "median": 0.125,
+        "frac_gt07": 0.338
+      },
+      "ind": {
+        "n": 28,
+        "mean": 1.417
+      },
+      "no_sputum": 383
+    },
+    "early_le7": {
+      "pos": {
+        "n": 117,
+        "mean": 4.493,
+        "median": 2.458,
+        "frac_gt07": 0.701
+      },
+      "neg": {
+        "n": 7,
+        "mean": 4.134,
+        "median": 2.25,
+        "frac_gt07": 0.714
+      }
+    },
+    "dias_mods_vs_cough_all_pos": {
+      "n": 173,
+      "spearman": -0.1759
+    },
+    "dias_mods_vs_cough_le7": {
+      "n": 117,
+      "spearman": -0.0618
+    },
+    "conversion": {
+      "modsconversion": {
+        "n": 53,
+        "median": 30.0,
+        "min": 3.0,
+        "max": 77.0
+      },
+      "aurconversion": {
+        "n": 51,
+        "median": 21.0,
+        "min": 0.0,
+        "max": 77.0
+      },
+      "coughconversion": {
+        "n": 27,
+        "median": 30.0,
+        "min": 3.0,
+        "max": 60.0
+      }
+    },
+    "cough_vs_culture": {
+      "n_both": 20,
+      "cough_earlier": 5,
+      "equal": 6,
+      "cough_later": 9,
+      "median_diff_culture_minus_cough": 0.0,
+      "spearman": 0.125,
+      "pairs": [
+        [
+          42,
+          60.0,
+          60.0
+        ],
+        [
+          71,
+          30.0,
+          21.0
+        ],
+        [
+          129,
+          14.0,
+          60.0
+        ],
+        [
+          143,
+          14.0,
+          21.0
+        ],
+        [
+          150,
+          60.0,
+          60.0
+        ],
+        [
+          152,
+          60.0,
+          60.0
+        ],
+        [
+          153,
+          60.0,
+          60.0
+        ],
+        [
+          154,
+          21.0,
+          60.0
+        ],
+        [
+          157,
+          7.0,
+          60.0
+        ],
+        [
+          165,
+          14.0,
+          30.0
+        ],
+        [
+          183,
+          30.0,
+          21.0
+        ],
+        [
+          184,
+          60.0,
+          13.0
+        ],
+        [
+          186,
+          14.0,
+          3.0
+        ],
+        [
+          190,
+          60.0,
+          60.0
+        ],
+        [
+          191,
+          60.0,
+          4.0
+        ],
+        [
+          202,
+          7.0,
+          30.0
+        ],
+        [
+          204,
+          30.0,
+          60.0
+        ],
+        [
+          212,
+          60.0,
+          60.0
+        ],
+        [
+          214,
+          7.0,
+          60.0
+        ],
+        [
+          1008,
+          14.0,
+          42.0
+        ]
+      ]
+    },
+    "sputum": {
+      "mods_pos_rows": 252,
+      "mods_neg_rows": 132,
+      "mods_ind_rows": 42,
+      "no_sputum_rows": 383
+    }
+  },
+  "stage3": {
+    "24hour": {
+      "rows": 6408,
+      "cols": 10,
+      "participants": 55,
+      "records": 267,
+      "rows_per_record": [
+        24
+      ],
+      "target_days": [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        23,
+        25,
+        26,
+        27,
+        30,
+        60
+      ],
+      "split": {
+        "discovery": 4272,
+        "validation": 2136
+      }
+    },
+    "circadian": [
+      {
+        "clock_hour": 9,
+        "bin": 9,
+        "n": 267,
+        "mean_epochs": 2.232,
+        "mean_coughs": 5.079,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 10,
+        "bin": 10,
+        "n": 267,
+        "mean_epochs": 1.633,
+        "mean_coughs": 3.386,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 11,
+        "bin": 11,
+        "n": 267,
+        "mean_epochs": 1.73,
+        "mean_coughs": 3.61,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 12,
+        "bin": 12,
+        "n": 267,
+        "mean_epochs": 1.667,
+        "mean_coughs": 3.446,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 13,
+        "bin": 13,
+        "n": 267,
+        "mean_epochs": 1.858,
+        "mean_coughs": 3.873,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 14,
+        "bin": 14,
+        "n": 267,
+        "mean_epochs": 2.296,
+        "mean_coughs": 4.738,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 15,
+        "bin": 15,
+        "n": 267,
+        "mean_epochs": 2.067,
+        "mean_coughs": 4.292,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 16,
+        "bin": 16,
+        "n": 267,
+        "mean_epochs": 2.199,
+        "mean_coughs": 4.783,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 17,
+        "bin": 17,
+        "n": 267,
+        "mean_epochs": 1.753,
+        "mean_coughs": 3.929,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 18,
+        "bin": 18,
+        "n": 267,
+        "mean_epochs": 2.176,
+        "mean_coughs": 4.532,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 19,
+        "bin": 19,
+        "n": 267,
+        "mean_epochs": 1.3,
+        "mean_coughs": 2.738,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 20,
+        "bin": 20,
+        "n": 267,
+        "mean_epochs": 1.24,
+        "mean_coughs": 2.749,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 21,
+        "bin": 21,
+        "n": 267,
+        "mean_epochs": 0.933,
+        "mean_coughs": 1.884,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 22,
+        "bin": 22,
+        "n": 267,
+        "mean_epochs": 0.554,
+        "mean_coughs": 1.24,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 23,
+        "bin": 23,
+        "n": 267,
+        "mean_epochs": 0.588,
+        "mean_coughs": 1.157,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 0,
+        "bin": 24,
+        "n": 267,
+        "mean_epochs": 0.685,
+        "mean_coughs": 1.67,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 1,
+        "bin": 25,
+        "n": 267,
+        "mean_epochs": 1.064,
+        "mean_coughs": 2.685,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 2,
+        "bin": 26,
+        "n": 267,
+        "mean_epochs": 0.914,
+        "mean_coughs": 2.131,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 3,
+        "bin": 27,
+        "n": 267,
+        "mean_epochs": 1.419,
+        "mean_coughs": 3.213,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 4,
+        "bin": 28,
+        "n": 267,
+        "mean_epochs": 1.929,
+        "mean_coughs": 3.816,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 5,
+        "bin": 29,
+        "n": 267,
+        "mean_epochs": 1.513,
+        "mean_coughs": 3.116,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 6,
+        "bin": 30,
+        "n": 267,
+        "mean_epochs": 1.479,
+        "mean_coughs": 3.052,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 7,
+        "bin": 31,
+        "n": 267,
+        "mean_epochs": 1.472,
+        "mean_coughs": 3.034,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 8,
+        "bin": 32,
+        "n": 267,
+        "mean_epochs": 1.404,
+        "mean_coughs": 2.599,
+        "median_epochs": 0.0
+      }
+    ],
+    "circadian_peak": {
+      "clock_hour": 14,
+      "bin": 14,
+      "n": 267,
+      "mean_epochs": 2.296,
+      "mean_coughs": 4.738,
+      "median_epochs": 0.0
+    },
+    "circadian_nadir": {
+      "clock_hour": 22,
+      "bin": 22,
+      "n": 267,
+      "mean_epochs": 0.554,
+      "mean_coughs": 1.24,
+      "median_epochs": 0.0
+    },
+    "circadian_diff": 1.742,
+    "circadian_1am_2am": [
+      {
+        "clock_hour": 1,
+        "bin": 25,
+        "n": 267,
+        "mean_epochs": 1.064,
+        "mean_coughs": 2.685,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 2,
+        "bin": 26,
+        "n": 267,
+        "mean_epochs": 0.914,
+        "mean_coughs": 2.131,
+        "median_epochs": 0.0
+      }
+    ],
+    "circadian_1pm_2pm": [
+      {
+        "clock_hour": 13,
+        "bin": 13,
+        "n": 267,
+        "mean_epochs": 1.858,
+        "mean_coughs": 3.873,
+        "median_epochs": 0.0
+      },
+      {
+        "clock_hour": 14,
+        "bin": 14,
+        "n": 267,
+        "mean_epochs": 2.296,
+        "mean_coughs": 4.738,
+        "median_epochs": 0.0
+      }
+    ],
+    "by_treatment_bin": {
+      "0-3": {
+        "n_hours": 1536,
+        "records": 64,
+        "mean_epochs": 2.613
+      },
+      "4-14": {
+        "n_hours": 4104,
+        "records": 171,
+        "mean_epochs": 1.3
+      },
+      "15+": {
+        "n_hours": 696,
+        "records": 29,
+        "mean_epochs": 0.191
+      }
+    },
+    "matched_records": {
+      "n": 267,
+      "mean_abs_diff": 0.0225
+    },
+    "complete24_restriction": {
+      "rows": 175,
+      "pos": {
+        "n": 44,
+        "mean_cough_rate": 3.816,
+        "median": 2.062,
+        "frac_gt07": 0.75
+      },
+      "neg": {
+        "n": 8,
+        "mean_cough_rate": 1.281,
+        "median": 0.229,
+        "frac_gt07": 0.375
+      },
+      "pos_epoch": {
+        "n": 44,
+        "mean": 1.743
+      },
+      "neg_epoch": {
+        "n": 8,
+        "mean": 0.641
+      }
+    },
+    "24hour_vs_sputum": {
+      "pos": {
+        "n": 69,
+        "mean": 1.748,
+        "frac_gt07": 0.638
+      },
+      "neg": {
+        "n": 11,
+        "mean": 0.602,
+        "frac_gt07": 0.364
+      }
+    },
+    "late_hours": {
+      "21": {
+        "n": 36,
+        "mean_hours": 15.64,
+        "frac24": 0.06,
+        "mean_cough_rate": 1.14
+      },
+      "30": {
+        "n": 32,
+        "mean_hours": 15.81,
+        "frac24": 0.03,
+        "mean_cough_rate": 1.452
+      },
+      "45": {
+        "n": 9,
+        "mean_hours": 12.89,
+        "frac24": 0.0,
+        "mean_cough_rate": 2.379
+      },
+      "60": {
+        "n": 23,
+        "mean_hours": 14.91,
+        "frac24": 0.09,
+        "mean_cough_rate": 2.196
+      }
+    },
+    "participants": {
+      "rows": 64,
+      "cols": 10,
+      "day0cough_n": 26,
+      "day0cough_median": 2.364,
+      "age_median": 32.0,
+      "sex": {
+        "1": 44,
+        "2": 20
+      },
+      "prior_tb": {
+        "yes": 19,
+        "no": 44,
+        "NA": 1
+      },
+      "first_smear": {
+        "2": 8,
+        "3": 13,
+        "0": 19,
+        "1": 19,
+        "666": 5
+      },
+      "site": {
+        "Hospital Dos de Mayo": 57,
+        "Hospital Carrion": 7
+      },
+      "ingresmes_na": 9,
+      "spearman_age_cough": -0.2223
+    }
+  }
+}

@@ -1,0 +1,16 @@
+Table; 5
+HV1  - average values with the standard deviation of Vickers hardness measured at a maximum load of 9.81N     
+YS  - yield stress determined from the loading curve obtained during the tensile test in MPa    
+UTS  - ultimate tensile stress determined from the loading curve obtained during the tensile test in MPa    
+Elongation  - total plastic deformation of the gauge length determined from the extensometer in %    
+     
+     
+**********************     
+Heat treatment; HV1; Test temperature; YS; UTS; Elongation
+unit; (-); (°C); (MPa); (MPa); (%)
+HT-SA; 267 ± 6; 22; 540; 943; 44.1
+HT-SA; ; 850; 293; 304; 63.7
+HTHIP1160+SA; 232 ± 9; 22; 459; 929; 35.9
+HTHIP1160+SA; ; 850; 313; 316; 66.4
+HTHIP1200+SA; 227 ± 7; 22; 407; 898; 50.7
+HTHIP1200+SA; ; 850; 315; 318; 61.8

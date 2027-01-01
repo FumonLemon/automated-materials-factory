@@ -1,0 +1,8 @@
+{
+  "task_id": "cdzns_cdte_three_knob_losses",
+  "title": "三个旋钮与三个损失项：MOCVD 超薄 CdTe / Cd1-xZnxS 电池的效率瓶颈三阶段研判",
+  "not_for_upload": false,
+  "leak_markers": [
+    "CDZNS_CDTE_REF_MARKER_K7_2C4D"
+  ]
+}

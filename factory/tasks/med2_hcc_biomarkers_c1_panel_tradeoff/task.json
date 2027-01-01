@@ -1,0 +1,13 @@
+{
+  "task_id": "med2_hcc_biomarkers_c1_panel_tradeoff",
+  "title": "Beyond AFP: incremental value and clinical limits of serum biomarker combinations for HCC",
+  "not_for_upload": false,
+  "source_id": "med2_hcc_biomarkers",
+  "paper_doi": "10.1371/journal.pone.0151069",
+  "data_doi": "10.5061/dryad.3n901",
+  "leak_markers": [
+    "LEAK-HCC-C1-2a9f4d",
+    "reference-only: jq7vX-marked-answer-key-401"
+  ],
+  "stages": 3
+}

@@ -1,0 +1,5 @@
+experiment,T_in_setpoint_K,flow_L_per_h,catalyst,gas_analysis
+Exp1,593,5.1,Ni-Al2O3,mass spectrometry
+Exp2,633,5.1,Ni-Al2O3,mass spectrometry
+Exp3,673,5.1,Ni-Al2O3,mass spectrometry
+Exp4,633,10.1,Ni-Al2O3,mass spectrometry

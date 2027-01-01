@@ -1,0 +1,7 @@
+condition,temperature,HV1,HV1_sd,YS_MPa,UTS_MPa,elongation_pct,source_file
+HT-SA,RT,267,6,540,943,44.1,Table_5.csv
+HT-SA,850C,,,293,304,63.7,Table_5.csv
+HT-HIP1160+SA,RT,232,9,459,929,35.9,Table_5.csv
+HT-HIP1160+SA,850C,,,313,316,66.4,Table_5.csv
+HT-HIP1200+SA,RT,227,7,407,898,50.7,Table_5.csv
+HT-HIP1200+SA,850C,,,315,318,61.8,Table_5.csv

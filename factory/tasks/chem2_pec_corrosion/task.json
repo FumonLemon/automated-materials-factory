@@ -1,0 +1,8 @@
+{
+  "task_id": "chem2_pec_corrosion",
+  "title": "CuFeO2 光阴极失活：热力学表面不稳定，还是界面碳酸根累积驱动 Fe 浸出？",
+  "not_for_upload": false,
+  "leak_markers": [
+    "CUFEO2_PEC_REF_8M3Q"
+  ]
+}

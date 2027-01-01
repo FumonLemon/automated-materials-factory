@@ -1,0 +1,8 @@
+{
+  "task_id": "co2_meth_axial_profile_anchor",
+  "title": "管式固定床 CO2 甲烷化：轴向剖面、热点与瞬态启动过冲",
+  "not_for_upload": false,
+  "leak_markers": [
+    "CO2FB_AXIAL_PROFILE_REF_7Q3X"
+  ]
+}

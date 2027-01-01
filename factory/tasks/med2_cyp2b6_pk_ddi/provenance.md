@@ -1,0 +1,21 @@
+# 溯源（Provenance）
+
+- source_id：`med2_cyp2b6_pk_ddi`
+- 主论文：Abdullahi ST, Soyinka JO, Olagunju A, Bolarinwa RA, Olarewaju OJ, Bakare-Odunola MT, Winterberg M, Tarning J, Owen A, Khoo S. *Differential Impact of Nevirapine on Artemether-Lumefantrine Pharmacokinetics in Individuals Stratified by CYP2B6 c.516G>T Genotypes*. Antimicrobial Agents and Chemotherapy, 2020, 64(3): e00947-19. DOI: https://doi.org/10.1128/aac.00947-19
+- 配套论文：Abdullahi ST et al. *CYP2B6\*6 Genotype Specific Differences in Artemether-Lumefantrine Disposition in Healthy Volunteers*. Journal of Clinical Pharmacology, 2020. DOI: https://doi.org/10.1002/jcph.1527
+- 数据集：Dryad DOI https://doi.org/10.5061/dryad.z612jm683（v2，2019-12-12）；Zenodo 镜像 record 4950452，DOI https://doi.org/10.5281/zenodo.4950452（concept DOI 10.5281/zenodo.4950451）。
+- 数据许可：CC0-1.0（Dryad API `license` = `https://spdx.org/licenses/CC0-1.0.html`；Zenodo `metadata.license.id` = `cc-zero`）。
+- 论文-数据绑定：Dryad 记录标题与 AAC 论文标题逐词一致；Dryad `relatedWorks` 列出 AAC 与 JCP 两篇；Zenodo `isCitedBy` 指向 10.1002/jcph.1527 与 10.1097/MJT.0000000000000340（2016 年尼日利亚人群 CYP2B6 等位基因频率论文）；数据创建者与论文作者一致；字段（`BC65xxx` 编号、`D0 H0…H8`、`ARM/DHA/LF/DLF ng/mL`、`CYP2B6 516G>T` 基因型）与论文 Methods 采样方案一致。
+- 原始文件与校验（`source_data/SHA256SUMS`）：
+  - `Copy_of_AR_ARM_LF20141015P_(for_ARM).xlsx`，95,766 B，SHA-256 `11a600488d5bc55e0da5cc19391b5be9d8f881040e969bb17c036625624e7ba6`（ARM/DHA 分析报告）
+  - `Copy_of_AR_ARMLF20141015P_(for_LF).xlsx`，260,634 B，SHA-256 `076622e1819d315a67787a78123caf9d577f200d355ce76e530cbead30066c9d`（LF/DLF 分析报告）
+  - `Genotypes_Patients_Volunteers.xlsx`，18,626 B，SHA-256 `7683260c609d0f19b27359a254864cc72d19ca4c0364539f236f207967a26452`（302 编号基因型表）
+  - `zenodo_record.json`，8,404 B，SHA-256 `311fc3f516b0c0737e2aa1e0bac3df4a8b38f3fd0034d346ca61dc158b7af1b3`
+- 派生说明：
+  - 阶段 1 `stages/1/public/data/arm_dha_samples.csv`（484 行）：由 `for_ARM` 工作簿 `Sample summary no links (HK)` 表（表头位于 `Laboratory ID` 行）逐行导出 `Study-ID`、`Time point`、`DHA (ng/mL)`、`ARM (ng/mL)`、`Hemolysis`；`day`/`hour` 由 `Time point`（含 `D0 H1/2`=0.5 h）解析；`group` 由基因型工作簿的患者块/志愿者块位置映射（不按编号前缀推断，避免 `BC65100` 误分）；浓度与 `<LLOQ` 文本原样保留；舍弃 QC/表头元数据与表尾图例行。
+  - 阶段 2 `stages/2/public/data/cyp2b6_genotypes.csv`（302 行）：由基因型工作簿 Sheet1 的并列患者块（A–B 列）与志愿者块（C–D 列）展开为长表，`group` 取列块位置，基因型原样保留；全部 302 个编号均导出（含未进入 PK 子集的 GT 携带者）。
+  - 阶段 3 `stages/3/public/data/lf_dlf_samples.csv`（598 行）：由 `for_LF` 工作簿 `Sample summary no links` 表（表头位于 `Laboratory ID` 行）导出 `Patient-ID`、`Time point`、`LF (ng/mL)`、`DLF (ng/mL)`、`Hemolysis`，`day`/`hour` 解析同前，`group` 映射同上；原表 `Collection date`/`Actual collection time` 为 Excel 序列号，未导出（与 `day`/`hour` 重复且为日期，不用于再识别）。
+  - `source_data/` 未被修改；派生只做列重命名、时间点解析、分组附加，未改动任何浓度/基因型值。
+  - 复算脚本：构建目录外脚本 `verify_reference.py`（读取 public CSV 复算 reference 锚点），不随题包分发；`evidence/analyze.py` 为独立复算，输出 `evidence/analysis_output.json`。
+- 隐私/合规：公开数据只含研究编号、组别、基因型、相对采样时间点与血药浓度；无姓名、联系方式、地址、病历号、自由文本；未做任何再识别尝试。
+- 用途限制：仅用于方法学/统计练习，不构成个体临床建议。

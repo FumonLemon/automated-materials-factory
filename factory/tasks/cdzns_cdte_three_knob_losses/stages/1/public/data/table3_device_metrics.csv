@@ -1,0 +1,5 @@
+device,treatment,best_eta_pct,mean_eta_pct,Jsc_mA_cm2,Voc_mV,FF_pct,Rs_ohm_cm2,Rsh_ohm_cm2
+Reference,as-grown,2.74,2.6 ± 0.2,11.0 ± 0.7,483 ± 7.1,47.9 ± 4.2,10.5 ± 2.5,218 ± 49
+PZN06,CdCl2 anneal only,7.08,6.8 ± 0.5,19.4 ± 0.4,584 ± 7.1,60.1 ± 4.0,3.0 ± 0.2,515 ± 100
+PZN07,CdCl2 + air anneal,8.83,8.3 ± 0.5,18.4 ± 1.0,644 ± 7.1,69.8 ± 0.5,3.0 ± 0.4,658 ± 164
+PZN14,CdCl2 + air anneal,6.09,5.8 ± 0.3,17.4 ± 0.9,591 ± 9.3,56.1 ± 1.5,8.1 ± 0.5,474 ± 119

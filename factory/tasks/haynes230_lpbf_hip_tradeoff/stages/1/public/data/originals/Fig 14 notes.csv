@@ -1,0 +1,17 @@
+Fig.14
+"graph (a) contains loading curves (Stress ; Strain) in files: "
+Fig 14_HT-SA_RT.csv
+Fig 14_HT-HIP1160+SA_RT.csv
+Fig 14_HT-HIP1200+SA_RT.csv
+     
+"graph (b) contains loading curves (Stress ; Strain) in files: "
+Fig 14_HT-SA_RT.csv
+Fig 14_HT-HIP1160+SA_RT.csv
+Fig 14_HT-HIP1200+SA_RT.csv
+
+The heding in the individual file means:
+Test time: continuous time record during the tensile test in seconds
+Standard force: continuous applied load record during the tensile test in N
+Standard travel: continuous extension record during the tensile test from the clip-on extensometer in mm
+Stress: recalculated the Standard force to the initial cross-section of the loading bar in Mpa
+Strain: recalculated the Standard travel to the initial gauge length of the loading bar in %

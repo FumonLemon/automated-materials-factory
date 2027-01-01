@@ -1,0 +1,8 @@
+{
+  "task_id": "yf_coverage_scenario_gap",
+  "title": "全球黄热病疫苗接种覆盖（1970–2016，区县级）：三种覆盖情景、DTP3 偏倚校正与 80% 阈值缺口如何改变优先次序",
+  "not_for_upload": false,
+  "leak_markers": [
+    "YFCOV_PRIVATE_REF_K3M9"
+  ]
+}

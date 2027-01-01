@@ -1,0 +1,8 @@
+{
+  "task_id": "angioimmune_tcga_dss_confounding",
+  "title": "泛癌 angio-immune 簇与 5 年 DSS：簇间差异是独立预后信号还是癌种构成混杂？",
+  "not_for_upload": false,
+  "leak_markers": [
+    "ANGIOIMMUNE_PRIVATE_REF_2F9Q"
+  ]
+}

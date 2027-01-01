@@ -1,0 +1,8 @@
+{
+  "task_id": "stellite6_impact_hardness_vs_crater",
+  "title": "GMAW Stellite 6 硬面层：局部硬度能否预测重复冲击坑的演化？（bead vs overlap）",
+  "not_for_upload": false,
+  "leak_markers": [
+    "STELLITE6_INSIGHT_9F4K2"
+  ]
+}

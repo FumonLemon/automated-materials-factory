@@ -1,0 +1,47 @@
+{
+  "stage1": {
+    "clinical_rows": 28,
+    "proteome_rows": 28,
+    "proteome_cols": 4254,
+    "pairs": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      25,
+      27
+    ]
+  },
+  "stage2": {
+    "clinical_rows": 24,
+    "proteome_rows": 24,
+    "proteome_cols": 4254,
+    "pairs": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      18,
+      20,
+      22,
+      24,
+      26
+    ]
+  },
+  "stage3": {
+    "clinical_rows": 52,
+    "clinical_cols": 12
+  },
+  "annotation_rows": 7596
+}

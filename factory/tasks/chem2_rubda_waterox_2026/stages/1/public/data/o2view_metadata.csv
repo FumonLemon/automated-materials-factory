@@ -1,0 +1,19 @@
+condition,source_file,sheet,nmol,sample_time_s,calibration_factor,calibration_offset,gain,qy_normfactor,qy_liquid_label,recording_date
+COOMe H2O,Data_Figure_S3.xlsx,Measurement 1 (blank),,5,,0.225565,0,umol/ml/min,,15/12/23
+COOMe H2O,Data_Figure_S3.xlsx,Measurement 2(5 nmol),5,0.200000,0.225565,170312195,1.00,1000000,umol/ml/min,15/12/23
+COOMe H2O,Data_Figure_S3.xlsx,Measurement 3(10 nmol),10,0.200000,0.225565,170312195,1.00,1000000,umol/ml/min,15/12/23
+COOMe H2O,Data_Figure_S3.xlsx,Measurement 4(15 nmol),15,0.200000,0.225565,170312195,1.00,1000000,umol/ml/min,15/12/23
+COOMe H2O,Data_Figure_S3.xlsx,Measurement 5(20 nmol),20,0.200000,0.225565,170312195,1.00,1000000,umol/ml/min,15/12/23
+COOMe H2O,Data_Figure_S3.xlsx,Measurement 6(25 nmol),25,0.200000,0.225565,170312195,1.00,1000000,umol/ml/min,15/12/23
+COOMe H2O,Data_Figure_S3.xlsx,Measurement 7(30 nmol),30,0.200000,0.225565,170312195,1.00,1000000,umol/ml/min,15/12/23
+COOMe H2O,Data_Figure_S3.xlsx,Measurement 8(35 nmol),35,0.200000,0.225565,170312195,1.00,1000000,umol/ml/min,15/12/23
+COOMe H2O,Data_Figure_S3.xlsx,Measurement 9(40 nmol),40,0.200000,0.225565,170312195,1.00,1000000,umol/ml/min,15/12/23
+COOMe H2O,Data_Figure_S3.xlsx,Measurement 10(45 nmol),45,0.200000,0.225565,170312195,1.00,1000000,umol/ml/min,15/12/23
+COOH pH7 H2O,Data_Figure_S4.xlsx,Measurement 1 (blank),,5,,0.202458,0,umol/ml/min,,02/01/24
+COOH pH7 H2O,Data_Figure_S4.xlsx,Measurement 2 (20 nmol),20,0.200000,0.202458,71383804,1.00,1000000,umol/ml/min,02/01/24
+COOH pH7 H2O,Data_Figure_S4.xlsx,Measurement 3 (25 nmol),25,0.200000,0.202458,71383804,1.00,1000000,umol/ml/min,02/01/24
+COOH pH7 H2O,Data_Figure_S4.xlsx,Measurement 4 (30 nmol),30,0.200000,0.202458,71383804,1.00,1000000,umol/ml/min,02/01/24
+COOH pH7 H2O,Data_Figure_S4.xlsx,Measurement 5 (35 nmol),35,0.200000,0.202458,71383804,1.00,1000000,umol/ml/min,02/01/24
+COOH pH7 H2O,Data_Figure_S4.xlsx,Measurement 6 (40 nmol),40,0.200000,0.202458,71383804,1.00,1000000,umol/ml/min,02/01/24
+COOH pH7 H2O,Data_Figure_S4.xlsx,Measurement 7 (45 nmol),45,0.200000,0.202458,71383804,1.00,1000000,umol/ml/min,02/01/24
+COOH pH7 H2O,Data_Figure_S4.xlsx,Measurement 8 (50 nmol),50,0.200000,0.202458,71383804,1.00,1000000,umol/ml/min,02/01/24

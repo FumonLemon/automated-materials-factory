@@ -1,0 +1,10 @@
+cycle_id,sheet,regeneration_approach_label,naCl_normality_N,regen_BV,loading_EBCT_min,regen_EBCT_min,loading_BV_per_hr,regen_BV_per_hr,bed_volume_L,loading_bv_end
+T15A,4.1 CW T15A Overview,Conventional Regeneration (2 N 4 BV),2.0,4.0,4,24,15,2.5,0.0172555,389.6
+T15B,4.2 CW T15B Overview,Conventional Regeneration (2 N 4 BV),2.0,4.0,4,24,15,2.5,0.0172555,374.3
+T15C,4.3 CW T15C Overview,Conventional Regeneration (2 N 4 BV),2.0,4.0,4.15,24,14.4578,2.5,0.0172555,386.5
+T16A,5.1 CW T16A Overview,Segmented Regeneration (0.2 N 4 BV),0.2,4.0,4,24,15,2.5,0.0167326,403.9
+T16B,5.2 CW T16B Overview,Segmented Regeneration (0.2 N 4 BV),0.2,4.0,4.1,24,14.6341,2.5,0.0167326,404.8
+T16C,5.3 CW T16C Overview,Segmented Regeneration (0.2 N 4 BV),0.2,4.0,4.1,24,14.6341,2.5,0.0167326,409.7
+T17A,6.1 CW T17A Overview,Segmented Regeneration (0.2 N 6 BV),0.2,6.0,4,24,15,2.5,0.0172555,407.6
+T17B,6.2 CW T17B Overview,Segmented Regeneration (0.2 N 6 BV),0.2,6.0,4.09,24,14.6699,2.5,0.0172555,391.5
+T17C,6.3 CW T17C Overview,Segmented Regeneration (0.2 N 6 BV),0.2,6.0,4,24,15,2.5,0.0172555,400.6

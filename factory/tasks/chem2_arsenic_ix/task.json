@@ -1,0 +1,15 @@
+{
+  "task_id": "chem2_arsenic_ix",
+  "title": "Partial regeneration of an ion-exchange column for co-occurring arsenic and chromium: salt savings, chromium retention, and the nitrate breakthrough penalty",
+  "not_for_upload": false,
+  "leak_markers": [
+    "CHEM2-ARSENIC-IX-REF-7f3a2b91"
+  ],
+  "source": {
+    "source_id": "chem2_arsenic_ix",
+    "paper_doi": "10.1016/j.jhazmat.2026.141712",
+    "data_doi": "10.5281/zenodo.15686710",
+    "data_license": "CC-BY-4.0"
+  },
+  "stages": 3
+}

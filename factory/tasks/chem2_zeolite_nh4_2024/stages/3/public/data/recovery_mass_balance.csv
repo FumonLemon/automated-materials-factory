@@ -1,0 +1,9 @@
+system,method,source_file,source_sheet,solid_bbf_g_per_kg_fw,solid_bbf_g_per_kg_dw,n_recovered_mg,theoretical_total_n_mg,recovery_pct_from_total,recovery_pct_from_removed,loss_pct,notes
+HRAS_series,A-R-A,HRASWW_Recovery Method A-R-A_Zeolites_R1-3.xlsx,Mass Balance,1.5501,2.1417,21.8449,22.5382,96.92,,,humidity 0.2762; R1-R3 average
+HRAS_series,1A,HRASWW_Recovery Method 1A_Zeolites_R1-3.xlsx,RE & BBF,1.395,1.8233,,,83.9031,107.0404,-7.04,R1-R3 average; negative mass lost reported in sheet
+HRAS_series,1A (trial 2),HRASWW_Recovery Method 1A_Zeolites_R4-6.xlsx,BBF,,,,,81.7356,,0.917,R4-R6 average; theoretical adsorbed 30.80-31.66 mg
+SynthWW_series,3A(1A),SynthWW_Recovery Method 3A(1A)_Zeolites_R1-3.xlsx,BBF,2.9225,3.8198,38.9622,,42.6026,93.4691,7.024,R1-R3 average
+SynthWW_series,2A (LFD),SynthWW_Recovery Method 2A (LFD)_Zeolites_R1-3.xlsx,BBF,8.3739,10.9449,111.638,,48.4868,108.2415,-8.363,R1-R3 average; >100% from-removed recovery
+SynthWW_series,A-R-A (trial 2),SynthWW_Recovery Method A-R-A_Zeolites_Trial 2_R3-5.xlsx,BBF,1.5866,2.1126,,,66.2928,86.5177,,R3-R5 average
+SynthWW_series,1A (trial 1),SynthWW_Recovery Method_1A&A-R-A_Zeolites_Trial 1_R1-2.xlsx,BBFs,1.9157,,,,57.2262,,,2 replicates only
+SynthWW_series,A-R-A (trial 1),SynthWW_Recovery Method_1A&A-R-A_Zeolites_Trial 1_R1-2.xlsx,BBFs,1.7356,,,,53.236,,,2 replicates only
