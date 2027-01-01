@@ -1,7 +1,7 @@
 ---
 tags: [Roll, 执行记录, 自动化材料工厂]
 created: 2027-01-01
-status: 完成（28/29 PASS + 1 DROP）
+status: 完成（28/29 PASS + 1 DROP；已上传 Trace Dock/pj-trajs）
 ---
 
 # Roll5.0 执行记录
@@ -80,9 +80,15 @@ status: 完成（28/29 PASS + 1 DROP）
 - 文本相似度：run 内最高 0.176；跨 run 最高 0.256；≥0.90 配对 **0**。
 - 28 条可用 run 均 `status=done`、`stop_reason=stop`、`stage=3`、validate 全过；报告/证据/代码齐全。
 
-## 阶段 5：收尾与边界（完成）
+## 阶段 5：收尾与边界（完成；2027-01-02 追加上传）
 
 - `Roll5.0-任务表.md` 已更新：29 条自动化状态（28 PASS / 1 DROP）与 3 条人工交互排除项。
 - `任务清单5.0.md` 已勾选并写入证据；`qa_roll5/*.md` 为 QA 只读审计记录。
-- **未上传 Trace Dock、未替换旧 job、未同步 `pj-trajs`**；所有候选轨迹仅保存在本地 `factory/runs/`。
-- 如后续要上传，需用户另行确认；DROP 的 hiv 不计入可用清单，除非用户批准调整首条上限后重跑并验证通过。
+- **2027-01-02 按用户指令上传 28 条可用轨迹到 Trace Dock（3 个新 job，不替换旧 job）：**
+  - 材料：`662c294a7b57368685461f438ff80df9`（9 workspaces / 9 sessions / 38 objects / 15.81 MiB）
+  - 化工：`4be1562450efbb021bb7f808680f4745`（10 / 10 / 42 / 15.55 MiB）
+  - 医疗：`2dc57e57c2fb308f58daa63316300fe0`（9 / 9 / 38 / 14.77 MiB）
+  - 全部 `completed · crc64_verified`，排除 0、异常 0；唯一 DROP `hiv_lung_balf_proteome` 未上传。
+- `pj-trajs` 已按领域拆成 3 个归档目录并 push：`materials/2027-01/zzq-20270102-9workspaces-9sessions`（`17ea88b`）、`chemistry/2027-01/zzq-20270102-10workspaces-10sessions`（`8146327`）、`medicine/2027-01/zzq-20270102-9workspaces-9sessions`（`4a2f8ca`）；manifest SHA-256 全部校验通过，无 receipt/服务端路径。
+- 回执记录：`汇报/运行记录/上传回执-2027-01-02.md`；主仓库同步 push 到 `origin/main`。
+- DROP 的 hiv 仍不计入可用清单，除非用户批准调整首条上限后重跑并验证通过。
