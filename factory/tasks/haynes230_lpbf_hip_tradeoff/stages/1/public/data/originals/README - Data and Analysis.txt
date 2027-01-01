@@ -1,5 +1,5 @@
 Title of dataset: Data for "A comprehensive study of the influence of post-processing on the microstructure evolution and high-temperature performance of Haynes 230 superalloy manufactured by laser-powder bed fusion".
-Name/institution/contact information: Dr. Michal Bartošák, Czech Technical University in Prague - Faculty of Mechanical Engineering, email: michal.bartosak@fs.cvut.cz
+Name/institution/contact information: Dr. Michal Bartošák, Czech Technical University in Prague - Faculty of Mechanical Engineering, email: [redacted-email]
 Date of data collection: The data were collected from 2024 to 2025.”
 File name structure: The data within the folder "tensile tests data" contain information on the tensile test results, including raw test data obtained for additively manufactured Haynes 230 superalloy under various heat treatments.
 

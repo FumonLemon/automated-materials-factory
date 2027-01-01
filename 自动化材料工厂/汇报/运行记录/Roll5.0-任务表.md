@@ -17,7 +17,7 @@ status: 执行中
 | 材料 | `mat_cdzns_cdte_2017` | `cdzns_cdte_three_knob_losses` | `20270101-1919-cdzns_cdte_three_knob_losses-r2` | 91.25 | remaining | pending | |
 | 材料 | `mat_cfrp_thermal_2025` | `mat_cfrp_thermal_2025` | `20270101-1851-mat_cfrp_thermal_2025-r2` | 92.92 | remaining | pending | |
 | 材料 | `mat_haynes230_lpbf_2025` | `haynes230_lpbf_hip_tradeoff` | `20270101-1946-haynes230_lpbf_hip_tradeoff-r1` | 86.67 | remaining | pending | |
-| 材料 | `mat_lis_pouch_aging_2025` | `lis_pouch_aging_temperature_impedance` | `20270101-2006-lis_pouch_aging_temperature_impedance-r2` | 95.0 | pilot | pending | |
+| 材料 | `mat_lis_pouch_aging_2025` | `lis_pouch_aging_temperature_impedance` | `20270101-2006-lis_pouch_aging_temperature_impedance-r2` | 95.0 | pilot | PASS | `20270101-2252-lis_pouch_aging_temperature_impedance` |
 | 材料 | `mat_mullite_fdm_2021` | `mullite-fdm-mgo-densification-chain` | `20270101-1843-mullite-fdm-mgo-densification-chain-r1` | 90.42 | remaining | pending | |
 | 材料 | `mat_niti_rus_2025` | `mat_niti_rus_2025` | `20270101-2002-mat_niti_rus_2025-r1` | 89.17 | remaining | pending | |
 | 材料 | `mat_qp_steel_2025` | `qp1000_plastic_fracture_anisotropy` | `20270101-1845-qp1000_plastic_fracture_anisotropy-r1` | 86.67 | remaining | pending | |
@@ -26,7 +26,7 @@ status: 执行中
 | 化工 | `chem2_arsenic_ix` | `chem2_arsenic_ix` | `20270101-2055-chem2_arsenic_ix-r2` | 88.75 | remaining | pending | |
 | 化工 | `chem2_co2rr_feni` | `chem2_co2rr_feni_chain_branching` | `20270101-2102-chem2_co2rr_feni_chain_branching-r1` | 92.08 | remaining | pending | |
 | 化工 | `chem2_fixedbed_co2` | `co2_meth_axial_profile_anchor` | `20270101-2114-co2_meth_axial_profile_anchor-r2` | 95.0 | remaining | pending | |
-| 化工 | `chem2_mos2_her_2024` | `mos2_her_ph_exfoliation` | `20270101-1754-mos2_her_ph_exfoliation-r3` | 97.92 | pilot | pending | |
+| 化工 | `chem2_mos2_her_2024` | `mos2_her_ph_exfoliation` | `20270101-1754-mos2_her_ph_exfoliation-r3` | 97.92 | pilot | PASS | `20270101-2253-mos2_her_ph_exfoliation` |
 | 化工 | `chem2_pec_corrosion` | `chem2_pec_corrosion` | `20270101-2051-chem2_pec_corrosion-r1` | 88.33 | remaining | pending | |
 | 化工 | `chem2_pepico_zsm5` | `chem2_pepico_zsm5` | `20270101-1735-chem2_pepico_zsm5-r1` | 94.17 | remaining | pending | |
 | 化工 | `chem2_plasmonic_photocat_2026` | `chem2_plasmonic_photocat_2026` | `20270101-1708-chem2_plasmonic_photocat_2026-r1` | 97.92 | remaining | pending | |
@@ -34,7 +34,7 @@ status: 执行中
 | 化工 | `chem2_sers_serum` | `sers_serum_protocol_reliability` | `20270101-1746-sers_serum_protocol_reliability-r2` | 89.17 | remaining | pending | |
 | 化工 | `chem2_zeolite_nh4_2024` | `chem2_zeolite_nh4_2024` | `20270101-1729-chem2_zeolite_nh4_2024-r3` | 94.58 | remaining | pending | |
 | 医疗 | `med2_aki_crrt_phosphate` | `aki_crrt_phosphate_24h` | `20270101-2008-aki_crrt_phosphate_24h-r1` | 91.25 | remaining | pending | |
-| 医疗 | `med2_amd_oct_fluid` | `amd_oct_fluid_visual_prognosis` | `20270101-2001-amd_oct_fluid_visual_prognosis-r2` | 94.58 | pilot | pending | |
+| 医疗 | `med2_amd_oct_fluid` | `amd_oct_fluid_visual_prognosis` | `20270101-2001-amd_oct_fluid_visual_prognosis-r2` | 94.58 | pilot | PASS（重试） | `20270101-2303-amd_oct_fluid_visual_prognosis`（旧 run `20270101-2254` 失败 retained） |
 | 医疗 | `med2_angioimmune_tcga` | `angioimmune_tcga_dss_confounding` | `20270101-2015-angioimmune_tcga_dss_confounding-r2` | 90.42 | remaining | pending | |
 | 医疗 | `med2_cyp2b6_pk_ddi` | `med2_cyp2b6_pk_ddi` | `20270101-1957-med2_cyp2b6_pk_ddi-r2` | 90.83 | remaining | pending | |
 | 医疗 | `med2_hcc_biomarkers` | `med2_hcc_biomarkers_c1_panel_tradeoff` | `20270101-1838-med2_hcc_biomarkers_c1_panel_tradeoff-r1` | 90.83 | remaining | pending | |
