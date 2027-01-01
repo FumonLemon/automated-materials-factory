@@ -154,6 +154,32 @@ class TestRunLifecycle(unittest.TestCase):
         self.assertEqual(manifest["turns"], 1)
         self.assertTrue(any("message too long" in (c.get("retry_reason") or "") for c in ctxs))
 
+    def test_followup_limit_is_larger_than_first_turn(self):
+        run_dir, _ = core.create_run("_smoke", self.config, root=self.root)
+        ctxs = []
+
+        class Sci:
+            def __init__(self):
+                self.i = 0
+                self.steps = [
+                    {"action": "ASK", "intent": "追问", "message": "请读取数据并给出初步结果。"},
+                    {"action": "ASK", "intent": "质疑", "message": "请核对上一轮数值。" * 100},
+                    {"action": "ASK", "intent": "质疑", "message": "请核对另一项数值。" * 150},
+                    {"action": "ASK", "intent": "验证", "message": "请把核对后的结果整理成证据表。"},
+                    {"action": "STOP", "intent": "停止", "message": ""},
+                ]
+
+            def __call__(self, ctx):
+                ctxs.append(dict(ctx))
+                step = self.steps[min(self.i, len(self.steps) - 1)]
+                self.i += 1
+                return dict(step)
+
+        manifest = core.Orchestrator(run_dir, Sci(), core.FakeResearcher(), max_turns=10).run()
+        self.assertEqual(manifest["turns"], 3)
+        self.assertTrue(any("follow-up message too long" in (c.get("retry_reason") or "") for c in ctxs))
+        self.assertFalse(any("message too long" in (c.get("retry_reason") or "") and "follow-up" not in (c.get("retry_reason") or "") for c in ctxs))
+
     def test_hidden_overlap_detects_copy(self):
         hidden = "参考结论：P3T 在 140 °C 最慢是因为 prefactor 补偿抵消了低 Ea。"
         self.assertGreaterEqual(core.hidden_overlap_ratio(hidden, [hidden]), 0.9)

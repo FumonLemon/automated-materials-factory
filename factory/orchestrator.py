@@ -215,7 +215,8 @@ def hidden_overlap_ratio(message: str, hidden_texts, n: int = 12) -> float:
 class Orchestrator:
     def __init__(self, run_dir, scientist, researcher, max_turns: int = 40, stages: int = 3,
                  task=None, scientist_prompt_path=None, scientist_view_dir=None,
-                 min_stage_turns: int = 2, max_scientist_chars: int = 800):
+                 min_stage_turns: int = 2, max_scientist_first_turn_chars: int = 800,
+                 max_scientist_followup_chars: int = 1200):
         self.run_dir = Path(run_dir)
         self.workspace = self.run_dir / "workspace"
         self.logs_dir = self.run_dir / "logs"
@@ -228,7 +229,8 @@ class Orchestrator:
         self.max_turns = int(max_turns)
         self.stages = int(stages)
         self.min_stage_turns = int(min_stage_turns)
-        self.max_scientist_chars = int(max_scientist_chars)
+        self.max_scientist_first_turn_chars = int(max_scientist_first_turn_chars)
+        self.max_scientist_followup_chars = int(max_scientist_followup_chars)
         self._stage_turns = 0
         self._history = []
 
@@ -262,6 +264,8 @@ class Orchestrator:
             "max_turns": self.max_turns,
             "stage_turns": self._stage_turns,
             "min_stage_turns": self.min_stage_turns,
+            "max_scientist_first_turn_chars": self.max_scientist_first_turn_chars,
+            "max_scientist_followup_chars": self.max_scientist_followup_chars,
             "last_reply": last_reply,
             "files": list(m.get("files", [])),
             "files_changed": list(last_changed),
@@ -293,10 +297,12 @@ class Orchestrator:
             if action["action"] == "ASK" and is_duplicate_message(action["message"], previous):
                 reason = "message repeats a previous user message"
                 continue
-            if action["action"] in ("ASK", "ADVANCE") and len(action["message"]) > self.max_scientist_chars:
+            msg_limit = self.max_scientist_first_turn_chars if self._stage_turns == 0 else self.max_scientist_followup_chars
+            msg_kind = "first-turn" if self._stage_turns == 0 else "follow-up"
+            if action["action"] in ("ASK", "ADVANCE") and len(action["message"]) > msg_limit:
                 reason = (
-                    f"message too long ({len(action['message'])} chars > {self.max_scientist_chars}); "
-                    "give 2-3 key points and leave detailed grading criteria for later turns"
+                    f"{msg_kind} message too long ({len(action['message'])} chars > {msg_limit}); "
+                    "keep 1-2 focal points and 3-5 key points, and leave detailed grading criteria for later turns"
                 )
                 continue
             if action["action"] == "ADVANCE" and self._stage_turns < self.min_stage_turns:

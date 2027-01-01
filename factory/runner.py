@@ -45,7 +45,8 @@ def run_one(task_id: str, root, config: dict, max_turns=None, backend: str = "he
                 task=task,
                 scientist_prompt_path=root / "prompts" / "scientist.md",
                 min_stage_turns=int(config.get("min_stage_turns", 2)),
-                max_scientist_chars=int(config.get("scientist_max_chars", 800)),
+                max_scientist_first_turn_chars=int(config.get("scientist_first_turn_max_chars", 800)),
+                max_scientist_followup_chars=int(config.get("scientist_followup_max_chars", 1200)),
             )
         elif backend == "fake":
             run_dir, manifest = core.create_run(task_id, config, root=root, backend=backend, max_turns=max_turns)

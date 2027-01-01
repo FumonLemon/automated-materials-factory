@@ -25,7 +25,8 @@
   },
   "max_turns": 40,
   "min_stage_turns": 2,
-  "scientist_max_chars": 800,
+  "scientist_first_turn_max_chars": 800,
+  "scientist_followup_max_chars": 1200,
   "runs_dir": "runs",
   "stages": 3,
   "timeouts": {

@@ -70,17 +70,23 @@ def build_scientist_message(context: dict) -> str:
         f"上一轮科研助手回复：{context.get('last_reply') or '（尚无回复）'}",
         f"上一轮文件变化：{', '.join(context.get('files_changed', [])) or '（无）'}",
     ]
+    first_max = int(context.get("max_scientist_first_turn_chars", 800) or 800)
+    followup_max = int(context.get("max_scientist_followup_chars", 1200) or 1200)
     if stage_turns == 0:
         lines.append(
-            "这是当前阶段的第 1 轮消息：用 300–600 字说清研究背景/目标、当前可用数据文件、本阶段核心问题、阶段交付物与产物位置、2–3 条最关键的硬约束。"
+            f"这是当前阶段的第 1 轮消息：用 300–600 字（硬上限 {first_max} 字）说清研究背景/目标、当前可用数据文件、本阶段核心问题、阶段交付物与产物位置、2–3 条最关键的硬约束。"
             "不要逐条照抄阶段目标，不要一次性列出全部验收细则/异常点/参考答案数值，也不要替助手写好每一步分析步骤；先让助手探索并给出初步判断。"
         )
     else:
         lines.append(
             f"这是当前阶段的第 {stage_turns + 1} 轮：必须引用上一轮的具体数值/文件/结果，做一次追问、质疑、补充 1–2 条约束、或要求复算/换方法验证；不要重复首轮任务书。"
+            f"通常写 250–650 字（硬上限 {followup_max} 字），聚焦 1–2 个核心问题、3–5 个要点；超过 1,000 字只能用于核对多个具体数值/文件，否则拆到下一轮。"
             "如果当前阶段已满足最少轮次且验收基本达标，可以 ADVANCE，但 ADVANCE 消息要简短，只说验收依据和下一阶段核心变化，不要把下一阶段完整任务书塞进去。"
         )
-    lines.append("每条消息尽量不超过 600 字（系统硬上限 800 字），只保留 3–5 个要点；不要泄露隐藏验收/参考材料。")
+    lines.append(
+        f"像人类顶尖科学家一样直接、有判断：先指出具体数值/定义/文件的问题，不要每轮重述背景或套用对称的编号清单；"
+        f"长度自然变化。系统硬上限：阶段首条 {first_max} 字，阶段内后续 {followup_max} 字；不要泄露隐藏验收/参考材料。"
+    )
     if context.get("retry_reason"):
         lines.append(f"上次输出不符合要求：{context['retry_reason']}。请按原因重写，只输出一个合法 JSON 对象。")
     lines.append(

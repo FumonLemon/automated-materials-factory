@@ -102,6 +102,8 @@ class TestHermesAgents(unittest.TestCase):
         )
         self.assertIn("这是当前阶段的第 2 轮", msg2)
         self.assertIn("引用上一轮的具体数值", msg2)
+        self.assertIn("硬上限 1200 字", msg2)
+        self.assertIn("人类顶尖科学家", msg2)
 
 
 if __name__ == "__main__":
