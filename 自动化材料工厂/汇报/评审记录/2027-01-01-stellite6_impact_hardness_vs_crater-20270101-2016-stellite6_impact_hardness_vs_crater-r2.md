@@ -1,8 +1,8 @@
 # 题包评审报告：stellite6_impact_hardness_vs_crater / 20270101-2016-stellite6_impact_hardness_vs_crater-r2
 
-- 轮次：r2 · 状态：`complete` · 决定：`HUMAN_REVIEW`
+- 轮次：r2 · 状态：`approved` · 决定：`HUMAN_REVIEW`
 - Rubric：1.0 · 创建：2027-01-01T20:17:54+08:00 · 完成：2027-01-01T20:17:54+08:00
-- 人工决定：`待定` · approved_for_roll：`False`
+- 人工决定：`approve` · approved_for_roll：`True`
 
 ## 角色分数
 
@@ -218,6 +218,12 @@
 - 学科专家 模型：deepseek/deepseek-flash
 - 科研协作设计专家 模型：deepseek/deepseek-flash
 - 证据审计专家 模型：deepseek/deepseek-flash
+
+## 人工决定
+
+- 决定：`approve`
+- 备注：用户 2027-01-01 说“开始执行计划”，批准 plan5.0 的 29 条自动化 Roll 题包
+- 时间：2027-01-01T22:51:30+08:00
 
 ## 决定口径
 

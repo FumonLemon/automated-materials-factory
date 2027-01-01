@@ -1,8 +1,8 @@
 # 题包评审报告：stress_paradigms_system_separation / 20270101-1918-stress_paradigms_system_separation-r1
 
-- 轮次：r1 · 状态：`complete` · 决定：`HUMAN_REVIEW`
+- 轮次：r1 · 状态：`approved` · 决定：`HUMAN_REVIEW`
 - Rubric：1.0 · 创建：2027-01-01T19:20:56+08:00 · 完成：2027-01-01T19:20:56+08:00
-- 人工决定：`待定` · approved_for_roll：`False`
+- 人工决定：`approve` · approved_for_roll：`True`
 
 ## 角色分数
 
@@ -331,6 +331,12 @@
 - 学科专家 模型：deepseek/deepseek-flash
 - 科研协作设计专家 模型：deepseek/deepseek-flash
 - 证据审计专家 模型：deepseek/deepseek-flash
+
+## 人工决定
+
+- 决定：`approve`
+- 备注：用户 2027-01-01 说“开始执行计划”，批准 plan5.0 的 29 条自动化 Roll 题包
+- 时间：2027-01-01T22:51:32+08:00
 
 ## 决定口径
 
