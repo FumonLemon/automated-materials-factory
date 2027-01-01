@@ -117,6 +117,7 @@ class TestOrchestratorWithTask(unittest.TestCase):
                 self.i = 0
                 self.steps = [
                     {"action": "ASK", "intent": "追问", "message": "请分析阶段一数据并写报告。"},
+                    {"action": "ASK", "intent": "验证", "message": "请检查报告里的数字并由公开数据复算。"},
                     {"action": "ADVANCE", "intent": "推进", "message": "进入阶段二。"},
                     {"action": "STOP", "intent": "停止", "message": ""},
                 ]

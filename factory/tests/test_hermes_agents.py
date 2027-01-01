@@ -82,6 +82,26 @@ class TestHermesAgents(unittest.TestCase):
         )
         for token in ("goal text", "accept text", "ref text", "data/a.csv", "JSON"):
             self.assertIn(token, msg)
+        self.assertIn("第 1 轮消息", msg)
+        self.assertIn("不要一次性列出全部验收细则", msg)
+        msg2 = ha.build_scientist_message(
+            {
+                "stage": 1,
+                "stages": 3,
+                "turn": 1,
+                "stage_turns": 1,
+                "min_stage_turns": 2,
+                "max_turns": 5,
+                "stage_goal": "goal text",
+                "acceptance": "accept text",
+                "reference": "ref text",
+                "public_files": ["data/a.csv"],
+                "last_reply": "上一轮结果",
+                "files_changed": ["evidence/a.csv"],
+            }
+        )
+        self.assertIn("这是当前阶段的第 2 轮", msg2)
+        self.assertIn("引用上一轮的具体数值", msg2)
 
 
 if __name__ == "__main__":

@@ -115,6 +115,93 @@ class TestRunLifecycle(unittest.TestCase):
         self.assertTrue(core.is_duplicate_message("请检查这批数据是否存在异常值？", ["请检查这批数据是否存在异常值？"]))
         self.assertFalse(core.is_duplicate_message("请检查另一批数据是否存在异常值？", ["请检查这批数据是否存在异常值？"]))
 
+    def test_stage_requires_min_turns_before_advance(self):
+        run_dir, _ = core.create_run("_smoke", self.config, root=self.root)
+        scientist = core.FakeScientist([
+            {"action": "ADVANCE", "intent": "推进", "message": "进入下一阶段。"},
+            {"action": "ASK", "intent": "追问", "message": "请读取数据并给出初步结果。"},
+            {"action": "ASK", "intent": "验证", "message": "请根据上一轮数值复算并说明口径。"},
+            {"action": "ADVANCE", "intent": "推进", "message": "进入下一阶段。"},
+            {"action": "STOP", "intent": "停止", "message": ""},
+        ])
+        manifest = core.Orchestrator(run_dir, scientist, core.FakeResearcher(), max_turns=10).run()
+        self.assertEqual(manifest["turns"], 2)
+        self.assertEqual(manifest["stage"], 2)
+        events = [json.loads(line) for line in (run_dir / "logs" / "transcript.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(len([e for e in events if e.get("event") == "advance"]), 1)
+        self.assertEqual(len([e for e in events if e.get("event") == "turn"]), 2)
+
+    def test_long_scientist_message_is_retried(self):
+        run_dir, _ = core.create_run("_smoke", self.config, root=self.root)
+        ctxs = []
+
+        class Sci:
+            def __init__(self):
+                self.i = 0
+                self.steps = [
+                    {"action": "ASK", "intent": "追问", "message": "很长的消息" * 200},
+                    {"action": "ASK", "intent": "追问", "message": "请读取 data/a.csv，报告均值与样本量。"},
+                    {"action": "STOP", "intent": "停止", "message": ""},
+                ]
+
+            def __call__(self, ctx):
+                ctxs.append(dict(ctx))
+                step = self.steps[min(self.i, len(self.steps) - 1)]
+                self.i += 1
+                return dict(step)
+
+        manifest = core.Orchestrator(run_dir, Sci(), core.FakeResearcher(), max_turns=5).run()
+        self.assertEqual(manifest["turns"], 1)
+        self.assertTrue(any("message too long" in (c.get("retry_reason") or "") for c in ctxs))
+
+    def test_hidden_overlap_detects_copy(self):
+        hidden = "参考结论：P3T 在 140 °C 最慢是因为 prefactor 补偿抵消了低 Ea。"
+        self.assertGreaterEqual(core.hidden_overlap_ratio(hidden, [hidden]), 0.9)
+        self.assertLess(core.hidden_overlap_ratio("请先分析 DMA 数据并给出 Tg 表。", [hidden]), 0.1)
+
+    def test_scientist_hidden_copy_is_retried(self):
+        run_dir, _ = core.create_run("_smoke", self.config, root=self.root)
+        hidden = "参考结论：P3T 在 140 °C 最慢是因为 prefactor 补偿抵消了低 Ea。"
+
+        class FakeTask:
+            meta = {"leak_markers": []}
+
+            def copy_public(self, stage, workspace):
+                return []
+
+            def goal(self, stage):
+                return "goal"
+
+            def reference(self):
+                return hidden
+
+            def acceptance(self):
+                return "验收要求"
+
+            def public_files(self, stage):
+                return ["data/a.csv"]
+
+        class Sci:
+            def __init__(self):
+                self.i = 0
+                self.steps = [
+                    {"action": "ASK", "intent": "追问", "message": hidden},
+                    {"action": "ASK", "intent": "追问", "message": "请分析 DMA 数据里的 Tg 与松弛时间。"},
+                    {"action": "STOP", "intent": "停止", "message": ""},
+                ]
+
+            def __call__(self, ctx):
+                step = self.steps[min(self.i, len(self.steps) - 1)]
+                self.i += 1
+                return dict(step)
+
+        manifest = core.Orchestrator(run_dir, Sci(), core.FakeResearcher(), max_turns=5, task=FakeTask()).run()
+        self.assertEqual(manifest["turns"], 1)
+        events = [json.loads(line) for line in (run_dir / "logs" / "transcript.jsonl").read_text(encoding="utf-8").splitlines()]
+        turn = [e for e in events if e.get("event") == "turn"][0]
+        self.assertNotEqual(turn["user_message"], hidden)
+        self.assertIn("DMA", turn["user_message"])
+
 
 if __name__ == "__main__":
     unittest.main()

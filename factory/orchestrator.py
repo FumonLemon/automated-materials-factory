@@ -199,9 +199,23 @@ def is_duplicate_message(message: str, previous: list, threshold: float = 0.95) 
     return False
 
 
+def hidden_overlap_ratio(message: str, hidden_texts, n: int = 12) -> float:
+    """Fraction of message n-grams that appear verbatim in hidden reference/acceptance."""
+    norm = lambda s: re.sub(r"[\s`*#>\-—_;:：。，,.!?！？、()（）\[\]【】\"']+", "", str(s or ""))
+    msg = norm(message)
+    hidden = "\n".join(norm(t) for t in hidden_texts)
+    if len(msg) < n or not hidden:
+        return 0.0
+    grams = {msg[i : i + n] for i in range(len(msg) - n + 1)}
+    if not grams:
+        return 0.0
+    return sum(1 for g in grams if g in hidden) / len(grams)
+
+
 class Orchestrator:
     def __init__(self, run_dir, scientist, researcher, max_turns: int = 40, stages: int = 3,
-                 task=None, scientist_prompt_path=None, scientist_view_dir=None):
+                 task=None, scientist_prompt_path=None, scientist_view_dir=None,
+                 min_stage_turns: int = 2, max_scientist_chars: int = 800):
         self.run_dir = Path(run_dir)
         self.workspace = self.run_dir / "workspace"
         self.logs_dir = self.run_dir / "logs"
@@ -213,6 +227,9 @@ class Orchestrator:
         self.researcher = researcher
         self.max_turns = int(max_turns)
         self.stages = int(stages)
+        self.min_stage_turns = int(min_stage_turns)
+        self.max_scientist_chars = int(max_scientist_chars)
+        self._stage_turns = 0
         self._history = []
 
     def _save(self) -> None:
@@ -243,6 +260,8 @@ class Orchestrator:
             "stages": self.stages,
             "turn": m["turns"],
             "max_turns": self.max_turns,
+            "stage_turns": self._stage_turns,
+            "min_stage_turns": self.min_stage_turns,
             "last_reply": last_reply,
             "files": list(m.get("files", [])),
             "files_changed": list(last_changed),
@@ -274,10 +293,30 @@ class Orchestrator:
             if action["action"] == "ASK" and is_duplicate_message(action["message"], previous):
                 reason = "message repeats a previous user message"
                 continue
+            if action["action"] in ("ASK", "ADVANCE") and len(action["message"]) > self.max_scientist_chars:
+                reason = (
+                    f"message too long ({len(action['message'])} chars > {self.max_scientist_chars}); "
+                    "give 2-3 key points and leave detailed grading criteria for later turns"
+                )
+                continue
+            if action["action"] == "ADVANCE" and self._stage_turns < self.min_stage_turns:
+                reason = (
+                    f"stage {self.manifest.get('stage')} has only {self._stage_turns} turn(s); "
+                    f"ask at least {self.min_stage_turns} substantive turns (initial ask + result-based follow-up/verification) "
+                    "before ADVANCE"
+                )
+                continue
             if self.task:
                 markers = self.task.meta.get("leak_markers", []) or []
                 if action["action"] in ("ASK", "ADVANCE") and any(m and m in action["message"] for m in markers):
                     reason = "message contains a private reference marker"
+                    continue
+                hidden = [self.task.reference(), self.task.acceptance()]
+                if action["action"] in ("ASK", "ADVANCE") and hidden_overlap_ratio(action["message"], hidden) >= 0.35:
+                    reason = (
+                        "message copies too much from hidden acceptance/reference; "
+                        "say the research request in your own words and do not dump grading criteria"
+                    )
                     continue
             return action
         raise ScientistProtocolError(f"scientist output invalid after retry: {reason}")
@@ -319,6 +358,7 @@ class Orchestrator:
                         )
                         break
                     m["stage"] += 1
+                    self._stage_turns = 0
                     self._prepare_stage(m["stage"])
                     self._log(
                         {
@@ -349,6 +389,7 @@ class Orchestrator:
                     reply = str(reply_raw or "")
 
                 m["turns"] += 1
+                self._stage_turns += 1
                 after = snapshot_files(self.workspace)
                 changed = sorted(set(after) ^ set(before))
                 m["files"] = after
