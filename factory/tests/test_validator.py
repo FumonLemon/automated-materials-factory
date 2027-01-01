@@ -70,6 +70,21 @@ class TestValidator(unittest.TestCase):
         failed = {c["name"] for c in res["checks"] if not c["passed"]}
         self.assertIn("deliverable_evidence", failed)
 
+    def test_alternative_report_and_json_evidence_pass(self):
+        ws = self.run / "workspace"
+        (ws / "submission" / "report.md").rename(ws / "submission" / "stage1_report.md")
+        (ws / "evidence" / "summary.csv").unlink()
+        (ws / "evidence" / "summary.json").write_text('{"mean": 120}\n', encoding="utf-8")
+        res = validate_run(self.run, task_dir=self.task, db_path=self.db)
+        self.assertTrue(res["passed"], res["checks"])
+
+    def test_dependency_dir_ignored_by_sensitive_and_leak_scan(self):
+        venv = self.run / "workspace" / ".venv" / "lib" / "site-packages" / "pytz"
+        venv.mkdir(parents=True)
+        (venv / "reference.py").write_text("contact: person@example.com token=abcdefgh12345678 LEAK_MARK\n", encoding="utf-8")
+        res = validate_run(self.run, task_dir=self.task, db_path=self.db)
+        self.assertTrue(res["passed"], res["checks"])
+
     def test_secret_and_leak_fail(self):
         report = self.run / "workspace" / "submission" / "report.md"
         report.write_text("contact me at person@example.com，答案 LEAK_MARK\n", encoding="utf-8")

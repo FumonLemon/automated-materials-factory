@@ -9,6 +9,11 @@ from pathlib import Path
 
 STAGES = (1, 2, 3)
 BAD_NAME_RE = re.compile(r"(^|/)(reference|acceptance|private|rubric|answer[_-]?key)(\.|/|$)", re.I)
+SKIP_DIRS = {".venv", "venv", "__pycache__", ".git", "node_modules"}
+
+
+def _is_dependency_path(path: Path) -> bool:
+    return any(part in SKIP_DIRS for part in path.parts)
 
 
 def _make_writable(path: Path) -> None:
@@ -127,15 +132,19 @@ def leak_check(workspace, task_dir) -> list:
             markers = json.loads(meta_path.read_text(encoding="utf-8")).get("leak_markers", [])
         except json.JSONDecodeError:
             markers = []
-    # filenames that should never appear in the workspace
+    # filenames that should never appear in the workspace (ignore dependency dirs)
     for p in workspace.rglob("*"):
-        rel = p.relative_to(workspace).as_posix()
-        if BAD_NAME_RE.search(rel):
-            findings.append(f"private-named path in workspace: {rel}")
+        rel = p.relative_to(workspace)
+        if _is_dependency_path(rel):
+            continue
+        rel_s = rel.as_posix()
+        if BAD_NAME_RE.search(rel_s):
+            findings.append(f"private-named path in workspace: {rel_s}")
     # marker strings must not appear in workspace contents
     if markers:
         for p in workspace.rglob("*"):
-            if not p.is_file():
+            rel = p.relative_to(workspace)
+            if not p.is_file() or _is_dependency_path(rel):
                 continue
             try:
                 text = p.read_text(encoding="utf-8")
@@ -143,14 +152,15 @@ def leak_check(workspace, task_dir) -> list:
                 continue
             for marker in markers:
                 if marker and marker in text:
-                    findings.append(f"leak marker {marker!r} found in {p.relative_to(workspace).as_posix()}")
+                    findings.append(f"leak marker {marker!r} found in {rel.as_posix()}")
     else:
         # fallback: long distinctive lines from reference.md
         ref = _read(task_dir / "private" / "reference.md")
         lines = [ln.strip("- ").strip() for ln in ref.splitlines()]
         lines = [ln for ln in lines if len(ln) >= 40]
         for p in workspace.rglob("*"):
-            if not p.is_file():
+            rel = p.relative_to(workspace)
+            if not p.is_file() or _is_dependency_path(rel):
                 continue
             try:
                 text = p.read_text(encoding="utf-8")
@@ -158,6 +168,6 @@ def leak_check(workspace, task_dir) -> list:
                 continue
             for ln in lines:
                 if ln in text:
-                    findings.append(f"reference line leaked into {p.relative_to(workspace).as_posix()}")
+                    findings.append(f"reference line leaked into {rel.as_posix()}")
                     break
     return sorted(set(findings))

@@ -9,7 +9,7 @@ from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from taskpack import leak_check
+from taskpack import leak_check, _is_dependency_path
 
 BANNED = {"继续", "好的", "谢谢", "再试一下", "可以", "再来", "继续跑"}
 REQUIRED_FIELDS = [
@@ -59,11 +59,45 @@ def _is_concrete_user_message(msg):
 
 def _text_files(workspace):
     for p in workspace.rglob("*"):
-        if p.is_file() and p.stat().st_size <= 2_000_000:
+        if not p.is_file():
+            continue
+        rel = p.relative_to(workspace)
+        if _is_dependency_path(rel):
+            continue
+        if p.stat().st_size <= 2_000_000:
             try:
                 yield p, p.read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 continue
+
+
+def _find_report(workspace):
+    exact = workspace / "submission" / "report.md"
+    if exact.is_file():
+        return exact
+    candidates = []
+    for p in workspace.rglob("*.md"):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(workspace)
+        if _is_dependency_path(rel):
+            continue
+        if "report" in p.name.lower():
+            candidates.append(p)
+    candidates.sort(key=lambda p: (0 if "submission" in p.relative_to(workspace).parts else 1, str(p)))
+    return candidates[0] if candidates else exact
+
+
+def _find_evidence(workspace):
+    files = []
+    for p in workspace.rglob("*"):
+        if not p.is_file() or p.suffix.lower() not in (".csv", ".json"):
+            continue
+        rel = p.relative_to(workspace)
+        if _is_dependency_path(rel) or "data" in rel.parts:
+            continue
+        files.append(p)
+    return sorted(files)
 
 
 def _snapshot_check(workspace):
@@ -124,19 +158,13 @@ def validate_run(run_dir, task_dir=None, root=None, db_path=None, write=True):
         add("user_inputs_not_duplicate", False, "no session messages")
 
     workspace = run_dir / "workspace"
-    report = workspace / "submission" / "report.md"
-    if not report.is_file():
-        cands = [p for p in workspace.rglob("report.md")] if workspace.is_dir() else []
-        report = cands[0] if cands else report
-    add("deliverable_report", report.is_file(), str(report.relative_to(run_dir)) if report.is_file() else "missing report.md")
+    report = _find_report(workspace)
+    add("deliverable_report", report.is_file(), str(report.relative_to(workspace)) if report.is_file() else "missing report.md")
 
-    evidence_dir = workspace / "evidence"
-    evidence_csvs = list(evidence_dir.glob("*.csv")) if evidence_dir.is_dir() else []
-    if not evidence_csvs and workspace.is_dir():
-        evidence_csvs = [p for p in workspace.rglob("*.csv") if "data" not in p.parts]
-    add("deliverable_evidence", bool(evidence_csvs), f"{len(evidence_csvs)} csv(s)")
+    evidence_files = _find_evidence(workspace)
+    add("deliverable_evidence", bool(evidence_files), f"{len(evidence_files)} evidence file(s)")
 
-    code_files = [p for p in workspace.rglob("*") if p.is_file() and p.suffix.lower() in (".py", ".r", ".jl", ".ipynb")] if workspace.is_dir() else []
+    code_files = [p for p in workspace.rglob("*") if p.is_file() and p.suffix.lower() in (".py", ".r", ".jl", ".ipynb") and not _is_dependency_path(p.relative_to(workspace))] if workspace.is_dir() else []
     add("deliverable_code", bool(code_files), f"{len(code_files)} code file(s)")
 
     # secrets + leaks
@@ -189,17 +217,11 @@ def validate_workspace(workspace):
         add("workspace_exists", False, str(workspace))
         return {"passed": False, "checks": checks}
     add("workspace_exists", True, str(workspace))
-    report = workspace / "submission" / "report.md"
-    if not report.is_file():
-        cands = list(workspace.rglob("report.md"))
-        report = cands[0] if cands else report
-    add("deliverable_report", report.is_file(), "submission/report.md" if report.is_file() else "missing")
-    evidence_dir = workspace / "evidence"
-    evidence_csvs = list(evidence_dir.glob("*.csv")) if evidence_dir.is_dir() else []
-    if not evidence_csvs:
-        evidence_csvs = [p for p in workspace.rglob("*.csv") if "data" not in p.parts]
-    add("deliverable_evidence", bool(evidence_csvs), f"{len(evidence_csvs)} csv(s)")
-    code_files = [p for p in workspace.rglob("*") if p.is_file() and p.suffix.lower() in (".py", ".r", ".jl", ".ipynb")]
+    report = _find_report(workspace)
+    add("deliverable_report", report.is_file(), str(report.relative_to(workspace)) if report.is_file() else "missing")
+    evidence_files = _find_evidence(workspace)
+    add("deliverable_evidence", bool(evidence_files), f"{len(evidence_files)} evidence file(s)")
+    code_files = [p for p in workspace.rglob("*") if p.is_file() and p.suffix.lower() in (".py", ".r", ".jl", ".ipynb") and not _is_dependency_path(p.relative_to(workspace))]
     add("deliverable_code", bool(code_files), f"{len(code_files)} code file(s)")
     hits = []
     for p, text in _text_files(workspace):

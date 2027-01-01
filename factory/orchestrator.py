@@ -188,6 +188,8 @@ def parse_scientist_output(text: str) -> dict:
             except json.JSONDecodeError:
                 payload = None
         if payload is None:
+            if re.search(r'"action"\s*:', raw):
+                raise ScientistProtocolError("scientist output looked like JSON but could not be parsed")
             return _validate_action({"action": "ASK", "intent": "unknown", "message": raw})
     return _validate_action(payload)
 

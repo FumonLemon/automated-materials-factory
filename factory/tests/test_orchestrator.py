@@ -37,6 +37,11 @@ class TestScientistProtocol(unittest.TestCase):
         self.assertEqual(out["action"], "ASK")
         self.assertIn("异常值", out["message"])
 
+    def test_malformed_json_protocol_output_raises(self):
+        bad = '{"action": "ADVANCE", "intent": "推进", "message": "这里"有未转义引号"}'
+        with self.assertRaises(core.ScientistProtocolError):
+            core.parse_scientist_output(bad)
+
     def test_missing_message_is_invalid(self):
         with self.assertRaises(core.ScientistProtocolError):
             core.parse_scientist_output('{"action":"ASK","intent":"追问","message":""}')
